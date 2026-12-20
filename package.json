@@ -1,0 +1,12 @@
+{
+  "name": "anania-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs && node tools/exports.mjs",
+    "test": "node tools/check.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}

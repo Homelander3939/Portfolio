@@ -1,27 +1,23 @@
 # Anania Devsurashvili
 
-> Anania Devsurashvili is a Senior Scrum Master, Agile Coach and AI entrepreneur based in Tbilisi, Georgia. CSM and PSM II certified. Founder and Director of AI Software Factory Ltd (London), founder and lead developer of SmartBookly and HRhubly, and Assistant Professor at Alte University. This portfolio lists SaaS products, media projects and Agile education work.
+> I’ve worked in IT for 8 years, including 6 years leading and coaching software teams. I recruited and coached a team of interns who shipped two internal platforms. My work spans Scrum, Kanban, product development and AI automation.
 
-This site is a single static page, available in English and Georgian (use the KA toggle on the page). The full profile in plain text is at https://homelander3939.github.io/Portfolio/llms-full.txt.
+- [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://homelander3939.github.io/Portfolio/)
+- [CV (PDF)](https://homelander3939.github.io/Portfolio/assets/Anania-Devsurashvili-CV-EN.pdf)
+- Open to full-time & contract work · Tbilisi, Georgia
+- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/) · [GitHub](https://github.com/Homelander3939) · [Devso Labs](https://devsolabs.com/) · [Udemy](https://www.udemy.com/user/anania-devsurashvili/)
+- ananiadevsurashvili@gmail.com
 
-## Portfolio
+## Selected work
 
-- [Portfolio home](https://homelander3939.github.io/Portfolio/): Full profile with experience, certifications, education, projects and profile links.
+- [SmartBookly](https://homelander3939.github.io/Portfolio/work/smartbookly/): A booking calendar, CRM and AI assistant for small teams.
+- [Betsson Group](https://homelander3939.github.io/Portfolio/work/betsson/): The team I recruited and coached shipped two internal platforms.
+- [TechNewsList](https://homelander3939.github.io/Portfolio/work/technewslist/): An AI-assisted newsroom with editorial checks across five languages.
+- [HRHubly](https://homelander3939.github.io/Portfolio/work/hrhubly/): Custom hiring tests, automated scoring and candidate tracking.
+- [SportsBriefly](https://homelander3939.github.io/Portfolio/work/sportsbriefly/): Daily sports coverage across articles, social posts and video.
+- [ANANIA TV Hub](https://homelander3939.github.io/Portfolio/work/anania-tv/): An Android player with offline video, subtitles and picture-in-picture.
 
-## Products and projects
+## More
 
-- [SmartBookly](https://smartbookly.com): All-in-one SaaS platform for small and medium businesses with AI-driven automation and real-time analytics.
-- [HRhubly](https://hrhubly.com): Smart SaaS platform for recruiters and HR professionals: custom assessments, candidate management and analytics.
-- [SportsBriefly](https://sportsbriefly.com): Your daily sports briefing in about three minutes.
-- [DevSolabs](https://devsolabs.com): Custom software and AI products for businesses, including web and mobile apps, automations and SaaS platforms.
-- [TechNewsList](https://technewslist.com): A daily tech news digest on AI, crypto, fintech, hardware, software, robotics and gaming.
-
-## Profiles
-
-- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/): Professional profile.
-- [GitHub](https://github.com/Homelander3939): Code repositories.
-
-## Optional
-
-- [Full profile in plain text](https://homelander3939.github.io/Portfolio/llms-full.txt): Detailed experience, certifications, education, languages and product notes.
-- [Sitemap](https://homelander3939.github.io/Portfolio/sitemap.xml): URL list for crawlers.
+- [ქართული ვერსია — ანანია დევსურაშვილი](https://homelander3939.github.io/Portfolio/ka/)
+- [Full profile in English and Georgian](https://homelander3939.github.io/Portfolio/llms-full.txt)

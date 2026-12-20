@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://homelander3939.github.io/Portfolio/</loc>
-    <lastmod>2026-10-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://homelander3939.github.io/Portfolio/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/work/smartbookly/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/work/betsson/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/work/technewslist/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/work/hrhubly/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/work/sportsbriefly/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/work/anania-tv/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/ka/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/ka/work/smartbookly/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/ka/work/betsson/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/ka/work/technewslist/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/ka/work/hrhubly/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/ka/work/sportsbriefly/</loc></url>
+  <url><loc>https://homelander3939.github.io/Portfolio/ka/work/anania-tv/</loc></url>
 </urlset>
