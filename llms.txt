@@ -1,21 +1,21 @@
 # Anania Devsurashvili
 
-> I’ve worked in IT for 8 years, including 6 years leading and coaching software teams. I recruited and coached a team of interns who shipped two internal platforms. My work spans Scrum, Kanban, product development and AI automation.
+> I’ve worked in IT for 8 years, including 6 years leading and coaching software teams. I’ve helped a team of interns deliver two internal platforms. I also build business software and automate publishing workflows.
 
 - [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://homelander3939.github.io/Portfolio/)
 - [CV (PDF)](https://homelander3939.github.io/Portfolio/assets/Anania-Devsurashvili-CV-EN.pdf)
 - Open to full-time & contract work · Tbilisi, Georgia
-- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/) · [GitHub](https://github.com/Homelander3939) · [Devso Labs](https://devsolabs.com/) · [Udemy](https://www.udemy.com/user/anania-devsurashvili/)
+- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/) · [GitHub](https://github.com/Homelander3939) · [Udemy](https://www.udemy.com/user/anania-devsurashvili/)
 - ananiadevsurashvili@gmail.com
 
-## Selected work
+## Projects
 
-- [SmartBookly](https://homelander3939.github.io/Portfolio/work/smartbookly/): A booking calendar, CRM and AI assistant for small teams.
-- [Betsson Group](https://homelander3939.github.io/Portfolio/work/betsson/): The team I recruited and coached shipped two internal platforms.
 - [TechNewsList](https://homelander3939.github.io/Portfolio/work/technewslist/): An AI-assisted newsroom with editorial checks across five languages.
+- [SmartBookly](https://homelander3939.github.io/Portfolio/work/smartbookly/): A booking calendar, CRM and AI assistant for small teams.
+- [Devso Labs](https://homelander3939.github.io/Portfolio/work/devsolabs/): A project estimator and AI advisor for planning software builds.
 - [HRHubly](https://homelander3939.github.io/Portfolio/work/hrhubly/): Custom hiring tests, automated scoring and candidate tracking.
 - [SportsBriefly](https://homelander3939.github.io/Portfolio/work/sportsbriefly/): Daily sports coverage across articles, social posts and video.
-- [ANANIA TV Hub](https://homelander3939.github.io/Portfolio/work/anania-tv/): An Android player with offline video, subtitles and picture-in-picture.
+- [Front Line](https://homelander3939.github.io/Portfolio/work/front-line/): A map-based strategy game with persistent progress and adaptive graphics.
 
 ## More
 

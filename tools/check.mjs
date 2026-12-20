@@ -50,6 +50,15 @@ try {
       assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':'Article'))
       if(isHome){
         assert.equal(data.cards,6)
+        assert.deepEqual(await page.locator('.project h3').allTextContents(),['TechNewsList','SmartBookly','Devso Labs','HRHubly','SportsBriefly','Front Line'])
+        assert.match(await page.locator('#journey').textContent(), /Betsson Group/)
+        assert.doesNotMatch(await page.locator('#journey').textContent(), /Devso Labs/)
+        assert.doesNotMatch(await page.locator('body').textContent(), /TV Hub/)
+        assert.equal(await page.locator('.pointer-orb').count(),0)
+        const graph=await page.locator('script[type="application/ld+json"]').textContent()
+        const person=JSON.parse(graph)['@graph'].find(node=>node['@type']==='Person')
+        assert.equal(person.worksFor.name,'Caucasus Auto Import')
+        assert(data.nodes.includes('ItemList'))
         const intro=await page.locator('.intro').innerText()
         assert.match(intro, /8.*6/)
         assert.doesNotMatch(await page.locator('.hero').innerText(), /Betsson|Caucasus Auto|Devso Labs|AI Software Factory/i)
@@ -80,7 +89,7 @@ try {
         assert(await page.locator('nav').isVisible())
         await page.keyboard.press('Escape')
         assert(!await page.locator('nav').isVisible())
-        for(const [key,n] of Object.entries({teams:1,ai:2,product:3,all:6})){
+        for(const [key,n] of Object.entries({games:1,ai:2,product:3,all:6})){
           await page.locator('[data-filter="'+key+'"]').click()
           assert.equal(await page.locator('.project:visible').count(),n)
         }
@@ -92,6 +101,19 @@ try {
     console.log(pages.length,'pages tested with JavaScript',js?'on':'off')
     await context.close()
   }
+  const pointerPage=await browser.newPage({reducedMotion:'no-preference'})
+  await pointerPage.goto(new URL('../index.html',import.meta.url).href)
+  await pointerPage.mouse.move(100,350)
+  await pointerPage.mouse.move(420,280)
+  await pointerPage.waitForFunction(()=>document.querySelector('.pointer-orb.visible')?.style.transform.includes('420px'),null,{timeout:4000})
+  await pointerPage.emulateMedia({reducedMotion:'reduce'})
+  await pointerPage.waitForFunction(()=>!document.querySelector('.pointer-orb'))
+  await pointerPage.close()
+  const touchPage=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:390,height:844},reducedMotion:'no-preference'})
+  await touchPage.goto(new URL('../index.html',import.meta.url).href)
+  await touchPage.touchscreen.tap(80,250)
+  assert.equal(await touchPage.locator('.pointer-orb').count(),0)
+  await touchPage.close()
 } finally {await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
 else console.log('Local assets, anchors, metadata, layout, navigation, filters, CV downloads and sample accessibility checks passed.')

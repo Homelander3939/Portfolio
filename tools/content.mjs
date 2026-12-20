@@ -1,5 +1,10 @@
 // One source of copy for the site, CVs, structured data and plain-text profiles.
-export const base = 'https://homelander3939.github.io/Portfolio/'
+// Set SITE_URL when building for a custom domain. Preserve subdirectories on Pages.
+const location = new URL(process.env.SITE_URL || 'https://homelander3939.github.io/Portfolio/')
+if (location.protocol !== 'https:' || location.search || location.hash || location.username || location.password) {
+  throw Error('SITE_URL must be an HTTPS site URL without credentials, query or fragment')
+}
+export const base = location.href.replace(/\/*$/, '/')
 export const email = 'ananiadevsurashvili@gmail.com'
 export const linkedIn = 'https://www.linkedin.com/in/anania-devsurashvili/'
 export const github = 'https://github.com/Homelander3939'
@@ -34,8 +39,8 @@ export function profile(lang) {
   const city = t('Tbilisi, Georgia', 'თბილისი, საქართველო')
   const languages = t('Georgian (native), English (professional), Russian (basic)', 'ქართული (მშობლიური), ინგლისური (სამუშაო დონე), რუსული (საბაზისო)')
   const summary = intro + ' ' + t(
-    'I recruited and coached a team of interns who shipped two internal platforms. My work spans Scrum, Kanban, product development and AI automation.',
-    'სტაჟიორებისგან შევქმენი გუნდი, რომელმაც ორი შიდა პლატფორმა დანერგა. ვმუშაობ Scrum-ისა და Kanban-ის დანერგვაზე, პროდუქტების განვითარებასა და AI ავტომატიზაციაზე.'
+    'I’ve helped a team of interns deliver two internal platforms. I also build business software and automate publishing workflows.',
+    'სტაჟიორების გუნდს ორი შიდა პლატფორმის შექმნაში დავეხმარე. ასევე ვქმნი ბიზნესპროგრამებს და ვმუშაობ საგამომცემლო პროცესების ავტომატიზაციაზე.'
   )
   const jobs = [
     {
@@ -45,16 +50,10 @@ export function profile(lang) {
         'პროდუქტისა და ოპერაციების გუნდებთან ერთად ვნერგავ Scrum-სა და Kanban-ს. ვაწყობ Jira-ს დაფებს. რეტროსპექტივებზე ვაანალიზებთ ამოცანების შესრულების დროსა და მიმდინარე სამუშაოს მოცულობას, რათა ვიპოვოთ შეფერხების მიზეზები.')
     },
     {
-      company: 'Devso Labs', role: t('Founder & AI Product Manager', 'დამფუძნებელი და AI პროდუქტების მენეჯერი'),
-      date: t('Jan 2024 – Present', 'იან 2024 – დღემდე'), url: studio,
-      text: t('I decide what to build, write requirements and test releases for small business software and automated newsrooms. I also founded AI Software Factory Ltd in London in 2025.',
-        'ვგეგმავ მცირე ბიზნესისთვის განკუთვნილი პროგრამებისა და ავტომატიზებული საინფორმაციო საიტების განვითარებას. ვწერ მოთხოვნებს და ვამოწმებ ახალ ვერსიებს. 2025 წელს ლონდონში დავაფუძნე AI Software Factory Ltd.')
-    },
-    {
       company: 'Betsson Group', role: t('Scrum Master & Agile Coach', 'Scrum Master და Agile ქოუჩი'),
       date: t('Mar 2021 – Jan 2024', 'მარ 2021 – იან 2024'),
-      text: t('I coached a new team from their first sprint through two production releases. I also coordinated the Georgia and Ireland teams on Europebet’s AWS infrastructure project in 2023.',
-        'ახალ გუნდს პირველი სპრინტიდან ორი პლატფორმის დანერგვამდე ვეხმარებოდი. 2023 წელს Europebet-ის AWS ინფრასტრუქტურის პროექტზე საქართველოსა და ირლანდიის გუნდების მუშაობას ვუწევდი კოორდინაციას.')
+      text: t('I recruited and coached a team of interns who delivered two internal platforms for support assessment and candidate testing. I also coordinated teams in Georgia and Ireland on Europebet’s AWS infrastructure.',
+        'სტაჟიორებისგან ჩამოვაყალიბე გუნდი, რომელმაც მხარდაჭერის თანამშრომელთა შეფასებისა და კანდიდატების ტესტირების ორი შიდა პლატფორმა შექმნა. Europebet-ის AWS ინფრასტრუქტურის პროექტზე საქართველოსა და ირლანდიის გუნდების მუშაობას ვუწევდი კოორდინაციას.')
     },
     {
       company: t('Alte University', 'ალტე უნივერსიტეტი'), role: t('IT Lecturer', 'IT მიმართულების ლექტორი'),
@@ -88,14 +87,27 @@ export function profile(lang) {
   const teaching = t('I wrote 320 practice questions for the PSM I exam and 240 for PAL I. Both courses are on Udemy.',
     'PSM I გამოცდისთვის 320 სავარჯიშო კითხვა შევადგინე, PAL I-ისთვის კი 240. ორივე კურსი ხელმისაწვდომია Udemy-ზე.')
   const categories = {
-    all: t('All work', 'ყველა'),
-    product: t('Products', 'პროდუქტები'),
-    ai: t('AI & Automation', 'AI და ავტომატიზაცია'),
-    teams: t('Team delivery', 'გუნდური მუშაობა')
+    all: t('All projects', 'ყველა'),
+    product: t('Business tools', 'ბიზნესი'),
+    ai: t('AI & media', 'AI და მედია'),
+    games: t('Games', 'თამაშები')
   }
   const founder = t('Founder & lead developer', 'დამფუძნებელი და წამყვანი დეველოპერი')
   const publisher = t('Founder & AI product manager', 'დამფუძნებელი და AI პროდუქტის მენეჯერი')
   const projects = [
+    {
+      slug: 'technewslist', name: 'TechNewsList', category: 'ai', url: 'https://technewslist.com/en',
+      role: publisher, field: t('AI publishing', 'AI და მედია'), tech: 'React, TypeScript, Supabase, AI agents',
+      title: t('Publishing technology news in five languages', 'ტექნოლოგიური სიახლეები ხუთ ენაზე'),
+      blurb: t('An AI-assisted newsroom with editorial checks across five languages.', 'AI-ზე დაფუძნებული რედაქცია და მასალების გადამოწმება ხუთ ენაზე.'),
+      problem: t('One story can have a finished English article, an incomplete translation and a social post still waiting to go out. A single “published” status hides that distinction.',
+        'ერთი სტატიის ინგლისური ვერსია შეიძლება უკვე მზად იყოს, თარგმანი კი ჯერ დაუმთავრებელი. სოციალური ქსელის პოსტიც შეიძლება თავის რიგს ელოდებოდეს. ერთი სტატუსით ამ ყველაფერს ვერ დაინახავ.'),
+      action: t('I defined separate checks for research, drafting, translation and distribution. I set rules for when an AI agent should pause for review and when it can continue to the next step.',
+        'კვლევის, ტექსტის მომზადების, თარგმნისა და გავრცელების ეტაპებისთვის ცალ-ცალკე განვსაზღვრე შემოწმების წესები. გავწერე, როდის უნდა დაელოდოს AI აგენტი ადამიანის შეფასებას და როდის შეუძლია მუშაობის გაგრძელება.'),
+      outcome: t('TechNewsList publishes in five languages. I can check which edition or translation needs attention and review reader traffic separately from automated visits.',
+        'TechNewsList ხუთ ენაზე ქვეყნდება. ვხედავ, რომელ გამოშვებას ან თარგმანს სჭირდება გადამოწმება. მკითხველების ვიზიტებს ბოტების აქტივობისგან ცალკე ვაანალიზებ.'),
+      alt: t('TechNewsList technology news homepage', 'TechNewsList-ის ტექნოლოგიური სიახლეების გვერდი')
+    },
     {
       slug: 'smartbookly', name: 'SmartBookly', category: 'product', url: 'https://smartbookly.com/',
       role: founder, field: t('Business software', 'ბიზნესპროგრამა'), tech: 'React, TypeScript, Supabase, PostgreSQL, OpenAI',
@@ -110,29 +122,19 @@ export function profile(lang) {
       alt: t('SmartBookly monthly calendar with sample bookings', 'SmartBookly-ის კალენდარი ჯავშნების მაგალითებით')
     },
     {
-      slug: 'betsson', name: 'Betsson Group', category: 'teams',
-      role: jobs[2].role, field: t('Engineering leadership', 'გუნდის განვითარება'), tech: 'Scrum, Jira, Confluence',
-      title: t('From an intern cohort to an independent Scrum team', 'სტაჟიორებისგან ჩამოყალიბებული დამოუკიდებელი Scrum გუნდი'),
-      blurb: t('The team I recruited and coached shipped two internal platforms.', 'ჩემ მიერ შერჩეულმა და მომზადებულმა გუნდმა ორი შიდა პლატფორმა დანერგა.'),
-      problem: t('At Betsson, I had two goals. Help a group of interns become an independent engineering team and deliver tools that support and recruitment staff could use at work.',
-        'Betsson-ში ორი მიზანი მქონდა. მინდოდა, სტაჟიორები დამოუკიდებელ გუნდად ჩამოყალიბებულიყვნენ და მხარდაჭერისა და რეკრუტინგის გუნდებისთვის პრაქტიკული ხელსაწყოები შეექმნათ.'),
-      action: t('I recruited and onboarded the interns. In planning sessions, I worked with Product Owners to split requests into small pieces the team could demonstrate. We used reviews to get feedback and retrospectives to change how the team worked.',
-        'შევარჩიე სტაჟიორები და სამუშაო გარემოს გავაცანი. დაგეგმვისას Product Owner-ებთან ერთად მოთხოვნებს მცირე, საჩვენებელ ამოცანებად ვყოფდი. სპრინტის ბოლოს უკუკავშირს ვაგროვებდით, რეტროსპექტივაზე კი მუშაობის წესებს ვხვეწდით.'),
-      outcome: t('The team delivered a support assessment platform and a recruitment testing system that scores candidates automatically. Members of that first cohort went on to become senior developers.',
-        'გუნდმა შექმნა მხარდაჭერის თანამშრომელთა შეფასების პლატფორმა და რეკრუტინგის სისტემა, რომელიც კანდიდატების ტესტებს ავტომატურად აფასებს. გუნდის რამდენიმე წევრი მოგვიანებით უფროსი დეველოპერი გახდა.')
-    },
-    {
-      slug: 'technewslist', name: 'TechNewsList', category: 'ai', url: 'https://technewslist.com/en',
-      role: publisher, field: t('AI publishing', 'AI და მედია'), tech: 'React, TypeScript, Supabase, AI agents',
-      title: t('Publishing technology news in five languages', 'ტექნოლოგიური სიახლეები ხუთ ენაზე'),
-      blurb: t('An AI-assisted newsroom with editorial checks across five languages.', 'AI-ზე დაფუძნებული რედაქცია და მასალების გადამოწმება ხუთ ენაზე.'),
-      problem: t('One story can have a finished English article, an incomplete translation and a social post still waiting to go out. A single “published” status hides that distinction.',
-        'ერთი სტატიის ინგლისური ვერსია შეიძლება უკვე მზად იყოს, თარგმანი კი ჯერ დაუმთავრებელი. სოციალური ქსელის პოსტიც შეიძლება თავის რიგს ელოდებოდეს. ერთი სტატუსით ამ ყველაფერს ვერ დაინახავ.'),
-      action: t('I defined separate checks for research, drafting, translation and distribution. I set rules for when an AI agent should pause for review and when it can continue to the next step.',
-        'კვლევის, ტექსტის მომზადების, თარგმნისა და გავრცელების ეტაპებისთვის ცალ-ცალკე განვსაზღვრე შემოწმების წესები. გავწერე, როდის უნდა დაელოდოს AI აგენტი ადამიანის შეფასებას და როდის შეუძლია მუშაობის გაგრძელება.'),
-      outcome: t('TechNewsList publishes in five languages. I can check which edition or translation needs attention and review reader traffic separately from automated visits.',
-        'TechNewsList ხუთ ენაზე ქვეყნდება. ვხედავ, რომელ გამოშვებას ან თარგმანს სჭირდება გადამოწმება. მკითხველების ვიზიტებს ბოტების აქტივობისგან ცალკე ვაანალიზებ.'),
-      alt: t('TechNewsList technology news homepage', 'TechNewsList-ის ტექნოლოგიური სიახლეების გვერდი')
+      slug: 'devsolabs', name: 'Devso Labs', category: 'product', url: studio,
+      role: t('Creator & product designer', 'ავტორი და პროდუქტის დიზაინერი'),
+      field: t('Project planning', 'პროექტის დაგეგმვა'),
+      tech: t('Interactive cost calculator, AI advisor, multilingual interface', 'ხარჯების კალკულატორი, AI მრჩეველი, მრავალენოვანი ინტერფეისი'),
+      title: t('Turning a product idea into a first estimate', 'იდეიდან პროექტის ღირებულების შეფასებამდე'),
+      blurb: t('A project estimator and AI advisor for planning software builds.', 'პროექტის ხარჯების კალკულატორი და AI მრჩეველი.'),
+      problem: t('A founder may know what their customers need without knowing what to ask a development team for. A single price gives them little help deciding which features can wait.',
+        'დამფუძნებელმა ხშირად იცის, რა სჭირდება მომხმარებელს, მაგრამ უჭირს ტექნიკური მოთხოვნების ჩამოყალიბება. მხოლოდ საბოლოო ფასით ვერ გადაწყვეტს, რომელი ფუნქცია შეიძლება მოგვიანებით დაემატოს.'),
+      action: t('I created Devso Labs so visitors can start with a business problem, choose a type of product and try different combinations of features. I included an AI advisor for people who need help defining the first version.',
+        'Devso Labs-ში მომხმარებელს შეუძლია აღწეროს ამოცანა, აირჩიოს პროდუქტის ტიპი და სცადოს ფუნქციების სხვადასხვა კომბინაცია. დავამატე AI მრჩეველი, რომელიც პირველი ვერსიის დაგეგმვაში ეხმარება.'),
+      outcome: t('Visitors can see how features and timing change the estimate. They can bring that shortlist to the first conversation and discuss the trade-offs with a developer.',
+        'მომხმარებელი ხედავს, როგორ იცვლება სავარაუდო ფასი ფუნქციებისა და ვადების მიხედვით. პირველივე შეხვედრაზე შეუძლია დეველოპერთან კონკრეტული ვარიანტები განიხილოს.'),
+      alt: t('Devso Labs project planning website', 'Devso Labs-ის პროექტის დაგეგმვის გვერდი')
     },
     {
       slug: 'hrhubly', name: 'HRHubly', category: 'product', url: 'https://www.hrhubly.com/',
@@ -161,16 +163,19 @@ export function profile(lang) {
       alt: t('SportsBriefly scoreboard and fixtures', 'SportsBriefly-ის შედეგები და მატჩების განრიგი')
     },
     {
-      slug: 'anania-tv', name: 'ANANIA TV Hub', category: 'product',
-      role: t('Independent developer', 'დამოუკიდებელი დეველოპერი'), field: t('Android app', 'Android აპლიკაცია'), tech: 'Android, MediaPlayer, Picture-in-Picture',
-      title: t('Taking a video offline without losing playback controls', 'ვიდეოს მართვა ინტერნეტის გარეშეც'),
-      blurb: t('An Android player with offline video, subtitles and picture-in-picture.', 'Android ვიდეოპლეერი ოფლაინ რეჟიმით, სუბტიტრებითა და მცურავი ფანჯრით.'),
-      problem: t('I wanted saved videos to behave like streamed ones, including when I switched apps, changed playback speed or turned on subtitles.',
-        'მინდოდა, შენახული ვიდეოს ყურებისას ისევე შემძლებოდა სხვა აპში გადასვლა, სიჩქარის შეცვლა და სუბტიტრების ჩართვა, როგორც ონლაინ რეჟიმში.'),
-      action: t('I worked on the handoff between the full player, mini-player and Android picture-in-picture. On a Galaxy phone I traced playback interruptions to the moment the video switched display surfaces.',
-        'ვიმუშავე სრულ ეკრანს, მინი-პლეერსა და Android-ის მცურავ ფანჯარას შორის გადასვლაზე. Galaxy-ზე ტესტირებისას აღმოვაჩინე, რომ ვიდეოს ჩვენება ფანჯრის შეცვლის მომენტში წყდებოდა.'),
-      outcome: t('On-device tests covered offline playback, subtitle changes, seeking and switching between the mini-player at 2× speed and picture-in-picture. This is a personal project.',
-        'ტელეფონზე შევამოწმე ოფლაინ დაკვრა, სუბტიტრების შეცვლა, გადახვევა და ორმაგი სიჩქარით მომუშავე მინი-პლეერიდან მცურავ ფანჯარაში გადასვლა. ეს ჩემი პირადი პროექტია.')
+      slug: 'front-line', name: 'Front Line', category: 'games', url: 'https://liberation-campaign.lovable.app/',
+      role: t('Game design & development', 'თამაშის დიზაინი და პროგრამირება'),
+      field: t('Browser strategy game', 'სტრატეგიული თამაში'),
+      tech: 'React, TypeScript, Canvas, WebGL, Zustand, Supabase',
+      title: t('A strategy campaign that runs in the browser', 'სტრატეგიული თამაში პირდაპირ ბრაუზერში'),
+      blurb: t('A map-based strategy game with persistent progress and adaptive graphics.', 'სტრატეგიული თამაში პროგრესის შენახვითა და ადაპტიური გრაფიკით.'),
+      problem: t('A strategy campaign asks players to track a map, manage resources and make decisions over many sessions. The challenge was to fit all of that into a browser on different devices.',
+        'სტრატეგიულ თამაშში მოთამაშე რუკას აკვირდება, რესურსებს მართავს და თამაშს რამდენიმე სესიად აგრძელებს. ამოცანა იყო, ეს ყველაფერი სხვადასხვა მოწყობილობის ბრაუზერში მოგვექცია.'),
+      action: t('I worked on the link between the map, headquarters, treasury and commander progression. The game adjusts visual effects to the device and saves each commander’s progress.',
+        'ვიმუშავე რუკის, შტაბის, ბიუჯეტისა და მეთაურის განვითარების სისტემების ერთმანეთთან დაკავშირებაზე. თამაში გრაფიკულ ეფექტებს მოწყობილობის შესაძლებლობებს არგებს და თითოეული მეთაურის პროგრესს ინახავს.'),
+      outcome: t('Players can open a link, start a fictional campaign on a real map and return to their saved decisions in another session. The leaderboard gives them a way to compare progress.',
+        'მოთამაშეს შეუძლია ბმულიდან გახსნას თამაში, რეალურ რუკაზე დაიწყოს გამოგონილი კამპანია და მოგვიანებით შენახული ადგილიდან გააგრძელოს. შედეგების შედარება რეიტინგის ცხრილშიც შეუძლია.'),
+      alt: t('Front Line browser strategy game', 'Front Line-ის სტრატეგიული თამაში ბრაუზერში')
     }
   ]
   return { lang, t, name, first, last, role, coach, title, description, intro, available, city, languages,

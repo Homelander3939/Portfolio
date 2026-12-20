@@ -1,9 +1,13 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { base, credentials, email, github, linkedIn, profile, studio, udemy } from './content.mjs'
+import { base, credentials, email, github, linkedIn, profile, udemy } from './content.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+const version = file => createHash('sha256').update(readFileSync(root + 'assets/' + file)).digest('hex').slice(0,10)
+const cssVersion = version('site.css')
+const jsVersion = version('site.js')
 function write(path, body) {
   mkdirSync(dirname(root + path), {recursive: true})
   writeFileSync(root + path, body.trim() + '\n')
@@ -44,18 +48,36 @@ function schema(p, project, title, description, image) {
     description: p.summary, homeLocation: {'@type':'Place', name:p.city},
     knowsLanguage: ['ka', 'en', 'ru'],
     knowsAbout: ['Scrum', 'Kanban', 'Agile coaching', 'Jira', 'AI automation', 'Product management'],
-    worksFor: [{'@type':'Organization', name:p.jobs[0].company}, {'@type':'Organization', name:'Devso Labs', url:studio, founder:{'@id':base+'#person'}}],
+    worksFor: {'@type':'Organization', name:p.jobs[0].company},
     alumniOf: p.education.map(([,name]) => ({'@type':'CollegeOrUniversity', name})),
     hasCredential: credentials.map(([short,name,issuer]) => ({'@type':'EducationalOccupationalCredential',name, alternateName:short, recognizedBy:{'@type':'Organization',name:issuer}}))
   }
+  const author = {'@id':person['@id']}
   const webpage = {
-    '@type': project ? 'Article' : 'ProfilePage', '@id':url + '#page', url, name:title,
+    '@type': project ? 'Article' : 'ProfilePage', '@id':url+'#page', url, name:title,
     description, inLanguage:p.lang, image, isPartOf:{'@id':base+'#website'},
-    ...(project ? {headline:project.title, author:{'@id':person['@id']}, about:{'@type':'Thing', name:project.name, url:project.url}, mainEntityOfPage:url}
-      : {mainEntity:{'@id':person['@id']}, hasPart:p.projects.map(q => ({'@type':'Article',name:q.title,url:absolute(p.lang,q)}))})
+    ...(project ? {
+      headline:project.title, author, mainEntityOfPage:url,
+      about:{'@type':'Thing',name:project.name,url:project.url},
+      articleBody:[project.problem, project.action, project.outcome].join(' ')
+    } : {
+      mainEntity:author,
+      hasPart:p.projects.map(q=>({'@type':'Article','@id':absolute(p.lang,q)+'#page',
+        name:q.name+' — '+q.title,description:q.blurb,url:absolute(p.lang,q),author}))
+    })
+  }
+  const navigation = project ? {
+    '@type':'BreadcrumbList',
+    itemListElement:[
+      {'@type':'ListItem',position:1,name:p.name,item:absolute(p.lang)},
+      {'@type':'ListItem',position:2,name:project.name,item:url}
+    ]
+  } : {
+    '@type':'ItemList',name:p.t('Projects','პროექტები'),'@id':url+'#projects',
+    itemListElement:p.projects.map((q,i)=>({'@type':'ListItem',position:i+1,name:q.name,url:absolute(p.lang,q)}))
   }
   return JSON.stringify({'@context':'https://schema.org','@graph':[
-    {'@type':'WebSite','@id':base+'#website',url:base,name:'Anania Devsurashvili',inLanguage:['en','ka']}, webpage, person
+    {'@type':'WebSite','@id':base+'#website',url:base,name:'Anania Devsurashvili',inLanguage:['en','ka']}, webpage, person, navigation
   ]},null,2).replaceAll('<','\\u003c')
 }
 
@@ -64,12 +86,12 @@ function page(p, project, body) {
   const url = absolute(lang, project)
   const prefix = '../'.repeat(route(lang,project).split('/').length - 1) || './'
   const home = project ? '../../' : ''
-  const title = project ? project.name + ' | ' + project.title + ' | ' + name : p.title
-  const description = project ? project.blurb + ' ' + project.outcome : p.description
-  const image = base + `assets/share-${lang}.jpg`
-  const alt = name + ' — ' + p.role + ' & ' + p.coach
+  const title = project ? project.name + ' — ' + project.field + ' | ' + name : p.title
+  const description = project ? project.title + '. ' + project.blurb : p.description
+  const image = base + `assets/share-${project ? project.slug+'-' : ''}${lang}.jpg`
+  const alt = project ? project.name+' — '+project.title : name + ' — ' + p.role + ' & ' + p.coach
   const nav = [
-    ['home',t('Home','მთავარი')], ['projects',t('Work','ნამუშევრები')],
+    ['home',t('Home','მთავარი')], ['projects',t('Projects','პროექტები')],
     ['journey',t('Experience','გამოცდილება')], ['about',t('About','ჩემ შესახებ')]
   ]
   return `<!doctype html>
@@ -85,6 +107,7 @@ function page(p, project, body) {
   <link rel="canonical" href="${url}">
   ${['en','ka','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${absolute(l,project)}">`).join('\n  ')}
   <link rel="alternate" type="text/plain" title="${name}" href="${prefix}llms-full.txt">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="${prefix}llms.txt">
   <link rel="sitemap" type="application/xml" href="${prefix}sitemap.xml">
   <meta property="og:type" content="${project?'article':'profile'}">
   <meta property="og:site_name" content="Anania Devsurashvili">
@@ -94,6 +117,7 @@ function page(p, project, body) {
   <meta property="og:locale" content="${locale(lang)}">
   <meta property="og:locale:alternate" content="${locale(other(lang))}">
   <meta property="og:image" content="${image}">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${escape(alt)}">
@@ -104,9 +128,9 @@ function page(p, project, body) {
   <meta name="twitter:image:alt" content="${escape(alt)}">
   <link rel="icon" href="${prefix}assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="${prefix}assets/fonts/${t('space-grotesk','noto-sans-georgian')}.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${prefix}assets/site.css">
+  <link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">
   <script type="application/ld+json">${schema(p,project,title,description,image)}</script>
-  <script defer src="${prefix}assets/site.js"></script>
+  <script defer src="${prefix}assets/site.js?v=${jsVersion}"></script>
 </head>
 <body id="top"${project ? ' class="case-page"' : ''}>
   <a class="skip" href="#main">${t('Skip to content','გადადით შინაარსზე')}</a>
@@ -152,6 +176,7 @@ function artwork(p, prefix) {
   return `<div class="portrait">
     <div class="drawing" aria-hidden="true">
       <div class="mesh"></div><div class="disc"></div><div class="ticks"></div><div class="arc"></div>
+      <div class="orbit orbit-near"><i></i></div><div class="orbit orbit-far"><i></i></div>
       <div class="marks"><i></i><i></i><i></i><i></i></div>
       <div class="coordinates">41°43′ N &nbsp; 44°47′ E</div>
     </div>
@@ -162,19 +187,21 @@ function artwork(p, prefix) {
 
 function cover(q, prefix, eager=false) {
   const src = prefix+'assets/'+q.slug
-  const img = q.slug === 'betsson'
-    ? '<span class="betsson-logo" aria-hidden="true">betsson</span>'
-    : q.slug === 'anania-tv'
-      ? `<img class="tv-icon" src="${src}.png" width="512" height="512" alt=""><span class="tv-label" aria-hidden="true">ANANIA</span>`
-      : `<img class="screen" src="${src}.webp" ${eager?'fetchpriority="high"':'loading="lazy"'} alt="${q.alt}">`
-  return `<div class="cover ${q.slug}">${img}</div>`
+  const load = eager ? 'fetchpriority="high"' : 'loading="lazy"'
+  return `<div class="cover ${q.slug}">
+    <div class="desktop-shot">
+      <div class="browser-bar" aria-hidden="true"><i></i>${new URL(q.url).hostname.replace(/^www\./,'')}</div>
+      <img class="screen" src="${src}.webp" width="1440" height="900" ${load} decoding="async" alt="${q.alt}">
+    </div>
+    <img class="phone-shot" src="${src}-mobile.webp" width="420" height="860" ${load} decoding="async" alt="">
+  </div>`
 }
 
 function home(p,prefix) {
   const {t,first,last,role,coach,intro,available,projects,jobs,education,categories} = p
-  const job = j => `<div class="position">
+  const job = j => `<div class="position"${j.company === 'Betsson Group' ? ' id="betsson"' : ''}>
     <p class="date">${j.date}</p>
-    <div><h3>${j.url?`<a href="${j.url}">${j.company} ${icon('upRight')}</a>`:j.company}</h3>
+    <div><h3>${j.company}</h3>
     <p class="role">${escape(j.role)}</p></div>
     <p>${j.text}</p>
   </div>`
@@ -187,7 +214,7 @@ function home(p,prefix) {
           <p class="identity">${role} <i>/</i> ${coach} <i>/</i> ${t('Founder','დამფუძნებელი')}</p>
           <p class="intro">${intro}</p>
           <div class="actions">
-            <a href="#projects" class="button primary">${t('View my work','ნამუშევრები')}${icon('down')}</a>
+            <a href="#projects" class="button primary">${t('View projects','პროექტები')}${icon('down')}</a>
             ${cvLink(p,prefix)}
           </div>
           <div class="social">${social}</div>
@@ -197,30 +224,41 @@ function home(p,prefix) {
     </section>
     <section id="projects" class="section wrap" aria-labelledby="work-title">
       <div class="section-top">
-        <div id="work-title">${heading(t('Selected work','რჩეული ნამუშევრები'))}</div>
-        <div hidden class="filters" role="group" aria-label="${t('Filter work','ნამუშევრების გაფილტვრა')}">
+        <div id="work-title">${heading(t('Projects','პროექტები'))}</div>
+        <div hidden class="filters" role="group" aria-label="${t('Filter projects','პროექტების გაფილტვრა')}">
           ${Object.entries(categories).map(([id,label])=>`<button data-filter="${id}" aria-pressed="${id==='all'}">${escape(label)}</button>`).join('\n          ')}
         </div>
       </div>
       <div class="gallery">
-        ${projects.map(q=>`<a class="project" href="work/${q.slug}/" data-group="${q.category}">
-          ${cover(q,prefix)}
-          <div class="project-heading"><h3>${q.name}</h3>${icon('upRight')}</div>
-          <p>${q.blurb}</p>
-        </a>`).join('\n        ')}
+        ${projects.map(q=>`<article class="project" data-group="${q.category}">
+          <a class="project-link" href="work/${q.slug}/">
+            ${cover(q,prefix)}
+            <div class="project-heading"><h3>${q.name}</h3><span>${icon('arrow')}</span></div>
+            <p>${q.blurb}</p>
+          </a>
+          <div class="project-info">
+            <span>${q.field}</span>
+            <a href="${q.url}" aria-label="${t('Live site','საიტზე გადასვლა')} — ${q.name}">${t('Live site','საიტზე გადასვლა')} ${icon('upRight')}</a>
+          </div>
+        </article>`).join('\n        ')}
       </div>
     </section>
     <section id="journey" class="section wrap">
-      <div class="section-top">${heading(t('Experience','გამოცდილება'))}${cvLink(p,prefix)}</div>
-      ${jobs.slice(0,4).map(job).join('\n      ')}
-      <details><summary>${t('Earlier roles and contracts','წინა პოზიციები და პროექტები')}</summary>${jobs.slice(4).map(job).join('')}</details>
+      <div class="section-top">${heading(t('Work experience','სამუშაო გამოცდილება'))}${cvLink(p,prefix)}</div>
+      <div class="timeline">${jobs.slice(0,4).map(job).join('\n      ')}</div>
+      <details><summary>${t('Earlier roles and contracts','წინა პოზიციები და კონტრაქტები')}</summary>${jobs.slice(4).map(job).join('')}</details>
     </section>
     <section id="about" class="section wrap about">
+      <div class="highlights">
+        <a href="#expertise"><strong>${credentials.length}</strong>${t('Scrum credentials','Scrum სერტიფიკატი')}</a>
+        <a href="#impact"><strong>560</strong>${t('Practice questions written','სავარჯიშო კითხვა')}</a>
+        <a href="#journey"><strong>44</strong>${t('Teaching hours in my blockchain course','საკონტაქტო საათი ბლოკჩეინის კურსში')}</a>
+      </div>
       <div>
         ${heading(t('About me','ჩემ შესახებ'))}
-        <p class="large">${t('I like working on both sides of a product decision.','მიყვარს როგორც გუნდთან მუშაობა, ისე თავად პროდუქტის შექმნა.')}</p>
-        <p>${t('As a Scrum Master, I help teams decide what they can finish and where they need help. As a founder, I have to make those same calls about my own products. That shapes how I coach.',
-              'როგორც Scrum Master, გუნდებს ვეხმარები განსაზღვრონ, რისი დასრულება შეუძლიათ და სად სჭირდებათ დახმარება. როგორც დამფუძნებელი, იმავე გადაწყვეტილებებს საკუთარ პროდუქტებზე ვიღებ. ამ გამოცდილებას გუნდებთან მუშაობის დროსაც ვიყენებ.')}</p>
+        <p class="large">${t('What’s holding up the next release?','რა გვიშლის ხელს ახალი ვერსიის გამოშვებაში?')}</p>
+        <p>${t('I start by looking at where work waits. Sometimes a team needs a clearer sprint goal. Sometimes two teams are waiting for the same decision. I bring the right people together and use the next release to see what helped.',
+              'ჯერ ვარკვევ, სად ფერხდება სამუშაო. ზოგჯერ გუნდს სპრინტის მიზნის დაზუსტება სჭირდება, ზოგჯერ კი ორი გუნდი ერთსა და იმავე გადაწყვეტილებას ელოდება. ვკრებ საკითხზე პასუხისმგებელ ადამიანებს და შემდეგი ვერსიის გამოშვებისას ერთად ვაფასებთ, რამ იმუშავა.')}</p>
         <p>${t('I’m based in Tbilisi and work European hours. I’m open to full-time Scrum Master and delivery roles, team coaching contracts and AI automation projects.',
               'ვცხოვრობ თბილისში და ვმუშაობ ევროპის დროით. მაინტერესებს Scrum Master-ისა და პროექტების მართვის პოზიციები სრული განაკვეთით. ასევე ვთანამშრომლობ გუნდებთან ქოუჩინგისა და AI ავტომატიზაციის პროექტებზე.')}</p>
         <p>${p.languages}</p>
@@ -246,7 +284,7 @@ function study(p,q,prefix) {
   const next = projects[(projects.indexOf(q)+1)%projects.length]
   return `
     <article class="wrap study">
-      <a class="back" href="../../#projects">${icon('back')} ${t('Selected work','რჩეული ნამუშევრები')}</a>
+      <a class="back" href="../../#projects">${icon('back')} ${t('Projects','პროექტები')}</a>
       <div class="study-head">
         <div>
           <p class="kicker">${q.name} &nbsp; / &nbsp; ${q.field}</p>
@@ -254,7 +292,13 @@ function study(p,q,prefix) {
           <p>${escape(q.role)}</p>
 ${q.url?`          <a class="button primary" href="${q.url}">${t('Visit','ნახეთ')} ${q.name} ${icon('upRight')}</a>`:''}
         </div>
-        ${cover(q,prefix,true)}
+        <div class="study-preview">
+          ${cover(q,prefix,true)}
+          <div class="preview-links">
+            <a href="${prefix}assets/${q.slug}.webp">${t('Desktop view','კომპიუტერის ვერსია')} ${icon('upRight')}</a>
+            <a href="${prefix}assets/${q.slug}-mobile.webp">${t('Mobile view','მობილური ვერსია')} ${icon('upRight')}</a>
+          </div>
+        </div>
       </div>
       <div class="story">
         ${[[t('The problem','ამოცანა'),q.problem],[t('My part','ჩემი როლი'),q.action],[t('The result','შედეგი'),q.outcome],[t('Tools & methods','ინსტრუმენტები და მეთოდები'),q.tech]].map(([label,txt])=>`<section>${heading(label)}<p>${txt}</p></section>`).join('\n        ')}
@@ -267,6 +311,17 @@ ${q.url?`          <a class="button primary" href="${q.url}">${t('Visit','ნა
 const profiles = ['en', 'ka'].map(profile)
 const urls = []
 for (const p of profiles) {
+  // Keep previously shared links useful while retiring their case studies.
+  for (const [slug, anchor] of [['betsson','betsson'],['anania-tv','projects']]) {
+    const home = absolute(p.lang)
+    write(route(p.lang)+'work/'+slug+'/index.html', `<!doctype html>
+<html lang="${p.lang}"><head>
+<meta charset="utf-8"><title>${p.name}</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="${home}">
+<meta http-equiv="refresh" content="0;url=../../#${anchor}">
+</head><body><a href="../../#${anchor}">${p.name}</a></body></html>`)
+  }
   for (const project of [null,...p.projects]) {
     urls.push(absolute(p.lang,project))
     write(route(p.lang,project)+'index.html',page(p,project,prefix=>project?study(p,project,prefix):home(p,prefix)))
@@ -276,6 +331,12 @@ write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(url=>`  <url><loc>${url}</loc></url>`).join('\n')}
 </urlset>`)
+write('robots.txt',`# This policy is effective when served at the host root.
+User-agent: *
+Allow: /
+
+Sitemap: ${base}sitemap.xml`)
+
 const sections = (p,full) => `# ${p.name}
 
 > ${p.summary}
@@ -283,14 +344,14 @@ const sections = (p,full) => `# ${p.name}
 - [${p.title}](${absolute(p.lang)})
 - [CV (PDF)](${base}assets/${cvFile(p.lang)})
 - ${p.available} · ${p.city}
-- [LinkedIn](${linkedIn}) · [GitHub](${github}) · [Devso Labs](${studio}) · [Udemy](${udemy})
+- [LinkedIn](${linkedIn}) · [GitHub](${github}) · [Udemy](${udemy})
 - ${email}
 
-## ${p.t('Selected work','რჩეული ნამუშევრები')}
+## ${p.t('Projects','პროექტები')}
 
 ${p.projects.map(q=>`- [${q.name}](${absolute(p.lang,q)}): ${q.blurb}${full?` ${q.role}. ${q.action} ${q.outcome}${q.url?' '+q.url:''}`:''}`).join('\n')}
 ${full?`
-## ${p.t('Experience','გამოცდილება')}
+## ${p.t('Work experience','სამუშაო გამოცდილება')}
 
 ${p.jobs.map(j=>`- ${j.company} — ${j.role} (${j.date}). ${j.text}`).join('\n')}
 

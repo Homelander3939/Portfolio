@@ -21,6 +21,19 @@ try {
     `})
     await page.evaluate(()=>document.fonts.ready)
     await page.screenshot({path:out+'share-'+lang+'.jpg',quality:92})
+    for (const project of p.projects) {
+      await page.goto(new URL(`../${lang==='ka'?'ka/':''}work/${project.slug}/index.html`,import.meta.url).href)
+      await page.addStyleTag({content:`
+        .mast,footer,.back,.story,.next,.study-head .button,.preview-links{display:none}
+        .study{padding:0;width:1100px}
+        .study-head{height:630px;padding:0;gap:4%}
+        .study-head h1{font-size:48px}
+        :lang(ka) .study-head h1{font-size:37px}
+        .study-head>div:first-child:after{content:"${p.name}";display:block;margin-top:38px;font-size:20px}
+      `})
+      await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.cover img')].map(el=>el.decode()))})
+      await page.screenshot({path:out+`share-${project.slug}-${lang}.jpg`,quality:86})
+    }
     await page.evaluate(({title,body})=>{
       document.querySelectorAll('style').forEach(e=>e.remove())
       document.title=title
@@ -46,11 +59,11 @@ function cv({lang,t,name,role,coach,city,summary,jobs,education,projects,languag
       <p><a href="mailto:${email}">${email}</a> &nbsp; / &nbsp; <a href="${linkedIn}">LinkedIn</a> &nbsp; / &nbsp; <a href="${github}">GitHub</a> &nbsp; / &nbsp; <a href="${home}">${t('Portfolio','პორტფოლიო')}</a></p>
     </header>
     <p>${summary}</p>
-    <h3>${t('Selected experience','სამუშაო გამოცდილება')}</h3>
-    ${jobs.slice(0,4).map(position).join('')}
-    <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები')}</strong> · ${jobs.slice(4).map(j=>j.company+' ('+j.role+', '+j.date.match(/\d{4}/g).join('–')+')').join(' · ')}</p>
-    <h3>${t('Product work','პროდუქტები')}</h3>
-    ${projects.filter(q=>q.category!=='teams').map(q=>`<p><a href="${home}work/${q.slug}/">${q.name}</a> · ${q.blurb}</p>`).join('')}
+    <h3>${t('Work experience','სამუშაო გამოცდილება')}</h3>
+    ${jobs.slice(0,3).map(position).join('')}
+    <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები')}</strong> · ${jobs.slice(3).map(j=>j.company+' ('+j.role+', '+j.date.match(/\d{4}/g).join('–')+')').join(' · ')}</p>
+    <h3>${t('Projects','პროექტები')}</h3>
+    ${projects.map(q=>`<p><a href="${home}work/${q.slug}/">${q.name}</a> · ${q.blurb}</p>`).join('')}
     <h3>${t('Skills and credentials','უნარები და სერტიფიკატები')}</h3>
     <p>Scrum, Kanban, Jira, Confluence, Miro, ${t('team coaching, release planning, AI automation','გუნდების ქოუჩინგი, რელიზების დაგეგმვა, AI ავტომატიზაცია')}</p>
     <p>Scrum Alliance · CSM &nbsp; / &nbsp; Scrum.org · ${credentials.slice(1).map(c=>c[0]).join(', ')}</p>
