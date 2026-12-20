@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { base, credentials, email, github, linkedIn, profile, udemy } from './content.mjs'
+import { base, credentials, email, github, linkedIn, profile } from './content.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const version = file => createHash('sha256').update(readFileSync(root + 'assets/' + file)).digest('hex').slice(0,10)
@@ -18,7 +18,7 @@ const cvFile = lang => `Anania-Devsurashvili-CV-${lang.toUpperCase()}.pdf`
 const other = lang => lang === 'ka' ? 'en' : 'ka'
 const locale = lang => lang === 'ka' ? 'ka_GE' : 'en_US'
 const absolute = (lang, project) => base + route(lang, project)
-const links = [linkedIn, github, udemy]
+const links = [linkedIn, github]
 const icons = {
   upRight: '<path d="M5 19 19 5M5 5h14v14"/>',
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
@@ -49,6 +49,7 @@ function schema(p, project, title, description, image) {
     knowsLanguage: ['ka', 'en', 'ru'],
     knowsAbout: ['Scrum', 'Kanban', 'Agile coaching', 'Jira', 'AI automation', 'Product management'],
     worksFor: {'@type':'Organization', name:p.jobs[0].company},
+    affiliation: {'@type':'CollegeOrUniversity', name:p.jobs.find(j=>j.id==='alte').company},
     alumniOf: p.education.map(([,name]) => ({'@type':'CollegeOrUniversity', name})),
     hasCredential: credentials.map(([short,name,issuer]) => ({'@type':'EducationalOccupationalCredential',name, alternateName:short, recognizedBy:{'@type':'Organization',name:issuer}}))
   }
@@ -199,7 +200,7 @@ function cover(q, prefix, eager=false) {
 
 function home(p,prefix) {
   const {t,first,last,role,coach,intro,available,projects,jobs,education,categories} = p
-  const job = j => `<div class="position"${j.company === 'Betsson Group' ? ' id="betsson"' : ''}>
+  const job = j => `<div class="position"${j.id ? ' id="'+j.id+'"' : ''}>
     <p class="date">${j.date}</p>
     <div><h3>${j.company}</h3>
     <p class="role">${escape(j.role)}</p></div>
@@ -211,7 +212,7 @@ function home(p,prefix) {
         <div class="lead">
           <p class="status">${escape(available)}</p>
           <h1 id="name">${first} <br>${last}<span>.</span></h1>
-          <p class="identity">${role} <i>/</i> ${coach} <i>/</i> ${t('Founder','დამფუძნებელი')}</p>
+          <p class="identity"><span>${role} <i>/</i> ${coach}</span> <span>${escape(p.interest)}</span></p>
           <p class="intro">${intro}</p>
           <div class="actions">
             <a href="#projects" class="button primary">${t('View projects','პროექტები')}${icon('down')}</a>
@@ -251,8 +252,8 @@ function home(p,prefix) {
     <section id="about" class="section wrap about">
       <div class="highlights">
         <a href="#expertise"><strong>${credentials.length}</strong>${t('Scrum credentials','Scrum სერტიფიკატი')}</a>
-        <a href="#impact"><strong>560</strong>${t('Practice questions written','სავარჯიშო კითხვა')}</a>
-        <a href="#journey"><strong>44</strong>${t('Teaching hours in my blockchain course','საკონტაქტო საათი ბლოკჩეინის კურსში')}</a>
+        <a href="#impact"><strong>3+</strong>${t('Years teaching at Alte University','წელი ალტე უნივერსიტეტში')}</a>
+        <a href="#alte"><strong>44</strong>${t('Teaching hours in my blockchain course','საკონტაქტო საათი ბლოკჩეინის კურსში')}</a>
       </div>
       <div>
         ${heading(t('About me','ჩემ შესახებ'))}
@@ -271,8 +272,8 @@ function home(p,prefix) {
         <details><summary>${t('Education','განათლება')}</summary>
           ${education.map(([degree,school,date])=>`<p><strong>${degree}</strong><br>${school} · ${date}</p>`).join('')}
         </details>
-        <details id="impact"><summary>${t('Teaching & courses','სწავლება და კურსები')}</summary>
-          <p>${p.teaching}</p><a href="${udemy}">${t('View courses','კურსების ნახვა')} ${icon('upRight')}</a>
+        <details id="impact"><summary>${t('University teaching','სწავლება უნივერსიტეტში')}</summary>
+          <p>${p.teaching}</p>
         </details>
       </div>
     </section>
@@ -344,7 +345,8 @@ const sections = (p,full) => `# ${p.name}
 - [${p.title}](${absolute(p.lang)})
 - [CV (PDF)](${base}assets/${cvFile(p.lang)})
 - ${p.available} · ${p.city}
-- [LinkedIn](${linkedIn}) · [GitHub](${github}) · [Udemy](${udemy})
+- [LinkedIn](${linkedIn}) · [GitHub](${github})
+- [${p.t('University teaching','სწავლება უნივერსიტეტში')}](${absolute(p.lang)}#impact) — ${p.teaching}
 - ${email}
 
 ## ${p.t('Projects','პროექტები')}
@@ -359,7 +361,6 @@ ${p.jobs.map(j=>`- ${j.company} — ${j.role} (${j.date}). ${j.text}`).join('\n'
 
 ${p.education.map(row=>'- '+row.join(', ')).join('\n')}
 ${credentials.map(row=>'- '+row.join(', ')).join('\n')}
-- ${p.teaching}
 - ${p.languages}
 `:''}`
 write('llms.txt',sections(profiles[0],false)+`

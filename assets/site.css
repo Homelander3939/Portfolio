@@ -67,6 +67,8 @@ nav a[aria-current]::after{transform:scaleX(1)}
 .lead h1{font-size:calc(var(--wrap) * .082);line-height:.99;letter-spacing:-.053em;font-weight:660;margin:26px 0 24px -.046em}
 .lead h1 span{margin-left:.022em}
 .identity{color:#ededed;line-height:1.4;letter-spacing:-.026em;font-weight:500;font-size:clamp(17px,1.53vw,23px)}
+.identity span{display:block}
+.identity span+span{margin-top:.22em;color:#c4c4c8;font-size:.92em}
 .identity i{font-style:normal;color:var(--orange);font-weight:400;margin-inline:.3em}
 .intro{font-size:clamp(16px,1.28vw,19px);line-height:1.62;letter-spacing:-.012em;max-width:29em;margin-top:15px;text-wrap:pretty}
 .actions,.social,.social a,.social button{display:flex;align-items:center}

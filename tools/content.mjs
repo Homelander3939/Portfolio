@@ -8,7 +8,6 @@ export const base = location.href.replace(/\/*$/, '/')
 export const email = 'ananiadevsurashvili@gmail.com'
 export const linkedIn = 'https://www.linkedin.com/in/anania-devsurashvili/'
 export const github = 'https://github.com/Homelander3939'
-export const udemy = 'https://www.udemy.com/user/anania-devsurashvili/'
 export const studio = 'https://devsolabs.com/'
 export const credentials = [
   ['CSM', 'Certified ScrumMaster', 'Scrum Alliance'],
@@ -26,6 +25,7 @@ export function profile(lang) {
   const name = first + ' ' + last
   const role = t('Senior Scrum Master', 'უფროსი Scrum Master')
   const coach = t('Agile Coach', 'Agile ქოუჩი')
+  const interest = t('AI & Tech Enthusiast', 'AI-ისა და ტექნოლოგიების ენთუზიასტი')
   const title = t(name + ' | Senior Scrum Master & Agile Coach', name + ' | Scrum Master და Agile ქოუჩი')
   const intro = t(
     'I’ve worked in IT for 8 years, including 6 years leading and coaching software teams.',
@@ -50,16 +50,16 @@ export function profile(lang) {
         'პროდუქტისა და ოპერაციების გუნდებთან ერთად ვნერგავ Scrum-სა და Kanban-ს. ვაწყობ Jira-ს დაფებს. რეტროსპექტივებზე ვაანალიზებთ ამოცანების შესრულების დროსა და მიმდინარე სამუშაოს მოცულობას, რათა ვიპოვოთ შეფერხების მიზეზები.')
     },
     {
-      company: 'Betsson Group', role: t('Scrum Master & Agile Coach', 'Scrum Master და Agile ქოუჩი'),
+      id: 'betsson', company: 'Betsson Group', role: t('Scrum Master & Agile Coach', 'Scrum Master და Agile ქოუჩი'),
       date: t('Mar 2021 – Jan 2024', 'მარ 2021 – იან 2024'),
       text: t('I recruited and coached a team of interns who delivered two internal platforms for support assessment and candidate testing. I also coordinated teams in Georgia and Ireland on Europebet’s AWS infrastructure.',
         'სტაჟიორებისგან ჩამოვაყალიბე გუნდი, რომელმაც მხარდაჭერის თანამშრომელთა შეფასებისა და კანდიდატების ტესტირების ორი შიდა პლატფორმა შექმნა. Europebet-ის AWS ინფრასტრუქტურის პროექტზე საქართველოსა და ირლანდიის გუნდების მუშაობას ვუწევდი კოორდინაციას.')
     },
     {
-      company: t('Alte University', 'ალტე უნივერსიტეტი'), role: t('IT Lecturer', 'IT მიმართულების ლექტორი'),
-      date: t('From Sep 2022', 'სექ 2022-დან'),
-      text: t('I designed a five-credit blockchain course with 44 contact hours and taught smart contracts, technology history and Agile project management in English.',
-        'შევადგინე ბლოკჩეინის ტექნოლოგიების ხუთკრედიტიანი კურსი 44 საკონტაქტო საათით. ინგლისურად ვასწავლიდი ჭკვიან კონტრაქტებს, ტექნოლოგიების ისტორიასა და პროექტების მართვას Agile მიდგომით.')
+      id: 'alte', company: t('Alte University', 'ალტე უნივერსიტეტი'), role: t('Professor, Faculty of Information Technology', 'IT ფაკულტეტის პროფესორი'),
+      date: t('Sep 2022 – Present', 'სექ 2022 – დღემდე'),
+      text: t('I teach IT project management and artificial intelligence. I also designed a five-credit course on blockchain and smart contracts with 44 contact hours.',
+        'სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ასევე შევიმუშავე ბლოკჩეინისა და ჭკვიანი კონტრაქტების ხუთკრედიტიანი კურსი, რომელიც 44 საკონტაქტო საათს მოიცავს.')
     },
     {
       company: 'IT STEP Academy Georgia', role: t('IT Project Manager', 'IT პროექტების მენეჯერი'),
@@ -84,8 +84,8 @@ export function profile(lang) {
     [t('M.A. in Public Management', 'საჯარო მმართველობის მაგისტრი'), t('German University of Administrative Sciences Speyer', 'შპაიერის ადმინისტრაციულ მეცნიერებათა გერმანული უნივერსიტეტი'), '2018 – 2021'],
     [t('B.A. in Social and Political Science', 'სოციალურ და პოლიტიკურ მეცნიერებათა ბაკალავრი'), t('Ivane Javakhishvili Tbilisi State University', 'ივანე ჯავახიშვილის სახელობის თბილისის სახელმწიფო უნივერსიტეტი'), '2014 – 2018']
   ]
-  const teaching = t('I wrote 320 practice questions for the PSM I exam and 240 for PAL I. Both courses are on Udemy.',
-    'PSM I გამოცდისთვის 320 სავარჯიშო კითხვა შევადგინე, PAL I-ისთვის კი 240. ორივე კურსი ხელმისაწვდომია Udemy-ზე.')
+  const teaching = t('I’ve been a professor in Alte University’s Faculty of Information Technology for more than three years. I teach IT project management and artificial intelligence. I use both in my own work, from helping software teams plan releases to building AI tools for newsrooms.',
+    'სამ წელზე მეტია, ალტე უნივერსიტეტის IT ფაკულტეტის პროფესორი ვარ. სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ორივე მიმართულებით თავადაც ვმუშაობ. დეველოპერების გუნდებს ახალი ვერსიების გამოშვების დაგეგმვაში ვეხმარები და რედაქციებისთვის AI ინსტრუმენტებს ვქმნი.')
   const categories = {
     all: t('All projects', 'ყველა'),
     product: t('Business tools', 'ბიზნესი'),
@@ -178,6 +178,6 @@ export function profile(lang) {
       alt: t('Front Line browser strategy game', 'Front Line-ის სტრატეგიული თამაში ბრაუზერში')
     }
   ]
-  return { lang, t, name, first, last, role, coach, title, description, intro, available, city, languages,
+  return { lang, t, name, first, last, role, coach, interest, title, description, intro, available, city, languages,
     jobs, education, teaching, categories, projects, summary }
 }

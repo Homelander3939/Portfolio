@@ -48,13 +48,13 @@ try {
   }
 } finally {await browser.close()}
 
-function cv({lang,t,name,role,coach,city,summary,jobs,education,projects,languages}) {
+function cv({lang,t,name,role,coach,interest,city,summary,jobs,education,projects,languages}) {
   const home = base+(lang==='ka'?'ka/':'')
   const position = j => `<div class="position-cv"><div><strong>${j.company}</strong> · ${j.role}</div><time>${j.date}</time></div><p>${j.text}</p>`
   return `<article>
     <header>
       <h1>${name}</h1>
-      <h2>${role} · ${coach} · ${t('Founder','დამფუძნებელი')}</h2>
+      <h2>${role} · ${coach} · ${interest}</h2>
       <p>${city} · ${t('Remote, European hours','დისტანციურად, ევროპის დროით')}</p>
       <p><a href="mailto:${email}">${email}</a> &nbsp; / &nbsp; <a href="${linkedIn}">LinkedIn</a> &nbsp; / &nbsp; <a href="${github}">GitHub</a> &nbsp; / &nbsp; <a href="${home}">${t('Portfolio','პორტფოლიო')}</a></p>
     </header>

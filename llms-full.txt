@@ -5,7 +5,8 @@
 - [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://homelander3939.github.io/Portfolio/)
 - [CV (PDF)](https://homelander3939.github.io/Portfolio/assets/Anania-Devsurashvili-CV-EN.pdf)
 - Open to full-time & contract work · Tbilisi, Georgia
-- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/) · [GitHub](https://github.com/Homelander3939) · [Udemy](https://www.udemy.com/user/anania-devsurashvili/)
+- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/) · [GitHub](https://github.com/Homelander3939)
+- [University teaching](https://homelander3939.github.io/Portfolio/#impact) — I’ve been a professor in Alte University’s Faculty of Information Technology for more than three years. I teach IT project management and artificial intelligence. I use both in my own work, from helping software teams plan releases to building AI tools for newsrooms.
 - ananiadevsurashvili@gmail.com
 
 ## Projects
@@ -21,7 +22,7 @@
 
 - Caucasus Auto Import — Senior Scrum Master & Agile Coach (Jan 2024 – Present). I work with product and operations teams to introduce Scrum and Kanban. I configure Jira boards and use cycle time and work in progress to spot bottlenecks in retrospectives.
 - Betsson Group — Scrum Master & Agile Coach (Mar 2021 – Jan 2024). I recruited and coached a team of interns who delivered two internal platforms for support assessment and candidate testing. I also coordinated teams in Georgia and Ireland on Europebet’s AWS infrastructure.
-- Alte University — IT Lecturer (From Sep 2022). I designed a five-credit blockchain course with 44 contact hours and taught smart contracts, technology history and Agile project management in English.
+- Alte University — Professor, Faculty of Information Technology (Sep 2022 – Present). I teach IT project management and artificial intelligence. I also designed a five-credit course on blockchain and smart contracts with 44 contact hours.
 - IT STEP Academy Georgia — IT Project Manager (Jun 2019 – Mar 2021). I ran IT education programs, international hackathons and innovation summits, coordinating instructors, operations staff and partners.
 - Soy Erasmus Valencia — IT Project Manager & SEO Lead (Jan 2020 – Jun 2022). On a remote contract, I coordinated website releases and technical SEO work with developers and designers in Trello.
 - Parliament of Georgia — Researcher (2018 – 2024). I worked on policy research, international youth projects and digital communications for the Sports and Youth Affairs Committee.
@@ -36,7 +37,6 @@
 - PSPO I, Professional Scrum Product Owner I, Scrum.org
 - PSK I, Professional Scrum with Kanban I, Scrum.org
 - PAL I, Professional Agile Leadership I, Scrum.org
-- I wrote 320 practice questions for the PSM I exam and 240 for PAL I. Both courses are on Udemy.
 - Georgian (native), English (professional), Russian (basic)
 
 # ანანია დევსურაშვილი
@@ -46,7 +46,8 @@
 - [ანანია დევსურაშვილი | Scrum Master და Agile ქოუჩი](https://homelander3939.github.io/Portfolio/ka/)
 - [CV (PDF)](https://homelander3939.github.io/Portfolio/assets/Anania-Devsurashvili-CV-KA.pdf)
 - ღია ვარ დასაქმებისა და თანამშრომლობისთვის · თბილისი, საქართველო
-- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/) · [GitHub](https://github.com/Homelander3939) · [Udemy](https://www.udemy.com/user/anania-devsurashvili/)
+- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/) · [GitHub](https://github.com/Homelander3939)
+- [სწავლება უნივერსიტეტში](https://homelander3939.github.io/Portfolio/ka/#impact) — სამ წელზე მეტია, ალტე უნივერსიტეტის IT ფაკულტეტის პროფესორი ვარ. სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ორივე მიმართულებით თავადაც ვმუშაობ. დეველოპერების გუნდებს ახალი ვერსიების გამოშვების დაგეგმვაში ვეხმარები და რედაქციებისთვის AI ინსტრუმენტებს ვქმნი.
 - ananiadevsurashvili@gmail.com
 
 ## პროექტები
@@ -62,7 +63,7 @@
 
 - Caucasus Auto Import — უფროსი Scrum Master და Agile ქოუჩი (იან 2024 – დღემდე). პროდუქტისა და ოპერაციების გუნდებთან ერთად ვნერგავ Scrum-სა და Kanban-ს. ვაწყობ Jira-ს დაფებს. რეტროსპექტივებზე ვაანალიზებთ ამოცანების შესრულების დროსა და მიმდინარე სამუშაოს მოცულობას, რათა ვიპოვოთ შეფერხების მიზეზები.
 - Betsson Group — Scrum Master და Agile ქოუჩი (მარ 2021 – იან 2024). სტაჟიორებისგან ჩამოვაყალიბე გუნდი, რომელმაც მხარდაჭერის თანამშრომელთა შეფასებისა და კანდიდატების ტესტირების ორი შიდა პლატფორმა შექმნა. Europebet-ის AWS ინფრასტრუქტურის პროექტზე საქართველოსა და ირლანდიის გუნდების მუშაობას ვუწევდი კოორდინაციას.
-- ალტე უნივერსიტეტი — IT მიმართულების ლექტორი (სექ 2022-დან). შევადგინე ბლოკჩეინის ტექნოლოგიების ხუთკრედიტიანი კურსი 44 საკონტაქტო საათით. ინგლისურად ვასწავლიდი ჭკვიან კონტრაქტებს, ტექნოლოგიების ისტორიასა და პროექტების მართვას Agile მიდგომით.
+- ალტე უნივერსიტეტი — IT ფაკულტეტის პროფესორი (სექ 2022 – დღემდე). სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ასევე შევიმუშავე ბლოკჩეინისა და ჭკვიანი კონტრაქტების ხუთკრედიტიანი კურსი, რომელიც 44 საკონტაქტო საათს მოიცავს.
 - IT STEP Academy Georgia — IT პროექტების მენეჯერი (ივნ 2019 – მარ 2021). ვმართავდი IT საგანმანათლებლო პროგრამებს, საერთაშორისო ჰაკათონებსა და ინოვაციების სამიტებს. ვათანხმებდი ლექტორების, საორგანიზაციო გუნდისა და პარტნიორების მუშაობას.
 - Soy Erasmus Valencia — IT პროექტებისა და SEO-ს ხელმძღვანელი (იან 2020 – ივნ 2022). დისტანციურ პროექტზე დეველოპერებსა და დიზაინერებთან ერთად Trello-ში ვგეგმავდი ვებსაიტის განახლებებსა და ტექნიკური SEO-ს გაუმჯობესებას.
 - საქართველოს პარლამენტი — მკვლევარი (2018 – 2024). სპორტისა და ახალგაზრდულ საქმეთა კომიტეტში ვმუშაობდი კვლევებზე, საერთაშორისო ახალგაზრდულ პროექტებსა და ციფრულ კომუნიკაციაზე.
@@ -77,5 +78,4 @@
 - PSPO I, Professional Scrum Product Owner I, Scrum.org
 - PSK I, Professional Scrum with Kanban I, Scrum.org
 - PAL I, Professional Agile Leadership I, Scrum.org
-- PSM I გამოცდისთვის 320 სავარჯიშო კითხვა შევადგინე, PAL I-ისთვის კი 240. ორივე კურსი ხელმისაწვდომია Udemy-ზე.
 - ქართული (მშობლიური), ინგლისური (სამუშაო დონე), რუსული (საბაზისო)
