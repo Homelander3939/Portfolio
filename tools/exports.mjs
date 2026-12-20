@@ -24,7 +24,7 @@ try {
     for (const project of p.projects) {
       await page.goto(new URL(`../${lang==='ka'?'ka/':''}work/${project.slug}/index.html`,import.meta.url).href)
       await page.addStyleTag({content:`
-        .mast,footer,.back,.story,.next,.study-head .button,.preview-links{display:none}
+        .mast,footer,.back,.story,.walkthrough,.next,.study-head .button,.preview-links{display:none}
         .study{padding:0;width:1100px}
         .study-head{height:630px;padding:0;gap:4%}
         .study-head h1{font-size:48px}

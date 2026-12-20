@@ -9,6 +9,13 @@
 - [University teaching](https://homelander3939.github.io/Portfolio/#impact) — I’ve been a professor in Alte University’s Faculty of Information Technology for more than three years. I teach IT project management and artificial intelligence. I use both in my own work, from helping software teams plan releases to building AI tools for newsrooms.
 - ananiadevsurashvili@gmail.com
 
+## Blog
+
+- [All articles](https://homelander3939.github.io/Portfolio/blog/)
+- [The work that starts after a booking](https://homelander3939.github.io/Portfolio/blog/start-with-the-booking/): Why I built SmartBookly around the appointment, and where an AI assistant fits into the work that comes next.
+- [Where did the work spend its time waiting?](https://homelander3939.github.io/Portfolio/blog/where-work-waits/): A practical retrospective for work that keeps waiting for a decision, a reviewer or another team.
+- [Which translation still needs an editor?](https://homelander3939.github.io/Portfolio/blog/translation-needs-an-editor/): How I track a story and each of its five language editions at TechNewsList.
+
 ## Projects
 
 - [TechNewsList](https://homelander3939.github.io/Portfolio/work/technewslist/): An AI-assisted newsroom with editorial checks across five languages. Founder & AI product manager. I defined separate checks for research, drafting, translation and distribution. I set rules for when an AI agent should pause for review and when it can continue to the next step. TechNewsList publishes in five languages. I can check which edition or translation needs attention and review reader traffic separately from automated visits. https://technewslist.com/en
@@ -49,6 +56,13 @@
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/) · [GitHub](https://github.com/Homelander3939)
 - [სწავლება უნივერსიტეტში](https://homelander3939.github.io/Portfolio/ka/#impact) — სამ წელზე მეტია, ალტე უნივერსიტეტის IT ფაკულტეტის პროფესორი ვარ. სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ორივე მიმართულებით თავადაც ვმუშაობ. დეველოპერების გუნდებს ახალი ვერსიების გამოშვების დაგეგმვაში ვეხმარები და რედაქციებისთვის AI ინსტრუმენტებს ვქმნი.
 - ananiadevsurashvili@gmail.com
+
+## ბლოგი
+
+- [ყველა სტატია](https://homelander3939.github.io/Portfolio/ka/blog/)
+- [რა ხდება ჯავშნის შემდეგ?](https://homelander3939.github.io/Portfolio/ka/blog/start-with-the-booking/): რატომ დავიწყე SmartBookly-ის შექმნა ჯავშნების კალენდრით და რა საქმეში ეხმარება გუნდს AI ასისტენტი.
+- [სად და რატომ ფერხდებოდა სამუშაო?](https://homelander3939.github.io/Portfolio/ka/blog/where-work-waits/): როგორ გამოვიყენოთ რეტროსპექტივა, როცა გუნდი გადაწყვეტილებას, გადამოწმებას ან სხვა გუნდის პასუხს ელოდება.
+- [რომელ თარგმანს სჭირდება რედაქტირება?](https://homelander3939.github.io/Portfolio/ka/blog/translation-needs-an-editor/): როგორ ვადევნებ თვალს TechNewsList-ზე სტატიასა და მის ხუთ ენობრივ ვერსიას.
 
 ## პროექტები
 

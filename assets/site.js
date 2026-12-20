@@ -67,7 +67,7 @@ if (filters) {
     }
   })
 
-  const entries = Array.from(nav.children, link => [link, document.querySelector(link.hash)])
+  const entries = [...nav.querySelectorAll('a[href^="#"]')].map(link=>[link,document.querySelector(link.hash)])
   let queued = false
   function highlight() {
     const active = entries.filter(([, section]) => section.getBoundingClientRect().top <= innerHeight * 0.34).at(-1) || entries[0]
@@ -92,6 +92,19 @@ if (filters) {
 }
 
 const copy = document.querySelector('[data-copy]')
+const demoControls = document.querySelector('[data-demo-controls]')
+if (demoControls) {
+  const buttons = [...demoControls.querySelectorAll('[data-demo-view]')]
+  const panels = [...document.querySelectorAll('[data-demo-frame]')]
+  function selectDemo(index) {
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
+    panels.forEach((panel,i)=>{ panel.hidden = i!==index })
+  }
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>selectDemo(index)))
+  selectDemo(0)
+  demoControls.hidden = false
+}
+
 if (navigator.clipboard && copy) {
   const label = copy.querySelector('span')
   const original = label.textContent

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "portfolio-blog": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["tools/blog-mcp.mjs"],
+      "tools": ["*"]
+    }
+  }
+}

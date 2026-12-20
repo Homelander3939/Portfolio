@@ -1,0 +1,203 @@
+import { execFile } from 'node:child_process'
+import { randomUUID } from 'node:crypto'
+import { mkdir, mkdtemp, open, readFile, readdir, realpath, rename, rm, rmdir, stat, symlink, writeFile } from 'node:fs/promises'
+import { homedir, tmpdir } from 'node:os'
+import { basename, join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { promisify } from 'node:util'
+import sharp from 'sharp'
+import { base, profile } from './content.mjs'
+import { blogRoute, draftInput, languages, loadPosts, renderMarkdown, slugField } from './blog-content.mjs'
+
+const exec = promisify(execFile)
+export const root = fileURLToPath(new URL('../',import.meta.url))
+export const imageChoices = Object.fromEntries([
+  ...profile('en').projects.map(project=>[project.slug,project.name]),
+  ['anania-devsurashvili','Portrait']
+])
+export const dataDir = process.env.PORTFOLIO_EDITOR_DATA ||
+  join(process.env.LOCALAPPDATA || homedir(),'PortfolioEditor')
+export const inbox = join(dataDir,'images')
+const draftDir = join(dataDir,'drafts')
+const text = value => JSON.stringify(value,null,2)+'\n'
+const limit = 8 * 1024 * 1024
+const remote = 'origin'
+const branch = 'main'
+
+const git = async (cwd,...args) => (await exec('git',['-c','credential.username=Homelander3939',...args],{
+  cwd, timeout:120_000, maxBuffer:2_000_000,
+  env:{...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'Never'}
+})).stdout
+const draftPath = slug => join(draftDir,slugField.parse(slug)+'.json')
+const readJson = async file => JSON.parse(await readFile(file,'utf8'))
+const contents = post => ({
+  slug:post.slug,tags:post.tags,series:post.series,
+  ...(post.en?{en:post.en}:{}),...(post.ka?{ka:post.ka}:{})
+})
+export const urlsFor = post => Object.fromEntries(languages.filter(lang=>post[lang])
+  .map(lang=>[lang,base+blogRoute(lang,post.slug)]))
+
+export async function publishedPosts(repo = root) {
+  try {
+    await git(repo,'rev-parse','--verify',remote+'/'+branch)
+  } catch { return loadPosts(repo) }
+  const filenames = (await git(repo,'ls-tree','-r','--name-only',remote+'/'+branch,'--','blog-content'))
+    .trim().split(/\r?\n/).filter(name=>/^blog-content\/[a-z0-9-]+\.json$/.test(name))
+  return (await Promise.all(filenames.map(async name=>
+    JSON.parse(await git(repo,'show',remote+'/'+branch+':'+name))
+  ))).sort((a,b)=>b.published.localeCompare(a.published))
+}
+
+export async function getDraft(slug) {
+  const {coverData,...draft} = await readJson(draftPath(slug))
+  return {...draft,hasUpload:Boolean(coverData)}
+}
+
+export async function drafts() {
+  await mkdir(draftDir,{recursive:true})
+  const records = await Promise.all((await readdir(draftDir)).filter(name=>name.endsWith('.json'))
+    .map(name=>getDraft(basename(name,'.json'))))
+  return records.map(post=>({
+    slug:post.slug,title:(post.en||post.ka)?.title??post.slug,saved:post.saved,
+    editing:Boolean(post.expected)
+  })).sort((a,b)=>b.saved.localeCompare(a.saved))
+}
+
+async function normalizeCover(image) {
+  let bytes
+  if (image.base64) {
+    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(image.base64)) throw Error('Upload must be a base64-encoded image.')
+    bytes = Buffer.from(image.base64,'base64')
+  } else {
+    await mkdir(inbox,{recursive:true})
+    if (!/^[\p{L}\p{N} _.-]+\.(jpe?g|png|webp)$/iu.test(image.inboxFile)) throw Error('Use a JPEG, PNG or WebP filename from the inbox.')
+    const file = await realpath(join(inbox,image.inboxFile))
+    if (dirname(file)!==await realpath(inbox)) throw Error('Image must be inside the inbox.')
+    if ((await stat(file)).size>limit) throw Error('Choose an image under 8 MB.')
+    bytes = await readFile(file)
+  }
+  if (bytes.length>limit) throw Error('Choose an image under 8 MB.')
+  const input = sharp(bytes,{limitInputPixels:30_000_000,failOn:'error'})
+  const info = await input.metadata()
+  if (!['jpeg','png','webp'].includes(info.format) || (info.pages??1)>1) throw Error('Choose a still JPEG, PNG or WebP.')
+  return (await input.rotate().resize(1200,630,{fit:'cover'}).flatten({background:'#171719'})
+    .jpeg({quality:83,mozjpeg:true}).toBuffer()).toString('base64')
+}
+
+export async function saveDraft(input, repo = root) {
+  const values = draftInput.parse(input)
+  const path = draftPath(values.slug)
+  await mkdir(draftDir,{recursive:true})
+  let previous
+  try { previous = await readJson(path) } catch (error) { if (error.code!=='ENOENT') throw error }
+  const published = (await publishedPosts(repo)).find(post=>post.slug===values.slug)
+  if (values.publishedVersion && values.publishedVersion!==published?.updated) {
+    throw Error('The published version has changed. Reload it before saving.')
+  }
+  if (values.publishedVersion) previous = undefined
+  let coverData = previous?.coverData
+  let image = previous?.image || published?.image
+  if (values.image) {
+    const {project,base64,inboxFile} = values.image
+    if ([project,base64,inboxFile].filter(Boolean).length!==1) throw Error('Choose one image source.')
+    if (project) {
+      if (!Object.hasOwn(imageChoices,project)) throw Error('Choose an existing portfolio cover.')
+      image = 'assets/'+project+'.webp'
+      coverData = undefined
+    } else {
+      coverData = await normalizeCover(values.image)
+      image = 'assets/blog/'+values.slug+'-'+randomUUID().slice(0,8)+'.jpg'
+    }
+  }
+  const draft = {...contents(values),image,coverData,saved:new Date().toISOString(),
+    expected:previous ? previous.expected : published?.updated ?? null}
+  const staging = path+'.'+randomUUID()+'.tmp'
+  await writeFile(staging,text(draft),{flag:'wx'})
+  await rename(staging,path)
+  return getDraft(values.slug)
+}
+
+export async function previewDraft(slug, lang) {
+  if (!languages.includes(lang)) throw Error('Choose English or Georgian.')
+  const draft = await readJson(draftPath(slug))
+  const article = draft[lang]
+  if (!article) throw Error('Save that language to preview it.')
+  return {title:article.title,description:article.description,alt:article.alt,
+    body:renderMarkdown(article.body),image:draft.image,hasUpload:Boolean(draft.coverData)}
+}
+
+export async function draftImage(slug) {
+  const draft = await readJson(draftPath(slug))
+  if (!draft.coverData) throw Error('No uploaded image for this draft.')
+  return Buffer.from(draft.coverData,'base64')
+}
+
+export async function publishDraft(slug, repo = root) {
+  const draft = await readJson(draftPath(slug))
+  if (!draft.en && !draft.ka) throw Error('Add an article in at least one language.')
+  if (!draft.image) throw Error('Add a cover image and localized alternative text.')
+  const lockPath = join(dataDir,'publish.lock')
+  let lock
+  try { lock = await open(lockPath,'wx') }
+  catch (error) {
+    if (error.code==='EEXIST') throw Error('A publish is already running. Check the editor before retrying.')
+    throw error
+  }
+  let workspace
+  let worktree
+  let checkedOut = false
+  try {
+    await git(repo,'fetch',remote,branch+':refs/remotes/'+remote+'/'+branch)
+    workspace = await mkdtemp(join(tmpdir(),'portfolio-publish-'))
+    worktree = join(workspace,'checkout')
+    await git(repo,'worktree','add','--detach',worktree,remote+'/'+branch)
+    checkedOut = true
+    const current = loadPosts(worktree).find(post=>post.slug===slug)
+    if (current && text(contents(current))===text(contents(draft)) && current.image===draft.image) {
+      return {status:'already-published',urls:urlsFor(current)}
+    }
+    if ((current?.updated ?? null)!==draft.expected) throw Error('This article changed on main. Reload the published version before editing.')
+    if (languages.some(lang=>current?.[lang] && !draft[lang])) throw Error('Keep every published language when updating an article.')
+    const sitemap = await readFile(join(worktree,'sitemap.xml'),'utf8')
+    if (!sitemap.includes('<loc>'+base+'</loc>')) throw Error('Set SITE_URL to the current published site URL before publishing.')
+    const now = new Date().toISOString()
+    const post = {...contents(draft),image:draft.image,published:current?.published || now,updated:now}
+    if (draft.coverData && current?.image!==draft.image) {
+      const cover = join(worktree,post.image)
+      await mkdir(dirname(cover),{recursive:true})
+      await writeFile(cover,Buffer.from(draft.coverData,'base64'))
+    }
+    await writeFile(join(worktree,'blog-content',slug+'.json'),text(post))
+    const currentLock = await readFile(join(repo,'package-lock.json'))
+    const remoteLock = await readFile(join(worktree,'package-lock.json'))
+    if (!currentLock.equals(remoteLock)) throw Error('Dependencies changed on main. Update the local checkout and run npm ci.')
+    await symlink(join(repo,'node_modules'),join(worktree,'node_modules'),'junction')
+    await exec(process.execPath,[join(worktree,'tools','build.mjs')],{cwd:worktree,timeout:60_000})
+    const stage = ['blog-content/'+slug+'.json','blog','ka/blog','index.html','ka/index.html','sitemap.xml','llms.txt','llms-full.txt']
+    if (draft.coverData) stage.push(post.image)
+    await git(worktree,'-c','core.safecrlf=false','add','--',...stage)
+    await git(worktree,'-c','user.name=Homelander3939','-c','user.email=254849185+Homelander3939@users.noreply.github.com',
+      'commit','-m','Publish blog article: '+slug)
+    const commit = (await git(worktree,'rev-parse','HEAD')).trim()
+    await git(worktree,'push',remote,'HEAD:refs/heads/'+branch)
+    // The saved draft may have been edited during the Git push.
+    const latest = await readJson(draftPath(slug))
+    if (latest.saved===draft.saved) {
+      const pending = draftPath(slug)+'.'+randomUUID()+'.tmp'
+      await writeFile(pending,text({...latest,expected:post.updated}))
+      await rename(pending,draftPath(slug))
+    }
+    return {status:'pushed',commit,urls:urlsFor(post)}
+  } finally {
+    try {
+      if (checkedOut) {
+        await rm(join(worktree,'node_modules'),{force:true}).catch(()=>{})
+        await git(repo,'worktree','remove','--force',worktree)
+      }
+      if (workspace) await rmdir(workspace)
+    } finally {
+      await lock.close()
+      await rm(lockPath,{force:true})
+    }
+  }
+}

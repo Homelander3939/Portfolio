@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict'
+import { spawn, execFile } from 'node:child_process'
+import { mkdtemp, rm, symlink } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { promisify } from 'node:util'
+import { createInterface } from 'node:readline'
+import { once } from 'node:events'
+import { Client } from '@modelcontextprotocol/client'
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
+import { chromium } from 'playwright'
+
+const checkout = fileURLToPath(new URL('../',import.meta.url))
+const tempRoot = tmpdir()
+const fixture = await mkdtemp(join(tempRoot,'portfolio-editor-test-'))
+const git = promisify(execFile)
+const remote = join(fixture,'remote.git')
+const repo = join(fixture,'checkout')
+const env = {...process.env,PORTFOLIO_EDITOR_DATA:join(fixture,'editor'),PORTFOLIO_EDITOR_PORT:'4329'}
+const client = new Client({name:'portfolio-editor-test',version:'1.0.0'})
+let connected = false
+let admin
+let browser
+async function call(name,args={}) {
+  const result = await client.callTool({name,arguments:args})
+  assert(!result.isError,result.content[0].text)
+  return JSON.parse(result.content[0].text)
+}
+try {
+  await git('git',['clone','--bare','--local',checkout,remote])
+  await git('git',['clone',remote,repo])
+  await symlink(join(checkout,'node_modules'),join(repo,'node_modules'),'junction')
+  await client.connect(new StdioClientTransport({
+    command:process.execPath,args:[join(repo,'tools','blog-mcp.mjs')],env
+  }))
+  connected = true
+  assert.equal((await client.listTools()).tools.length,5)
+  const initial = await call('portfolio_list_posts')
+  assert(initial.published.length>=3)
+  const slug = 'test-publishing-flow-'+Date.now()
+  const article = {
+    slug,series:'AI',tags:['Test'],
+    en:{title:'Publishing workflow test',description:'A fixture used to verify local publishing.',
+      alt:'A sample portfolio cover',body:'A paragraph for the fixture article.\n\n## Review\n\n<script>alert(1)</script>\n\nThe review text ends here.'},
+    image:{project:'technewslist'}
+  }
+  await call('portfolio_save_draft',article)
+  const preview = await call('portfolio_preview_draft',{slug,lang:'en'})
+  assert(preview.body.includes('&lt;script&gt;'))
+  assert.equal((await call('portfolio_list_posts')).published.length,initial.published.length)
+
+  admin = spawn(process.execPath,[join(repo,'tools','blog-admin.mjs')],{env,stdio:['ignore','pipe','inherit']})
+  const [line] = await once(createInterface({input:admin.stdout}),'line',{signal:AbortSignal.timeout(12000)})
+  const address = line.replace(/^Open /,'')
+  assert.equal((await fetch(new URL('/',address))).status,401)
+  browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'})
+  const page = await browser.newPage({viewport:{width:1400,height:920}})
+  await page.goto(address)
+  await page.getByRole('button',{name:article.en.title}).click()
+  await page.getByRole('button',{name:'Preview English'}).click()
+  await page.getByRole('region',{name:'Saved draft preview'}).waitFor({timeout:6000})
+  assert.equal(await page.locator('#preview h2').innerText(),article.en.title)
+  assert.equal(await page.frameLocator('#preview iframe').getByRole('heading',{name:'Review'}).count(),1)
+  await page.locator('input[type="file"]').setInputFiles(join(repo,'assets','blog','start-with-the-booking.jpg'))
+  await page.getByRole('button',{name:'Save draft',exact:true}).click()
+  await page.getByText('Draft saved locally. Preview it before publishing.').waitFor()
+  const uploaded = await call('portfolio_get_post',{slug,source:'draft'})
+  assert(uploaded.hasUpload)
+  const ready = await call('portfolio_publish_post',{slug,confirmed:true})
+  assert.equal(ready.status,'pushed')
+  assert(!ready.urls.ka)
+  const remotePage = (await git('git',['--git-dir',remote,'show','main:blog/'+slug+'/index.html'])).stdout
+  assert.match(remotePage,/BlogPosting/)
+  assert.doesNotMatch(remotePage,/hreflang="ka" href="[^"]+test-publishing-flow/)
+  assert.equal((await call('portfolio_publish_post',{slug,confirmed:true})).status,'already-published')
+  const live = await call('portfolio_get_post',{slug,source:'published'})
+  const {image,...original} = article
+  const revised = {...original,en:{...article.en,title:'Revised publishing workflow test'},publishedVersion:live.updated}
+  await call('portfolio_save_draft',revised)
+  assert.equal((await call('portfolio_publish_post',{slug,confirmed:true})).status,'pushed')
+  const published = await call('portfolio_get_post',{slug,source:'published'})
+  assert.equal(published.published,live.published)
+  assert.equal(published.image,live.image)
+  assert.equal(published.en.title,revised.en.title)
+  const remoteHome = (await git('git',['--git-dir',remote,'show','main:index.html'])).stdout
+  assert.equal((remoteHome.match(/class="post-card"/g)||[]).length,3)
+  assert(remoteHome.includes('Revised publishing workflow test'),'The newest article should appear on the homepage.')
+  console.log('Admin, MCP, private drafts, Markdown rendering, Git publishing, retries, article edits and latest-three selection passed.')
+} finally {
+  if (browser) await browser.close()
+  if (admin) admin.kill()
+  if (connected) await client.close()
+  // This directory was created for this run. Remove its dependency link first.
+  await rm(join(repo,'node_modules'),{force:true}).catch(()=>{})
+  if (dirname(fixture)===tempRoot && fixture.startsWith(join(tempRoot,'portfolio-editor-test-'))) {
+    await rm(fixture,{recursive:true,force:true,maxRetries:3,retryDelay:200})
+  }
+}

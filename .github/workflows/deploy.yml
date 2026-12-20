@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html robots.txt sitemap.xml llms.txt llms-full.txt _site/
-          cp -R assets ka work _site/
+          cp -R assets blog ka work _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { base, profile } from './content.mjs'
+import { blogRoute, loadPosts } from './blog-content.mjs'
 
 const root = new URL('../', import.meta.url)
 const pages = [...readFileSync(new URL('sitemap.xml',root),'utf8').matchAll(/<loc>(.+?)<\/loc>/g)].map(m=>m[1])
@@ -12,7 +13,8 @@ const toFile = url => {
   assert(path.href.startsWith(base),path.href)
   return new URL(path.href.slice(base.length).split(/[?#]/)[0]+(path.pathname.endsWith('/')?'index.html':''),root)
 }
-assert.equal(new Set(pages).size,2*(profile('en').projects.length+1))
+const blogPosts=loadPosts(fileURLToPath(root))
+assert.equal(new Set(pages).size,2*(profile('en').projects.length+2)+blogPosts.reduce((total,post)=>total+Number(Boolean(post.en))+Number(Boolean(post.ka)),0))
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--disable-gpu']})
 const errors=[]
 try {
@@ -31,7 +33,9 @@ try {
     page.on('pageerror',e=>errors.push(String(e)))
     for(const url of pages) {
       const lang=url.startsWith(base+'ka/')?'ka':'en'
-      const isHome=!url.includes('/work/')
+      const isHome=url===base || url===base+'ka/'
+      const post=blogPosts.find(post=>url===base+blogRoute(lang,post.slug))
+      const isBlog=url===base+blogRoute(lang)
       await page.goto(url)
       const data=await page.evaluate(()=>({
         lang:document.documentElement.lang,
@@ -45,9 +49,13 @@ try {
       assert.equal(data.lang,lang)
       assert.equal(data.h1,1)
       assert.equal(data.canonical,url)
-      assert.equal(data.alternate.length,3)
+      assert.equal(data.alternate.length,post && !(post.en && post.ka)?2:3)
       assert(data.alternate.every(link=>pages.includes(link)))
-      assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':'Article'))
+      assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':post?'BlogPosting':isBlog?'CollectionPage':'Article'))
+      if(post) {
+        assert.equal(await page.locator('h1').innerText(),post[lang].title)
+        assert.equal(await page.locator('.article-cover').getAttribute('alt'),post[lang].alt)
+      }
       if(isHome){
         assert.equal(data.cards,6)
         assert.deepEqual(await page.locator('.project h3').allTextContents(),['TechNewsList','SmartBookly','Devso Labs','HRHubly','SportsBriefly','Front Line'])
@@ -66,6 +74,8 @@ try {
         assert.equal(contactLinks.length,2)
         assert(contactLinks.every(link=>new URL(link).protocol==='mailto:'&&new URL(link).searchParams.get('subject')))
         assert.notEqual(contactLinks[0],contactLinks[1])
+        const latest=blogPosts.filter(post=>post[lang]).slice(0,3)
+        assert.deepEqual(await page.locator('#latest h3').allTextContents(),latest.map(post=>post[lang].title))
       }
       for(const link of data.local){
         const file=toFile(link)
@@ -79,9 +89,14 @@ try {
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
         if(overflow>1)errors.push({url,width,js,overflow})
       }
-      if(js&&(isHome||url.includes('smartbookly'))){
+      if(js&&(isHome||url.includes('smartbookly')||isBlog)){
         const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
         for(const v of result.violations) errors.push({url,rule:v.id,nodes:v.nodes.map(n=>n.target)})
+      }
+      if(js&&url.endsWith('/work/smartbookly/')){
+        await page.locator('[data-demo-view="1"]').click()
+        assert(await page.locator('[data-demo-frame="1"]').isVisible())
+        assert(!await page.locator('[data-demo-frame="0"]').isVisible())
       }
       if(js&&isHome){
         await page.setViewportSize({width:390,height:844})

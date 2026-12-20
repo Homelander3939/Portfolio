@@ -3,14 +3,17 @@ import { createHash } from 'node:crypto'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { base, credentials, email, github, linkedIn, profile } from './content.mjs'
+import { blogRoute, escapeHtml, languages, loadPosts, renderMarkdown } from './blog-content.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+const posts = loadPosts(root)
+const localizedPosts = lang => posts.filter(post=>post[lang])
 const version = file => createHash('sha256').update(readFileSync(root + 'assets/' + file)).digest('hex').slice(0,10)
 const cssVersion = version('site.css')
 const jsVersion = version('site.js')
 function write(path, body) {
   mkdirSync(dirname(root + path), {recursive: true})
-  writeFileSync(root + path, body.trim() + '\n')
+  writeFileSync(root + path, body.replace(/^[ \t]+$/gm,'').trim() + '\n')
 }
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 const route = (lang, project) => (lang === 'ka' ? 'ka/' : '') + (project ? 'work/' + project.slug + '/' : '')
@@ -40,8 +43,8 @@ const social = `<a href="${linkedIn}">${icon('linkedIn')}LinkedIn</a><a href="${
 const heading = label => `<h2><i class="slashes" aria-hidden="true"></i>${label}</h2>`
 const cvLink = ({t, lang}, prefix) => `<a class="button" download href="${prefix}assets/${cvFile(lang)}">${icon('download')}${t('Download CV','CV-ის ჩამოტვირთვა')}</a>`
 
-function schema(p, project, title, description, image) {
-  const url = absolute(p.lang, project)
+function schema(p, project, title, description, image, blog) {
+  const url = blog ? base+blogRoute(p.lang,blog.post?.slug) : absolute(p.lang, project)
   const person = {
     '@type': 'Person', '@id': base + '#person', name: p.name,
     alternateName: p.t('ანანია დევსურაშვილი', 'Anania Devsurashvili'),
@@ -56,6 +59,21 @@ function schema(p, project, title, description, image) {
     hasCredential: credentials.map(([short,name,issuer]) => ({'@type':'EducationalOccupationalCredential',name, alternateName:short, recognizedBy:{'@type':'Organization',name:issuer}}))
   }
   const author = {'@id':person['@id']}
+  if (blog) {
+    const website = {'@type':'WebSite','@id':base+'#website',url:base,name:'Anania Devsurashvili',inLanguage:languages}
+    const {post} = blog
+    const entry = {'@id':url+'#page',url,inLanguage:p.lang,description,isPartOf:{'@id':website['@id']}}
+    const pageNode = post ? {
+      ...entry,'@type':'BlogPosting',headline:post[p.lang].title,mainEntityOfPage:url,author,
+      datePublished:post.published,dateModified:post.updated,articleSection:post.series,
+      keywords:post.tags,image
+    } : {...entry,'@type':'CollectionPage',name:title,mainEntity:{
+      '@type':'ItemList',itemListElement:localizedPosts(p.lang).map((entry,index)=>({
+        '@type':'ListItem',position:index+1,name:entry[p.lang].title,url:base+blogRoute(p.lang,entry.slug)
+      }))
+    }}
+    return JSON.stringify({'@context':'https://schema.org','@graph':[website,person,pageNode]}).replaceAll('<','\\u003c')
+  }
   const webpage = {
     '@type': project ? 'Article' : 'ProfilePage', '@id':url+'#page', url, name:title,
     description, inLanguage:p.lang, image, isPartOf:{'@id':base+'#website'},
@@ -84,15 +102,23 @@ function schema(p, project, title, description, image) {
   ]},null,2).replaceAll('<','\\u003c')
 }
 
-function page(p, project, body) {
+function page(p, project, body, blog) {
   const {lang,t,name} = p
-  const url = absolute(lang, project)
-  const prefix = '../'.repeat(route(lang,project).split('/').length - 1) || './'
-  const home = project ? '../../' : ''
-  const title = project ? project.name + ' — ' + project.field + ' | ' + name : p.title
-  const description = project ? project.title + '. ' + project.blurb : p.description
-  const image = base + `assets/share-${project ? project.slug+'-' : ''}${lang}.jpg`
-  const alt = project ? project.name+' — '+project.title : name + ' — ' + p.role + ' & ' + p.coach
+  const post = blog?.post
+  const translation = post?.[lang]
+  const here = blog ? blogRoute(lang,post?.slug) : route(lang,project)
+  const url = base + here
+  const prefix = '../'.repeat(here.split('/').length-1) || './'
+  const home = blog || project ? prefix+route(lang) : ''
+  const title = blog ? (translation?.title ?? t('Blog','ბლოგი')) + ' | ' + name
+    : project ? project.name + ' — ' + project.field + ' | ' + name : p.title
+  const description = blog ? translation?.description ?? t('Practical notes on Agile coaching, AI automation and the software I build.','ჩანაწერები Agile ქოუჩინგზე, AI ავტომატიზაციასა და ჩემ მიერ შექმნილ პროგრამებზე.')
+    : project ? project.title + '. ' + project.blurb : p.description
+  const image = base + (post?.image ?? `assets/share-${project ? project.slug+'-' : ''}${lang}.jpg`)
+  const alt = translation?.alt ?? (project ? project.name+' — '+project.title : name + ' — ' + p.role + ' & ' + p.coach)
+  const equivalents = (post ? languages.filter(l=>post[l]) : languages)
+  const equivalent = l=>blog ? blogRoute(l,post && post[l]?post.slug:undefined) : route(l,project)
+  const defaultLanguage = equivalents.includes('en')?'en':equivalents[0]
   const nav = [
     ['home',t('Home','მთავარი')], ['projects',t('Projects','პროექტები')],
     ['journey',t('Experience','გამოცდილება')], ['about',t('About','ჩემ შესახებ')]
@@ -108,22 +134,25 @@ function page(p, project, body) {
   <meta name="theme-color" content="#0b0b0c">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${url}">
-  ${['en','ka','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${absolute(l,project)}">`).join('\n  ')}
+  ${[...equivalents,'x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${base+equivalent(l==='x-default'?defaultLanguage:l)}">`).join('\n  ')}
+  <link rel="alternate" type="application/rss+xml" title="${t('Blog RSS','ბლოგის RSS')}" href="${prefix}${blogRoute(lang)}feed.xml">
   <link rel="alternate" type="text/plain" title="${name}" href="${prefix}llms-full.txt">
   <link rel="alternate" type="text/plain" title="llms.txt" href="${prefix}llms.txt">
   <link rel="sitemap" type="application/xml" href="${prefix}sitemap.xml">
-  <meta property="og:type" content="${project?'article':'profile'}">
+  <meta property="og:type" content="${post || project?'article':blog?'website':'profile'}">
   <meta property="og:site_name" content="Anania Devsurashvili">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:locale" content="${locale(lang)}">
-  <meta property="og:locale:alternate" content="${locale(other(lang))}">
+  ${equivalents.includes(other(lang))?`<meta property="og:locale:alternate" content="${locale(other(lang))}">`:''}
   <meta property="og:image" content="${image}">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${escape(alt)}">
+  <meta property="og:image:type" content="${image.endsWith('.webp')?'image/webp':'image/jpeg'}">
+  ${!image.endsWith('.webp')?'<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">':''}
+  <meta property="og:image:alt" content="${escapeHtml(alt)}">
+  ${post?`<meta property="article:published_time" content="${post.published}">
+  <meta property="article:modified_time" content="${post.updated}">
+  ${post.tags.map(tag=>`<meta property="article:tag" content="${escapeHtml(tag)}">`).join('\n  ')}`:''}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escape(title)}">
   <meta name="twitter:description" content="${escape(description)}">
@@ -132,7 +161,7 @@ function page(p, project, body) {
   <link rel="icon" href="${prefix}assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="${prefix}assets/fonts/${t('space-grotesk','noto-sans-georgian')}.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">
-  <script type="application/ld+json">${schema(p,project,title,description,image)}</script>
+  <script type="application/ld+json">${schema(p,project,title,description,image,blog)}</script>
   <script defer src="${prefix}assets/site.js?v=${jsVersion}"></script>
 </head>
 <body id="top"${project ? ' class="case-page"' : ''}>
@@ -141,10 +170,11 @@ function page(p, project, body) {
     <div class="wrap mast-row">
       <a class="brand" href="${home}#home" aria-label="${name}"><img src="${prefix}assets/mark.svg" alt="" width="64" height="36"></a>
       <nav id="nav" aria-label="${t('Main','მთავარი მენიუ')}">
-        ${nav.map(([id,label])=>`<a href="${home}#${id}"${id===(project?'projects':'home')?' aria-current="location"':''}>${label}</a>`).join('\n        ')}
+        ${nav.map(([id,label])=>`<a href="${home}#${id}"${!blog && id===(project?'projects':'home')?' aria-current="location"':''}>${label}</a>`).join('\n        ')}
+        <a href="${prefix}${blogRoute(lang)}"${blog?' aria-current="location"':''}>${t('Blog','ბლოგი')}</a>
       </nav>
       <div class="tools">
-        <div class="lang" role="group" aria-label="${t('Language','ენა')}">${['en','ka'].map(l=>l===lang?`<span aria-current="true">${l.toUpperCase()}</span>`:`<a href="${prefix}${route(l,project)}" lang="${l}" hreflang="${l}" aria-label="${l==='ka'?'KA — ქართული':'EN — English'}">${l.toUpperCase()}</a>`).join('<i>/</i>')}</div>
+        <div class="lang" role="group" aria-label="${t('Language','ენა')}">${languages.map(l=>l===lang?`<span aria-current="true">${l.toUpperCase()}</span>`:`<a href="${prefix}${equivalent(l)}" lang="${l}" hreflang="${l}" aria-label="${l==='ka'?'KA — ქართული':'EN — English'}">${l.toUpperCase()}</a>`).join('<i>/</i>')}</div>
         <a class="button talk" href="#contact">${t('Let’s talk','კონტაქტი')} ${icon('upRight')}</a>
         <button class="menu" aria-label="${t('Menu','მენიუ')}" aria-expanded="false" aria-controls="nav" hidden>${icon('menu')}${icon('close')}</button>
       </div>
@@ -247,6 +277,7 @@ function home(p,prefix) {
         </article>`).join('\n        ')}
       </div>
     </section>
+    ${latestPosts(p,prefix)}
     <section id="journey" class="section wrap">
       <div class="section-top">${heading(t('Work experience','სამუშაო გამოცდილება'))}${cvLink(p,prefix)}</div>
       <div class="timeline">${jobs.slice(0,4).map(job).join('\n      ')}</div>
@@ -305,6 +336,7 @@ ${q.url?`          <a class="button primary" href="${q.url}">${t('Visit','ნა
           </div>
         </div>
       </div>
+      ${projectWalkthrough(p,q,prefix)}
       <div class="story">
         ${[[t('The problem','ამოცანა'),q.problem],[t('My part','ჩემი როლი'),q.action],[t('The result','შედეგი'),q.outcome],[t('Tools & methods','ინსტრუმენტები და მეთოდები'),q.tech]].map(([label,txt])=>`<section>${heading(label)}<p>${txt}</p></section>`).join('\n        ')}
       </div>
@@ -313,7 +345,99 @@ ${q.url?`          <a class="button primary" href="${q.url}">${t('Visit','ნა
   `
 }
 
-const profiles = ['en', 'ka'].map(profile)
+function projectWalkthrough(p,q,prefix) {
+  const t = p.t
+  const demos = {
+    technewslist:[
+      [t('Browse the edition','გაეცანით გამოცემას'),t('The desktop front page features the lead story and lets readers move between language editions.','მთავარ გვერდზე ჩანს მთავარი სტატია და მკითხველს შეუძლია ენის შეცვლა.')],
+      [t('Read on a phone','წაიკითხეთ ტელეფონით'),t('The mobile front page keeps the lead story and the article list in one column.','მობილურ ვერსიაში მთავარი ამბავი და სტატიების სია ერთ სვეტად ჩანს.')]
+    ],
+    smartbookly:[
+      [t('Scan the calendar','ნახეთ კალენდარი'),t('In this sample workspace, the monthly calendar shows booked days and upcoming appointments at a glance.','ამ მაგალითში თვის კალენდარზე ერთი შეხედვით ჩანს დაჯავშნილი დღეები და მომავალი ვიზიტები.')],
+      [t('See the booking tools','ნახეთ ჯავშნის ინსტრუმენტები'),t('On a phone, the product page introduces online booking and shows how appointment tools fit together.','ტელეფონზე პროდუქტის გვერდი ონლაინ ჯავშნებს წარადგენს და აჩვენებს, როგორ უკავშირდება ერთმანეთს მათი მართვის ინსტრუმენტები.')]
+    ],
+    'front-line':[
+      [t('View the campaign map','ნახეთ კამპანიის რუკა'),t('The map brings the situation, resources and campaign actions into one browser view.','რუკაზე ერთ სივრცეში ჩანს მდგომარეობა, რესურსები და კამპანიის მოქმედებები.')],
+      [t('Open the mobile menu','ნახეთ მობილური მენიუ'),t('The mobile start screen lets players begin a campaign or return to their progress.','მობილური საწყისი ეკრანიდან მოთამაშეს შეუძლია კამპანიის დაწყება ან გაგრძელება.')]
+    ]
+  }
+  const views = demos[q.slug]
+  if (!views) return ''
+  return `<section class="walkthrough" aria-labelledby="walkthrough-title">
+    <div id="walkthrough-title">${heading(t('Product walkthrough','პროდუქტის მიმოხილვა'))}</div>
+    <div data-demo-controls hidden role="group" aria-label="${t('Choose a product view','აირჩიეთ ხედი')}">
+      ${views.map(([label],index)=>`<button type="button" data-demo-view="${index}" aria-pressed="${index===0}">${label}</button>`).join('')}
+    </div>
+    ${views.map(([label,caption],index)=>`<figure data-demo-frame="${index}">
+      <a href="${prefix}assets/${q.slug}${index?'-mobile':''}.webp"><img src="${prefix}assets/${q.slug}${index?'-mobile':''}.webp" loading="lazy" alt="${escapeHtml(q.name+' · '+label)}"></a>
+      <figcaption>${caption}</figcaption>
+    </figure>`).join('')}
+  </section>`
+}
+
+const seriesLabel = (p,key) => ({
+  Agile:p.t('Agile coaching','Agile ქოუჩინგი'),
+  AI:p.t('Applied AI','გამოყენებითი AI'),
+  Product:p.t('Building products','პროდუქტის შექმნა')
+})[key]
+const dateStamp = (lang,date) => `<time datetime="${date}">${new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(date))}</time>`
+
+function postGrid(p,prefix,entries) {
+  return `<div class="post-grid">${entries.map(post=>{
+    const entry = post[p.lang]
+    return `<article class="post-card">
+      <a href="${prefix+blogRoute(p.lang,post.slug)}">
+        <img src="${prefix+post.image}" decoding="async" loading="lazy" alt="">
+        <span class="post-meta">${seriesLabel(p,post.series)} <span aria-hidden="true">·</span> ${dateStamp(p.lang,post.published)}</span>
+        <h3>${escapeHtml(entry.title)}</h3>
+        <p>${escapeHtml(entry.description)}</p>
+        <span class="post-read" aria-hidden="true">${p.t('Read article','სტატიის წაკითხვა')} ${icon('arrow')}</span>
+      </a>
+    </article>`
+  }).join('\n')}</div>`
+}
+
+function latestPosts(p,prefix) {
+  const entries = localizedPosts(p.lang).slice(0,3)
+  if (!entries.length) return ''
+  return `<section class="section wrap" id="latest">
+    <div class="section-top">${heading(p.t('Latest from the blog','ახალი სტატიები'))}
+      <a class="button" href="${prefix+blogRoute(p.lang)}">${p.t('All articles','ყველა სტატია')} ${icon('arrow')}</a>
+    </div>
+    ${postGrid(p,prefix,entries)}
+  </section>`
+}
+
+function blogPage(p,prefix,post) {
+  const feed = `<a class="feed-link" href="${prefix+blogRoute(p.lang)}feed.xml">${p.t('Subscribe via RSS','გამოიწერეთ RSS-ით')} ${icon('upRight')}</a>`
+  if (!post) return `<section class="section wrap blog-index">
+    <div class="blog-index-head"><div><h1>${p.t('Blog','ბლოგი')}</h1>
+    <p>${p.t('What I’ve learned from coaching teams, working with AI and building software.','რას ვსწავლობ გუნდების ქოუჩინგისას, AI-სთან მუშაობისა და პროგრამული უზრუნველყოფის შექმნისას.')}</p></div>${feed}</div>
+    ${postGrid(p,prefix,localizedPosts(p.lang))}
+  </section>`
+  const entry = post[p.lang]
+  const related = localizedPosts(p.lang).filter(item=>item.slug!==post.slug).slice(0,2)
+  return `<div class="wrap blog-article">
+    <a class="back" href="${prefix+blogRoute(p.lang)}">${icon('back')} ${p.t('Blog','ბლოგი')}</a>
+    <article>
+      <header class="article-header">
+        <p class="post-meta">${seriesLabel(p,post.series)}</p>
+        <h1>${escapeHtml(entry.title)}</h1>
+        <p class="article-deck">${escapeHtml(entry.description)}</p>
+        <div class="post-meta"><a href="${prefix+route(p.lang)}#about">${escapeHtml(p.name)}</a><span aria-hidden="true">·</span>${dateStamp(p.lang,post.published)}
+          ${post.updated!==post.published?`<span>· ${p.t('Updated','განახლდა')} ${dateStamp(p.lang,post.updated)}</span>`:''}
+        </div>
+      </header>
+      <img class="article-cover" src="${prefix+post.image}" alt="${escapeHtml(entry.alt)}" fetchpriority="high">
+      <div class="article-copy">${renderMarkdown(entry.body.replaceAll('{{site}}',prefix+route(p.lang)))}
+        ${post.tags.length?`<ul class="post-tags" aria-label="${p.t('Topics','თემები')}">${post.tags.map(tag=>`<li>#${escapeHtml(tag)}</li>`).join('')}</ul>`:''}
+      </div>
+    </article>
+    ${related.length?`<aside class="article-related">${heading(p.t('More from the blog','სხვა სტატიები'))}${postGrid(p,prefix,related)}${feed}</aside>`:''}
+  </div>`
+}
+
+const profiles = languages.map(profile)
 const urls = []
 for (const p of profiles) {
   // Keep previously shared links useful while retiring their case studies.
@@ -331,10 +455,34 @@ for (const p of profiles) {
     urls.push(absolute(p.lang,project))
     write(route(p.lang,project)+'index.html',page(p,project,prefix=>project?study(p,project,prefix):home(p,prefix)))
   }
+  for (const post of [null,...localizedPosts(p.lang)]) {
+    const path = blogRoute(p.lang,post?.slug)
+    urls.push(base+path)
+    write(path+'index.html',page(p,null,prefix=>blogPage(p,prefix,post),{post}))
+  }
+  const channel = base+blogRoute(p.lang)
+  write(blogRoute(p.lang)+'feed.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>${escapeHtml(p.name+' · '+p.t('Blog','ბლოგი'))}</title>
+  <link>${channel}</link>
+  <description>${escapeHtml(p.t('Articles about Agile, AI and software.','სტატიები Agile-ზე, AI-სა და პროგრამულ უზრუნველყოფაზე.'))}</description>
+  <language>${p.lang}</language>
+  ${localizedPosts(p.lang).map(post=>`<item>
+    <title>${escapeHtml(post[p.lang].title)}</title>
+    <link>${channel+post.slug}/</link>
+    <guid>${channel+post.slug}/</guid>
+    <pubDate>${new Date(post.published).toUTCString()}</pubDate>
+    <description>${escapeHtml(post[p.lang].description)}</description>
+    ${post.tags.map(tag=>`<category>${escapeHtml(tag)}</category>`).join('')}
+  </item>`).join('\n')}
+</channel></rss>`)
 }
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(url=>`  <url><loc>${url}</loc></url>`).join('\n')}
+${urls.map(url=>{
+  const entry = posts.find(post=>languages.some(lang=>url===base+blogRoute(lang,post.slug)))
+  return `  <url><loc>${url}</loc>${entry?`<lastmod>${entry.updated}</lastmod>`:''}</url>`
+}).join('\n')}
 </urlset>`)
 write('robots.txt',`# This policy is effective when served at the host root.
 User-agent: *
@@ -352,6 +500,11 @@ const sections = (p,full) => `# ${p.name}
 - [LinkedIn](${linkedIn}) · [GitHub](${github})
 - [${p.t('University teaching','სწავლება უნივერსიტეტში')}](${absolute(p.lang)}#impact) — ${p.teaching}
 - ${email}
+
+## ${p.t('Blog','ბლოგი')}
+
+- [${p.t('All articles','ყველა სტატია')}](${base+blogRoute(p.lang)})
+${localizedPosts(p.lang).slice(0,full?undefined:6).map(post=>`- [${post[p.lang].title}](${base+blogRoute(p.lang,post.slug)}): ${post[p.lang].description}`).join('\n')}
 
 ## ${p.t('Projects','პროექტები')}
 

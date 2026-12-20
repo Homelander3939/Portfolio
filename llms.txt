@@ -9,6 +9,13 @@
 - [University teaching](https://homelander3939.github.io/Portfolio/#impact) — I’ve been a professor in Alte University’s Faculty of Information Technology for more than three years. I teach IT project management and artificial intelligence. I use both in my own work, from helping software teams plan releases to building AI tools for newsrooms.
 - ananiadevsurashvili@gmail.com
 
+## Blog
+
+- [All articles](https://homelander3939.github.io/Portfolio/blog/)
+- [The work that starts after a booking](https://homelander3939.github.io/Portfolio/blog/start-with-the-booking/): Why I built SmartBookly around the appointment, and where an AI assistant fits into the work that comes next.
+- [Where did the work spend its time waiting?](https://homelander3939.github.io/Portfolio/blog/where-work-waits/): A practical retrospective for work that keeps waiting for a decision, a reviewer or another team.
+- [Which translation still needs an editor?](https://homelander3939.github.io/Portfolio/blog/translation-needs-an-editor/): How I track a story and each of its five language editions at TechNewsList.
+
 ## Projects
 
 - [TechNewsList](https://homelander3939.github.io/Portfolio/work/technewslist/): An AI-assisted newsroom with editorial checks across five languages.

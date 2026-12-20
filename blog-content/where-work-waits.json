@@ -1,0 +1,24 @@
+{
+  "slug": "where-work-waits",
+  "series": "Agile",
+  "tags": [
+    "Agile coaching",
+    "Kanban",
+    "Software delivery"
+  ],
+  "image": "assets/blog/where-work-waits.jpg",
+  "published": "2026-12-20T20:26:10.825Z",
+  "updated": "2026-12-20T20:26:10.825Z",
+  "en": {
+    "title": "Where did the work spend its time waiting?",
+    "description": "A practical retrospective for work that keeps waiting for a decision, a reviewer or another team.",
+    "alt": "Portrait of Anania Devsurashvili",
+    "body": "A task can be open for a week and take a few hours to do. That gap is where I start when I’m helping a team understand a delay. Did the task need a reviewer? Did two teams need the same decision? The answer changes what we try next.\n\n## Bring one recent example\n\nPick a piece of work that crossed the finish line. Walk through when it started, when it changed hands and when it stopped. Jira and cycle time give us a starting point. The people who did the work can explain what was happening between the updates.\n\n## Change one handoff\n\nIf the most common wait is an approval, name the person who can give it and decide when to bring them in. If review is the problem, try making time for it before pulling new work. Write down the change and check the next release together."
+  },
+  "ka": {
+    "title": "სად და რატომ ფერხდებოდა სამუშაო?",
+    "description": "როგორ გამოვიყენოთ რეტროსპექტივა, როცა გუნდი გადაწყვეტილებას, გადამოწმებას ან სხვა გუნდის პასუხს ელოდება.",
+    "alt": "ანანია დევსურაშვილის პორტრეტი",
+    "body": "ამოცანა შეიძლება ერთი კვირა იყოს გახსნილი, მის შესრულებას კი მხოლოდ რამდენიმე საათი სჭირდებოდეს. როცა გუნდს შეფერხების მიზეზის პოვნაში ვეხმარები, ამ სხვაობით ვიწყებ. ვინმეს უნდა გადაემოწმებინა შედეგი? ორი გუნდი ერთსა და იმავე გადაწყვეტილებას ელოდა? შემდეგ ნაბიჯს პასუხის მიხედვით ვირჩევთ.\n\n## განიხილეთ ერთი ბოლო მაგალითი\n\nაირჩიეთ დასრულებული ამოცანა. გაიხსენეთ, როდის დაიწყო სამუშაო, როდის გადავიდა სხვასთან და სად შეჩერდა. Jira-ს დაფა და შესრულების დრო საუბრის დასაწყებად გამოგადგებათ. გუნდის წევრები კი აგიხსნიან, რა ხდებოდა სტატუსების ცვლილებებს შორის.\n\n## შეცვალეთ ერთი ნაბიჯი\n\nთუ ყველაზე ხშირად დამტკიცებას ელოდებით, გაარკვიეთ, ვის შეუძლია გადაწყვეტილების მიღება და როდის უნდა ჩაერთოს ის. თუ გადამოწმება ფერხდება, ახალი ამოცანის აღებამდე გამოყავით დრო უკვე შესრულებული სამუშაოს სანახავად. ცვლილება ჩაიწერეთ და შედეგი შემდეგი ვერსიის გამოშვებისას ერთად შეაფასეთ."
+  }
+}

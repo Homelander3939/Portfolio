@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Anania Devsurashvili · Blog</title>
+  <link>https://homelander3939.github.io/Portfolio/blog/</link>
+  <description>Articles about Agile, AI and software.</description>
+  <language>en</language>
+  <item>
+    <title>The work that starts after a booking</title>
+    <link>https://homelander3939.github.io/Portfolio/blog/start-with-the-booking/</link>
+    <guid>https://homelander3939.github.io/Portfolio/blog/start-with-the-booking/</guid>
+    <pubDate>Sun, 20 Dec 2026 20:26:11 GMT</pubDate>
+    <description>Why I built SmartBookly around the appointment, and where an AI assistant fits into the work that comes next.</description>
+    <category>Product design</category><category>AI</category><category>Scheduling</category>
+  </item>
+<item>
+    <title>Where did the work spend its time waiting?</title>
+    <link>https://homelander3939.github.io/Portfolio/blog/where-work-waits/</link>
+    <guid>https://homelander3939.github.io/Portfolio/blog/where-work-waits/</guid>
+    <pubDate>Sun, 20 Dec 2026 20:26:10 GMT</pubDate>
+    <description>A practical retrospective for work that keeps waiting for a decision, a reviewer or another team.</description>
+    <category>Agile coaching</category><category>Kanban</category><category>Software delivery</category>
+  </item>
+<item>
+    <title>Which translation still needs an editor?</title>
+    <link>https://homelander3939.github.io/Portfolio/blog/translation-needs-an-editor/</link>
+    <guid>https://homelander3939.github.io/Portfolio/blog/translation-needs-an-editor/</guid>
+    <pubDate>Sun, 20 Dec 2026 20:26:09 GMT</pubDate>
+    <description>How I track a story and each of its five language editions at TechNewsList.</description>
+    <category>AI</category><category>Editorial workflow</category><category>Localization</category>
+  </item>
+</channel></rss>
