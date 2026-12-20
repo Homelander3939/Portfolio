@@ -20,6 +20,8 @@ const locale = lang => lang === 'ka' ? 'ka_GE' : 'en_US'
 const absolute = (lang, project) => base + route(lang, project)
 const links = [linkedIn, github]
 const icons = {
+  pause: '<path d="M8.5 5.5v13m7-13v13" stroke-width="3"/>',
+  play: '<path d="M7 5v14l12-7Z" fill="currentColor"/>',
   upRight: '<path d="M5 19 19 5M5 5h14v14"/>',
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
   back: '<path d="M20 12H4m7 7-7-7 7-7"/>',
@@ -183,6 +185,7 @@ function artwork(p, prefix) {
     </div>
     <img class="photo" fetchpriority="high" src="${prefix}assets/anania-devsurashvili.webp" alt="${p.name}" width="1122" height="1402">
     <div class="local">${icon('location')}${p.city}<span hidden data-clock></span></div>
+    <button type="button" class="motion" hidden aria-label="${p.t('Pause rings','რგოლების გაჩერება')}" data-resume="${p.t('Resume rings','რგოლების ამოძრავება')}">${icon('pause')}${icon('play')}</button>
   </div>`
 }
 
@@ -235,7 +238,7 @@ function home(p,prefix) {
           <a class="project-link" href="work/${q.slug}/">
             ${cover(q,prefix)}
             <div class="project-heading"><h3>${q.name}</h3><span>${icon('arrow')}</span></div>
-            <p>${q.blurb}</p>
+            <p>${escape(q.caption)}</p>
           </a>
           <div class="project-info">
             <span>${q.field}</span>
@@ -257,9 +260,10 @@ function home(p,prefix) {
       </div>
       <div>
         ${heading(t('About me','ჩემ შესახებ'))}
-        <p class="large">${t('What’s holding up the next release?','რა გვიშლის ხელს ახალი ვერსიის გამოშვებაში?')}</p>
-        <p>${t('I start by looking at where work waits. Sometimes a team needs a clearer sprint goal. Sometimes two teams are waiting for the same decision. I bring the right people together and use the next release to see what helped.',
-              'ჯერ ვარკვევ, სად ფერხდება სამუშაო. ზოგჯერ გუნდს სპრინტის მიზნის დაზუსტება სჭირდება, ზოგჯერ კი ორი გუნდი ერთსა და იმავე გადაწყვეტილებას ელოდება. ვკრებ საკითხზე პასუხისმგებელ ადამიანებს და შემდეგი ვერსიის გამოშვებისას ერთად ვაფასებთ, რამ იმუშავა.')}</p>
+        <p class="large">${t('When I coach a team, I start with the time they spend waiting.',
+              'გუნდთან მუშაობისას პირველ რიგში მაინტერესებს, რაში ეკარგებათ დრო.')}</p>
+        <p>${t('Two teams might be waiting for the same decision. Or the work is ready and nobody knows who can sign it off. I bring those people together, and we try one change on the next release to see if it helps.',
+              'ზოგჯერ ორი გუნდი ერთსა და იმავე გადაწყვეტილებას ელოდება. ზოგჯერ საქმე დასრულებულია, მაგრამ გაურკვეველია, ვინ უნდა დაადასტუროს შედეგი. ასეთ დროს ვკრებ მონაწილეებს, ერთად ვირჩევთ ერთ ცვლილებას და შემდეგი ვერსიის გამოშვებისას ვამოწმებთ, დაგვეხმარა თუ არა.')}</p>
         <p>${t('I’m based in Tbilisi and work European hours. I’m open to full-time Scrum Master and delivery roles, team coaching contracts and AI automation projects.',
               'ვცხოვრობ თბილისში და ვმუშაობ ევროპის დროით. მაინტერესებს Scrum Master-ისა და პროექტების მართვის პოზიციები სრული განაკვეთით. ასევე ვთანამშრომლობ გუნდებთან ქოუჩინგისა და AI ავტომატიზაციის პროექტებზე.')}</p>
         <p>${p.languages}</p>

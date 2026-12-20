@@ -82,11 +82,12 @@ nav a[aria-current]::after{transform:scaleX(1)}
 .hero::after{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse 45% 75% at 77% 52%,#b53b1424,transparent 86%)}
 .orbit{border-radius:50%;border:1px solid #ffb18c5e;transform:rotate(-29deg);width:116%;height:44%;left:-8%;top:28%;box-shadow:0 0 14px #ed5c1409}
 .orbit-far{width:109%;height:54%;top:21%;left:-4.5%;transform:rotate(41deg);border-color:#ffffff29}
-.orbit i{position:absolute;width:7px;height:7px;left:6.7%;top:25%;transform:translate(-50%,-50%);border-radius:50%;background:#ffddc0;box-shadow:0 0 5px #ff702f,0 0 18px 5px #ff5e285c}
-.orbit-far i{left:98.99%;top:40%;width:5px;height:5px}
-.orbit::before,.orbit::after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;top:50%;left:0;background:#ff8847;box-shadow:-19px -10px #fff9,22px 30px #ff6d45ab,14px 63px #aaa9,35px -42px #f9723b82,46px -15px #ffcd9b66,-6px 46px #ffb08869,50px 12px #fff6}
-.orbit::after{left:auto;right:0;transform:rotate(178deg)}
-.orbit-far::before,.orbit-far::after{opacity:.5}
+.orbit i{position:absolute;inset:0;transform:translate(-43.3%,-25%)}
+.orbit-far i{transform:translate(49%,-10%)}
+.orbit i::before{content:"";position:absolute;top:50%;left:50%;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:#ffddc0;box-shadow:0 0 5px #ff702f,0 0 15px 3px #ff5e285c}
+.orbit-far i::before{width:4px;height:4px;background:#eee;box-shadow:0 0 9px 2px #fff5}
+.orbit::after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;top:50%;right:0;background:#ffb490}
+.orbit-far::after{left:0;background:#ffffff80}
 .pointer-orb{display:none}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .pointer-orb{display:block;position:fixed;pointer-events:none;left:-6px;top:-6px;z-index:1000;width:12px;height:12px;border-radius:50%;background:var(--orange);opacity:0;transition:opacity .18s;box-shadow:0 0 12px #ff602c55}
@@ -108,6 +109,11 @@ nav a[aria-current]::after{transform:scaleX(1)}
 .marks i{position:absolute;width:13px;height:13px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
 .marks i:nth-child(even){right:0}
 .marks i:nth-child(n+3){bottom:0}
+.portrait:has(.motion:not([hidden])) .marks i:last-child{display:none}
+.motion{position:absolute;right:4%;bottom:8%;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#c4c4c8;background:#101013bd;border:1px solid #ffffff35}
+.motion:hover,.motion:focus-visible{color:white;border-color:var(--orange)}
+.motion .icon{font-size:13px}
+.motion:not(.paused) .i-play,.motion.paused .i-pause{display:none}
 .coordinates{right:-1%;top:32%;writing-mode:vertical-rl;font:10px var(--mono);letter-spacing:.12em;color:#909095}
 .photo{top:2.3%;left:4.4%;width:89%;max-width:none;mask-image:linear-gradient(#000 0 63%,#000e 69%,#0004 79%,transparent 87%)}
 .disc{mask-image:linear-gradient(black 55%,transparent 88%)}
@@ -182,8 +188,8 @@ h3{font-size:24px;letter-spacing:-.04em;font-weight:610}
 .highlights a{display:flex;gap:18px;align-items:center;padding:0 12%;color:#c4c4c8;line-height:1.45;font-size:15px;border-left:1px solid #333}
 .highlights a:first-child{padding-left:0;border:0}
 .highlights a:last-child{padding-right:0}
-.highlights strong{font:620 clamp(46px,4.7vw,73px)/1 var(--display);color:var(--paper);letter-spacing:-.07em}
-.highlights strong::after{content:".";color:var(--orange)}
+.highlights strong{font:620 clamp(46px,4.7vw,73px)/1 var(--display);color:var(--paper);letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.highlights a:hover strong,.highlights a:focus-visible strong{color:var(--orange)}
 .highlights a:hover{color:var(--orange)}
 .position>div{padding-right:24px}
 .position p{line-height:1.7}
@@ -268,6 +274,12 @@ footer{background:#101012;border-top:1px solid var(--line)}
   :lang(ka) nav a{font-size:13px}
   :lang(ka) .identity i{margin-inline:0}
 }
+@media (min-width:741px) and (max-width:1150px){
+  .orbit{width:100%;left:0}
+  .lead .intro{max-width:88%}
+  .motion{right:8%}
+  .marks{inset-inline:7%}
+}
 @media (max-width:970px){
   .portrait{width:127%;margin-left:-12%}
   .lead .button{font-size:14px;padding-inline:17px}
@@ -307,6 +319,7 @@ footer{background:#101012;border-top:1px solid var(--line)}
   .intro{font-size:15px}
   .local{font-size:11px}
   .marks{inset-inline:9%}
+  .motion{right:11%}
   .filters{gap:3px}
   .position{grid-template-columns:35% 1fr;column-gap:4%;padding-left:27px}
   .highlights{padding-bottom:30px}
@@ -341,6 +354,7 @@ footer{background:#101012;border-top:1px solid var(--line)}
   .photo{mask-image:linear-gradient(#000 0 56%,#000d 67%,#0004 79%,transparent 88%)}
   .coordinates{display:block;right:3%;font-size:9px}
   .marks{inset-inline:4%}
+  .motion{right:4%;bottom:13%}
   .local{bottom:5.7%}
   .mesh{inset:-18% -26% -10%;mask-image:radial-gradient(ellipse 70% 60% at 50% 59%,black 20%,transparent 95%)}
   .section{padding:48px 0}
@@ -419,23 +433,14 @@ footer{background:#101012;border-top:1px solid var(--line)}
 }
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  .hero .disc{animation:aperture .85s cubic-bezier(.2,.75,.2,1) both}
-  .arc{animation:dial 3.5s ease-out both}
-  .ticks{animation:dial 3.5s ease-out reverse both}
   .lead .actions,.lead .social{animation:arrive .6s cubic-bezier(.22,.75,.23,1) backwards}
   .lead .social{animation-delay:.08s}
-  .orbit-near{animation:arrival-near 2s ease-out}
-  .orbit-far{animation:arrival-far 2s ease-out}
   .revealed{animation:arrive .54s cubic-bezier(.22,.75,.23,1) backwards}
   .revealed .slashes{animation:slashes .65s ease-out}
   .project.revealed:nth-child(even){animation-delay:.08s}
   .button .icon{transition:transform .25s}
   .button:hover .i-upRight{transform:translate(2px,-2px)}
   .button:hover .i-down{transform:translateY(3px)}
-  @keyframes aperture{from{transform:scale(.84);opacity:.4}}
-  @keyframes dial{from{transform:rotate(-50deg)}to{transform:rotate(0)}}
-  @keyframes arrival-near{from{transform:rotate(-6deg);opacity:0}}
-  @keyframes arrival-far{from{transform:rotate(13deg);opacity:0}}
   @keyframes arrive{from{opacity:.18;transform:translateY(17px)}to{opacity:1;transform:none}}
   @keyframes slashes{from{transform:skew(-19deg) scaleY(.2)}}
 }

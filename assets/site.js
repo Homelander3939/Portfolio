@@ -174,6 +174,78 @@ syncPointer()
 finePointer.addEventListener('change',syncPointer)
 reduceMotion.addEventListener('change',syncPointer)
 
+// Leave the photo and orange disc fixed. Only the fine lines and their markers move.
+const portrait = document.querySelector('.portrait')
+if (portrait && portrait.animate && 'IntersectionObserver' in window) {
+  const control = portrait.querySelector('.motion')
+  const pauseLabel = control.getAttribute('aria-label')
+  const tracks = []
+  let visible = false, paused = false, hovering = false, frame = 0, speed = 1
+  function track(selector, frames, seconds, options = {}) {
+    const animation = portrait.querySelector(selector).animate(frames, {
+      duration: seconds * 1000, iterations: Infinity, ...options
+    })
+    tracks.push(animation)
+  }
+  // Percentage translations keep each point on its ellipse at every breakpoint.
+  // Sample once, then let the browser interpolate transforms without layout reads.
+  function path(start, direction) {
+    return Array.from({length:97}, (_, i) => {
+      const angle = start + direction * Math.PI * 2 * i / 96
+      return {transform:`translate(${50*Math.cos(angle)}%,${50*Math.sin(angle)}%)`}
+    })
+  }
+  function start() {
+    const swing = {direction:'alternate',easing:'ease-in-out',iterationStart:.5}
+    track('.orbit-near',{transform:['rotate(-41deg)','rotate(-17deg)']},15,swing)
+    track('.orbit-far',{transform:['rotate(53deg)','rotate(29deg)']},19,swing)
+    track('.orbit-near i',path(7*Math.PI/6,1),36)
+    track('.orbit-far i',path(-.2,-1),49)
+    track('.arc',{transform:['rotate(0deg)','rotate(360deg)']},75)
+    track('.ticks',{transform:['rotate(0deg)','rotate(-360deg)']},180)
+  }
+  function sync() {
+    cancelAnimationFrame(frame)
+    control.hidden = reduceMotion.matches
+    if (reduceMotion.matches) {
+      for (const animation of tracks.splice(0)) animation.cancel()
+      speed = 1
+      return
+    }
+    if (!visible || document.hidden || paused) {
+      for (const animation of tracks) animation.pause()
+      return
+    }
+    if (!tracks.length) start()
+    for (const animation of tracks) if (animation.playState === 'paused') animation.play()
+    // Change playback speed without restarting the orbit on pointer entry or exit.
+    const target = hovering && finePointer.matches ? 5 : 1
+    if (speed === target) return
+    const from = speed, since = performance.now(), duration = target > from ? 420 : 760
+    function ease(now) {
+      const t = Math.min(1,Math.max(0,(now - since)/duration))
+      speed = from + (target - from) * t*t*(3 - 2*t)
+      for (const animation of tracks) animation.updatePlaybackRate(speed)
+      if (t < 1) frame = requestAnimationFrame(ease)
+    }
+    frame = requestAnimationFrame(ease)
+  }
+  portrait.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') { hovering = true; sync() }
+  })
+  portrait.addEventListener('pointerleave', () => { hovering = false; sync() })
+  control.addEventListener('click', () => {
+    paused = !paused
+    control.classList.toggle('paused',paused)
+    control.setAttribute('aria-label',paused ? control.dataset.resume : pauseLabel)
+    sync()
+  })
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() }).observe(portrait)
+  document.addEventListener('visibilitychange',sync)
+  reduceMotion.addEventListener('change',sync)
+  finePointer.addEventListener('change',sync)
+}
+
 if (!reduceMotion.matches && 'IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries=>{
     for (const entry of entries) {

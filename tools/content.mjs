@@ -97,6 +97,8 @@ export function profile(lang) {
   const projects = [
     {
       slug: 'technewslist', name: 'TechNewsList', category: 'ai', url: 'https://technewslist.com/en',
+      caption: t('One story, five languages. I built in checks so I can see which translation still needs an editor.',
+        'ერთი სტატია ხუთ ენაზე ქვეყნდება. თითოეულ თარგმანს ცალკე ვამოწმებ და ვხედავ, რომელი საჭიროებს რედაქტირებას.'),
       role: publisher, field: t('AI publishing', 'AI და მედია'), tech: 'React, TypeScript, Supabase, AI agents',
       title: t('Publishing technology news in five languages', 'ტექნოლოგიური სიახლეები ხუთ ენაზე'),
       blurb: t('An AI-assisted newsroom with editorial checks across five languages.', 'AI-ზე დაფუძნებული რედაქცია და მასალების გადამოწმება ხუთ ენაზე.'),
@@ -110,6 +112,8 @@ export function profile(lang) {
     },
     {
       slug: 'smartbookly', name: 'SmartBookly', category: 'product', url: 'https://smartbookly.com/',
+      caption: t('I connected the booking calendar to client records so the team can see who needs a follow-up and assign it.',
+        'ჯავშნების კალენდარი კლიენტების ბაზას დავუკავშირე. გუნდი ხედავს, ვისთანაა საჭირო დაკავშირება და ვინ აიღებს ამ საქმეს.'),
       role: founder, field: t('Business software', 'ბიზნესპროგრამა'), tech: 'React, TypeScript, Supabase, PostgreSQL, OpenAI',
       title: t('From booking to follow-up in one workspace', 'ჯავშნიდან კლიენტთან დაკავშირებამდე ერთ სივრცეში'),
       blurb: t('A booking calendar, CRM and AI assistant for small teams.', 'ჯავშნების კალენდარი, CRM და AI ასისტენტი მცირე გუნდებისთვის.'),
@@ -123,6 +127,8 @@ export function profile(lang) {
     },
     {
       slug: 'devsolabs', name: 'Devso Labs', category: 'product', url: studio,
+      caption: t('What would the first version cost? Change a feature or a deadline and see how the estimate shifts.',
+        'რა დაჯდება პირველი ვერსია? შეცვალეთ ფუნქციები ან ვადა და ნახეთ, როგორ იცვლება სავარაუდო ღირებულება.'),
       role: t('Creator & product designer', 'ავტორი და პროდუქტის დიზაინერი'),
       field: t('Project planning', 'პროექტის დაგეგმვა'),
       tech: t('Interactive cost calculator, AI advisor, multilingual interface', 'ხარჯების კალკულატორი, AI მრჩეველი, მრავალენოვანი ინტერფეისი'),
@@ -138,6 +144,8 @@ export function profile(lang) {
     },
     {
       slug: 'hrhubly', name: 'HRHubly', category: 'product', url: 'https://www.hrhubly.com/',
+      caption: t('I put test results next to each application so recruiters can compare candidates without a separate spreadsheet.',
+        'ტესტის შედეგები პირდაპირ განაცხადს დავუკავშირე, რომ რეკრუტერებს კანდიდატების შესადარებლად ცალკე ცხრილი აღარ დასჭირდეთ.'),
       role: founder, field: t('Recruitment software', 'რეკრუტინგი'), tech: 'React, TypeScript, Supabase',
       title: t('Keeping candidate assessments with the application', 'კანდიდატის განაცხადი და შეფასება ერთ სივრცეში'),
       blurb: t('Custom hiring tests, automated scoring and candidate tracking.', 'კანდიდატების შერჩევა, ტესტების შექმნა და ავტომატური შეფასება.'),
@@ -151,6 +159,8 @@ export function profile(lang) {
     },
     {
       slug: 'sportsbriefly', name: 'SportsBriefly', category: 'ai', url: 'https://sportsbriefly.com/en',
+      caption: t('The score is in, but the video is still rendering. I made it possible to publish the match report first.',
+        'ანგარიში უკვე ცნობილია, ვიდეო კი ჯერ მზადდება. გამოქვეყნების პროცესი ისე ავაწყვე, რომ მატჩის მიმოხილვას ვიდეოს ლოდინი არ დასჭირდეს.'),
       role: publisher, field: t('Sports media', 'სპორტული მედია'), tech: t('AI agents, publishing APIs, video automation', 'AI აგენტები, გამოქვეყნების API-ები, ვიდეოს ავტომატიზაცია'),
       title: t('A sports briefing for a three-minute break', 'სპორტული ამბები სამ წუთში'),
       blurb: t('Daily sports coverage across articles, social posts and video.', 'ყოველდღიური სპორტული ამბები სტატიების, პოსტებისა და ვიდეოების სახით.'),
@@ -164,6 +174,8 @@ export function profile(lang) {
     },
     {
       slug: 'front-line', name: 'Front Line', category: 'games', url: 'https://liberation-campaign.lovable.app/',
+      caption: t('Plan a campaign on a real map, close the browser and come back to the decisions you made.',
+        'დაგეგმეთ კამპანია რეალურ რუკაზე. ბრაუზერის დახურვის შემდეგაც შეგიძლიათ თამაში იქიდან გააგრძელოთ, სადაც შეჩერდით.'),
       role: t('Game design & development', 'თამაშის დიზაინი და პროგრამირება'),
       field: t('Browser strategy game', 'სტრატეგიული თამაში'),
       tech: 'React, TypeScript, Canvas, WebGL, Zustand, Supabase',
