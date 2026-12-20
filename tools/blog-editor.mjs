@@ -8,6 +8,7 @@ import { promisify } from 'node:util'
 import sharp from 'sharp'
 import { base, profile } from './content.mjs'
 import { blogRoute, draftInput, languages, loadPosts, renderMarkdown, slugField } from './blog-content.mjs'
+import { copyDefaults, copySchema } from './site-copy.mjs'
 
 const exec = promisify(execFile)
 export const root = fileURLToPath(new URL('../',import.meta.url))
@@ -132,10 +133,8 @@ export async function draftImage(slug) {
   return Buffer.from(draft.coverData,'base64')
 }
 
-export async function publishDraft(slug, repo = root) {
-  const draft = await readJson(draftPath(slug))
-  if (!draft.en && !draft.ka) throw Error('Add an article in at least one language.')
-  if (!draft.image) throw Error('Add a cover image and localized alternative text.')
+async function withPublish(repo,action) {
+  await mkdir(dataDir,{recursive:true})
   const lockPath = join(dataDir,'publish.lock')
   let lock
   try { lock = await open(lockPath,'wx') }
@@ -152,42 +151,22 @@ export async function publishDraft(slug, repo = root) {
     worktree = join(workspace,'checkout')
     await git(repo,'worktree','add','--detach',worktree,remote+'/'+branch)
     checkedOut = true
-    const current = loadPosts(worktree).find(post=>post.slug===slug)
-    if (current && text(contents(current))===text(contents(draft)) && current.image===draft.image) {
-      return {status:'already-published',urls:urlsFor(current)}
-    }
-    if ((current?.updated ?? null)!==draft.expected) throw Error('This article changed on main. Reload the published version before editing.')
-    if (languages.some(lang=>current?.[lang] && !draft[lang])) throw Error('Keep every published language when updating an article.')
     const sitemap = await readFile(join(worktree,'sitemap.xml'),'utf8')
     if (!sitemap.includes('<loc>'+base+'</loc>')) throw Error('Set SITE_URL to the current published site URL before publishing.')
-    const now = new Date().toISOString()
-    const post = {...contents(draft),image:draft.image,published:current?.published || now,updated:now}
-    if (draft.coverData && current?.image!==draft.image) {
-      const cover = join(worktree,post.image)
-      await mkdir(dirname(cover),{recursive:true})
-      await writeFile(cover,Buffer.from(draft.coverData,'base64'))
-    }
-    await writeFile(join(worktree,'blog-content',slug+'.json'),text(post))
     const currentLock = await readFile(join(repo,'package-lock.json'))
     const remoteLock = await readFile(join(worktree,'package-lock.json'))
     if (!currentLock.equals(remoteLock)) throw Error('Dependencies changed on main. Update the local checkout and run npm ci.')
     await symlink(join(repo,'node_modules'),join(worktree,'node_modules'),'junction')
-    await exec(process.execPath,[join(worktree,'tools','build.mjs')],{cwd:worktree,timeout:60_000})
-    const stage = ['blog-content/'+slug+'.json','blog','ka/blog','index.html','ka/index.html','sitemap.xml','llms.txt','llms-full.txt']
-    if (draft.coverData) stage.push(post.image)
-    await git(worktree,'-c','core.safecrlf=false','add','--',...stage)
-    await git(worktree,'-c','user.name=Homelander3939','-c','user.email=254849185+Homelander3939@users.noreply.github.com',
-      'commit','-m','Publish blog article: '+slug)
-    const commit = (await git(worktree,'rev-parse','HEAD')).trim()
-    await git(worktree,'push',remote,'HEAD:refs/heads/'+branch)
-    // The saved draft may have been edited during the Git push.
-    const latest = await readJson(draftPath(slug))
-    if (latest.saved===draft.saved) {
-      const pending = draftPath(slug)+'.'+randomUUID()+'.tmp'
-      await writeFile(pending,text({...latest,expected:post.updated}))
-      await rename(pending,draftPath(slug))
+    const push = async (stage,message)=>{
+      await exec(process.execPath,[join(worktree,'tools','build.mjs')],{cwd:worktree,timeout:60_000})
+      await git(worktree,'-c','core.safecrlf=false','add','--',...stage)
+      await git(worktree,'-c','user.name=Homelander3939','-c','user.email=254849185+Homelander3939@users.noreply.github.com',
+        'commit','-m',message)
+      const commit = (await git(worktree,'rev-parse','HEAD')).trim()
+      await git(worktree,'push',remote,'HEAD:refs/heads/'+branch)
+      return commit
     }
-    return {status:'pushed',commit,urls:urlsFor(post)}
+    return await action(worktree,push)
   } finally {
     try {
       if (checkedOut) {
@@ -200,4 +179,58 @@ export async function publishDraft(slug, repo = root) {
       await rm(lockPath,{force:true})
     }
   }
+}
+
+export async function publishDraft(slug, repo = root) {
+  const draft = await readJson(draftPath(slug))
+  if (!draft.en && !draft.ka) throw Error('Add an article in at least one language.')
+  if (!draft.image) throw Error('Add a cover image and localized alternative text.')
+  return withPublish(repo,async(worktree,push)=>{
+    const current = loadPosts(worktree).find(post=>post.slug===slug)
+    if (current && text(contents(current))===text(contents(draft)) && current.image===draft.image) {
+      return {status:'already-published',urls:urlsFor(current)}
+    }
+    if ((current?.updated ?? null)!==draft.expected) throw Error('This article changed on main. Reload the published version before editing.')
+    if (languages.some(lang=>current?.[lang] && !draft[lang])) throw Error('Keep every published language when updating an article.')
+    const now = new Date().toISOString()
+    const post = {...contents(draft),image:draft.image,published:current?.published || now,updated:now}
+    if (draft.coverData && current?.image!==draft.image) {
+      const cover = join(worktree,post.image)
+      await mkdir(dirname(cover),{recursive:true})
+      await writeFile(cover,Buffer.from(draft.coverData,'base64'))
+    }
+    await writeFile(join(worktree,'blog-content',slug+'.json'),text(post))
+    const stage = ['blog-content/'+slug+'.json','blog','ka/blog','index.html','ka/index.html','sitemap.xml','llms.txt','llms-full.txt']
+    if (draft.coverData) stage.push(post.image)
+    const commit = await push(stage,'Publish blog article: '+slug)
+    // The saved draft may have been edited during the Git push.
+    const latest = await readJson(draftPath(slug))
+    if (latest.saved===draft.saved) {
+      const pending = draftPath(slug)+'.'+randomUUID()+'.tmp'
+      await writeFile(pending,text({...latest,expected:post.updated}))
+      await rename(pending,draftPath(slug))
+    }
+    return {status:'pushed',commit,urls:urlsFor(post)}
+  })
+}
+
+export async function publishedCopy(repo=root) {
+  const files = await git(repo,'ls-tree','--name-only',remote+'/'+branch,'--','site-copy.json')
+  if (!files.trim()) return copyDefaults
+  return copySchema.parse(JSON.parse(await git(repo,'show',remote+'/'+branch+':site-copy.json')))
+}
+
+export async function publishCopy({copy,expected}, repo=root) {
+  const value = copySchema.parse(copy)
+  const previous = copySchema.parse(expected)
+  return withPublish(repo,async (worktree,push)=>{
+    let current
+    try { current = copySchema.parse(await readJson(join(worktree,'site-copy.json'))) }
+    catch(error) { if(error.code!=='ENOENT') throw error; current = copyDefaults }
+    if (text(value)===text(current)) return {status:'already-published'}
+    if (text(previous)!==text(current)) throw Error('Someone updated the site text. Reload and review their changes.')
+    await writeFile(join(worktree,'site-copy.json'),text(value))
+    const stage = ['site-copy.json','index.html','work','ka','blog','llms.txt','llms-full.txt']
+    return {status:'pushed',commit:await push(stage,'Update bilingual portfolio copy')}
+  })
 }

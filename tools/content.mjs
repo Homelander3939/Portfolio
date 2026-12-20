@@ -1,3 +1,5 @@
+import { loadCopy } from './site-copy.mjs'
+
 // One source of copy for the site, CVs, structured data and plain-text profiles.
 // Set SITE_URL when building for a custom domain. Preserve subdirectories on Pages.
 const location = new URL(process.env.SITE_URL || 'https://homelander3939.github.io/Portfolio/')
@@ -7,7 +9,7 @@ if (location.protocol !== 'https:' || location.search || location.hash || locati
 export const base = location.href.replace(/\/*$/, '/')
 export const email = 'ananiadevsurashvili@gmail.com'
 export const linkedIn = 'https://www.linkedin.com/in/anania-devsurashvili/'
-export const github = 'https://github.com/Homelander3939'
+export const linkedInMessage = 'https://www.linkedin.com/messaging/compose/?recipient=anania-devsurashvili'
 export const studio = 'https://devsolabs.com/'
 export const credentials = [
   ['CSM', 'Certified ScrumMaster', 'Scrum Alliance'],
@@ -27,10 +29,8 @@ export function profile(lang) {
   const coach = t('Agile Coach', 'Agile ქოუჩი')
   const interest = t('AI & Tech Enthusiast', 'AI-ისა და ტექნოლოგიების ენთუზიასტი')
   const title = t(name + ' | Senior Scrum Master & Agile Coach', name + ' | Scrum Master და Agile ქოუჩი')
-  const intro = t(
-    'I’ve worked in IT for 8 years, including 6 years leading and coaching software teams.',
-    'IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში.'
-  )
+  const copy = loadCopy()[lang]
+  const intro = copy.intro
   const description = t(
     'Anania Devsurashvili, Senior Scrum Master and Agile Coach in Tbilisi. 8 years in IT, including 6 leading and coaching teams. Open to roles and contracts.',
     'ანანია დევსურაშვილი, Scrum Master და Agile ქოუჩი თბილისში. 8 წელი IT სფეროში, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში. გამოცდილება, პროექტები და CV.'
@@ -191,5 +191,5 @@ export function profile(lang) {
     }
   ]
   return { lang, t, name, first, last, role, coach, interest, title, description, intro, available, city, languages,
-    jobs, education, teaching, categories, projects, summary }
+    jobs, education, teaching, categories, projects, summary, copy }
 }

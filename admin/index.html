@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https:; img-src 'self' https: blob:; frame-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Portfolio admin · Anania Devsurashvili</title>
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="config.js"></script>
+  <script defer src="editor.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div><strong>AD<span>.</span></strong><h1>Portfolio admin</h1></div>
+    <div class="bar-actions"><a id="live" href="../blog/">View public blog ↗</a><button id="logout" hidden>Sign out</button></div>
+  </header>
+  <main class="dashboard">
+    <section id="sign-in" class="sign-in" hidden>
+      <h2>Sign in</h2>
+      <form id="login">
+        <label>Email<input name="email" type="email" value="ananiadevsurashvili@gmail.com" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+      <p id="login-notice" role="status"></p>
+    </section>
+    <div id="workspace" hidden>
+      <nav class="admin-nav" aria-label="Admin sections">
+        <button data-section="overview" aria-pressed="true">Traffic</button>
+        <button data-section="articles" aria-pressed="false">Articles</button>
+        <button data-section="site-copy" aria-pressed="false">Site copy</button>
+        <button data-section="agent-tools" aria-pressed="false">API keys &amp; guide</button>
+      </nav>
+      <p id="dashboard-status" role="status"></p>
+      <section id="overview" class="admin-panel">
+        <div class="panel-title"><div><h2>Visitor traffic</h2><p>Dates use UTC. A unique visitor is a distinct browser ID.</p></div>
+          <form id="date-range">
+            <label>From<input name="from" type="date" required></label>
+            <label>Through<input name="to" type="date" required></label>
+            <button type="submit">Apply</button>
+          </form>
+        </div>
+        <div id="traffic-result"></div>
+      </section>
+      <section id="articles" class="layout" hidden aria-label="Articles">
+        <aside aria-label="Article list">
+          <button id="new" type="button">New article</button>
+          <h2>Drafts</h2><ul id="drafts"></ul>
+          <h2>Published</h2><ul id="published"></ul>
+          <button id="refresh" type="button">Refresh lists</button>
+        </aside>
+        <section aria-label="Article editor">
+          <p id="notice" role="status">Loading articles…</p>
+          <form id="editor">
+            <div class="details">
+              <label>URL slug<input name="slug" required placeholder="the-work-after-booking" maxlength="72" pattern="[a-z0-9]+(?:-[a-z0-9]+)*"></label>
+              <label>Section<select name="series"><option>Agile</option><option>AI</option><option>Product</option></select></label>
+            </div>
+            <label>Tags, separated by commas<input name="tags" placeholder="AI, Product design"></label>
+            <div class="details">
+              <label>Cover from portfolio<select name="project"><option value="">Keep current or upload</option></select></label>
+              <label>Upload a cover<input name="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            </div>
+            <p class="hint" id="cover-note">JPEG, PNG or WebP up to 8 MB. Uploads are cropped to 1200 × 630.</p>
+            <div id="editions"></div>
+            <div class="actions">
+              <button type="submit">Save draft</button>
+              <button id="preview-en" type="button">Preview English</button>
+              <button id="preview-ka" type="button">Preview Georgian</button>
+              <button id="publish" type="button">Publish saved draft</button>
+            </div>
+          </form>
+          <section id="preview" hidden aria-label="Saved draft preview"></section>
+        </section>
+      </section>
+      <section id="site-copy" class="admin-panel" hidden>
+        <h2>Edit public site copy</h2>
+        <p>Edit the homepage introduction, About text, and Contact heading and message in both languages.</p>
+        <form id="copy-editor"><div id="copy-fields" class="copy-fields"></div><button class="primary" type="submit">Publish site copy</button></form>
+      </section>
+      <section id="agent-tools" class="admin-panel" hidden>
+        <h2>AI agent access</h2>
+        <p>Create a key for the smallest set of actions your agent needs. The token appears once after creation.</p>
+        <form id="new-key" class="key-form">
+          <label>Name<input name="label" maxlength="70" placeholder="Copilot blog drafts" required></label>
+          <label>Permission<select name="scope">
+            <option value="blog:draft">Read articles and save drafts</option>
+            <option value="blog:publish">Read, draft and publish articles</option>
+            <option value="analytics:read">Read traffic reports</option>
+          </select></label>
+          <label>Expires in days<input name="days" type="number" value="30" min="1" max="365" required></label>
+          <button class="primary" type="submit">Generate token</button>
+        </form>
+        <div id="issued-key" class="issued" hidden>
+          <label>Copy this token to the agent’s secret settings<input id="token-output" readonly></label>
+          <button id="copy-token" type="button">Copy API token</button>
+        </div>
+        <div id="keys"></div>
+        <details open>
+          <summary>Connect an MCP client</summary>
+          <ol>
+            <li>Open the Portfolio folder in VS Code or another local MCP client. Install dependencies with <code>npm ci</code>.</li>
+            <li>Set <code>PORTFOLIO_API_TOKEN</code> in the MCP client’s secret environment. Add <code>PORTFOLIO_API_URL</code> with the endpoint below if needed.</li>
+            <li>Run <code>node tools/blog-mcp.mjs</code> over stdio. Restart the MCP server after changing its environment.</li>
+            <li>For a blog key, ask the agent to call <code>portfolio_list_posts</code> and then <code>portfolio_save_draft</code>. For a stats key, start with <code>portfolio_read_analytics</code>.</li>
+          </ol>
+          <p>Use a drafting key for day-to-day writing. Review the draft and cover, then publish from Articles. A publishing key can also call <code>portfolio_publish_post</code> with <code>confirmed: true</code>.</p>
+        </details>
+        <details>
+          <summary>REST API and agent handoff</summary>
+          <div class="documentation">
+            <p>API base URL <code id="api-address"></code></p>
+            <p>Send <code>Authorization: Bearer &lt;token&gt;</code> with requests. Send JSON for POST requests.</p>
+            <ul>
+              <li><code>GET articles</code> lists drafts, live posts and available covers.</li>
+              <li><code>GET article?slug=example&amp;source=published</code> reads an existing article.</li>
+              <li><code>POST draft</code> saves a draft. Include a slug, series (<code>Agile</code>, <code>AI</code> or <code>Product</code>), tags, and at least one of <code>en</code> or <code>ka</code>. Each language contains <code>title</code>, <code>description</code>, <code>alt</code> and a Markdown <code>body</code>. Choose <code>image.project</code> or upload <code>image.base64</code>.</li>
+              <li><code>GET preview?slug=example&amp;lang=en</code> returns the draft for review.</li>
+              <li><code>POST publish</code> takes <code>{"slug":"example","confirmed":true}</code> and pushes the post to <code>main</code>.</li>
+              <li><code>GET analytics?from=2026-12-01&amp;to=2026-12-31</code> returns daily totals, unique browsers, pages, referral domains and devices.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <template id="edition">
+    <details>
+      <summary></summary>
+      <label>Title<input data-field="title" maxlength="110"></label>
+      <label>Search description<textarea data-field="description" rows="2" maxlength="220"></textarea></label>
+      <label>Cover alternative text<input data-field="alt" maxlength="200"></label>
+      <label>Article body in Markdown<textarea data-field="body" class="body-input" rows="10" maxlength="50000" placeholder="Start with a short paragraph. Use ## for section headings."></textarea></label>
+    </details>
+  </template>
+</body>
+</html>

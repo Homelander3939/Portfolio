@@ -5,7 +5,7 @@
 - [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://homelander3939.github.io/Portfolio/)
 - [CV (PDF)](https://homelander3939.github.io/Portfolio/assets/Anania-Devsurashvili-CV-EN.pdf)
 - Open to full-time & contract work · Tbilisi, Georgia
-- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/) · [GitHub](https://github.com/Homelander3939)
+- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/)
 - [University teaching](https://homelander3939.github.io/Portfolio/#impact) — I’ve been a professor in Alte University’s Faculty of Information Technology for more than three years. I teach IT project management and artificial intelligence. I use both in my own work, from helping software teams plan releases to building AI tools for newsrooms.
 - ananiadevsurashvili@gmail.com
 

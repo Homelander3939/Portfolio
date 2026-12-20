@@ -2,6 +2,28 @@
 const nav = document.querySelector('#nav')
 const menu = document.querySelector('.menu')
 const language = document.documentElement.lang
+const apiEndpoint = document.querySelector('meta[name="portfolio-api"]')?.content
+const siteRoot = document.querySelector('meta[name="portfolio-root"]')?.content
+if (apiEndpoint && siteRoot && location.href.startsWith(siteRoot) &&
+    navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
+  const trackVisit = ()=>{
+    try {
+      const idKey = 'portfolio-visitor-v1'
+      const stored = JSON.parse(localStorage.getItem(idKey)||'null')
+      const current = stored?.expires>Date.now() ? stored : {
+        id:crypto.randomUUID(),expires:Date.now()+90*86400000
+      }
+      localStorage.setItem(idKey,JSON.stringify(current))
+      const referrer = document.referrer ? new URL(document.referrer).hostname : ''
+      void fetch(new URL('view',apiEndpoint),{
+        method:'POST',body:JSON.stringify({visitor:current.id,path:location.pathname,referrer}),
+        credentials:'omit',keepalive:true
+      }).catch(()=>{})
+    } catch { /* The portfolio stays usable if storage is disabled. */ }
+  }
+  if (document.prerendering) document.addEventListener('prerenderingchange',trackVisit,{once:true})
+  else trackVisit()
+}
 // Make directory URLs work when the site is opened directly from disk.
 if (location.protocol === 'file:') {
   for (const link of document.links) {
@@ -193,11 +215,12 @@ if (portrait && portrait.animate && 'IntersectionObserver' in window) {
   const control = portrait.querySelector('.motion')
   const pauseLabel = control.getAttribute('aria-label')
   const tracks = []
-  let visible = false, paused = false, hovering = false, frame = 0, speed = 1
+  let visible = false, paused = false, hovering = false, frame = 0, speed = 1.5
   function track(selector, frames, seconds, options = {}) {
     const animation = portrait.querySelector(selector).animate(frames, {
       duration: seconds * 1000, iterations: Infinity, ...options
     })
+    animation.updatePlaybackRate(speed)
     tracks.push(animation)
   }
   // Percentage translations keep each point on its ellipse at every breakpoint.
@@ -222,7 +245,7 @@ if (portrait && portrait.animate && 'IntersectionObserver' in window) {
     control.hidden = reduceMotion.matches
     if (reduceMotion.matches) {
       for (const animation of tracks.splice(0)) animation.cancel()
-      speed = 1
+      speed = 1.5
       return
     }
     if (!visible || document.hidden || paused) {
@@ -232,7 +255,7 @@ if (portrait && portrait.animate && 'IntersectionObserver' in window) {
     if (!tracks.length) start()
     for (const animation of tracks) if (animation.playState === 'paused') animation.play()
     // Change playback speed without restarting the orbit on pointer entry or exit.
-    const target = hovering && finePointer.matches ? 5 : 1
+    const target = hovering && finePointer.matches ? 7.5 : 1.5
     if (speed === target) return
     const from = speed, since = performance.now(), duration = target > from ? 420 : 760
     function ease(now) {

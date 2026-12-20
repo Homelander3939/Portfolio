@@ -3,6 +3,7 @@ const fields = form.elements
 const notice = document.querySelector('#notice')
 const preview = document.querySelector('#preview')
 const editions = {}
+const hosted = globalThis.portfolioAdmin
 let publishedVersion
 let savedSlug
 let dirty = false
@@ -17,6 +18,11 @@ for (const [lang,label] of [['en','English'],['ka','Georgian · ქართუ�
 }
 
 async function api(route, body) {
+  if (hosted) {
+    const paths = {state:'articles',post:'article'}
+    const [name,query] = route.split('?')
+    return globalThis.portfolioRequest((paths[name]||name)+(query?'?'+query:''),body)
+  }
   const options = body ? {method:'POST',headers:{'Content-Type':'application/json','X-Portfolio-Editor':'1'},
     body:JSON.stringify(body)} : {}
   const response = await fetch('/api/'+route,options)
@@ -57,7 +63,7 @@ function replaceForm(post={}, source) {
 
 async function refresh() {
   const state = await api('state')
-  document.querySelector('#live').href = state.base+'blog/'
+  document.querySelector('#live').href = (hosted?.site||state.base)+'blog/'
   for (const [list,source] of [['drafts','draft'],['published','published']]) {
     const target = document.querySelector('#'+list)
     target.replaceChildren()
@@ -110,7 +116,7 @@ form.addEventListener('submit',event=>{
     const result = await api('draft',input)
     replaceForm(result,'draft')
     await refresh()
-    message('Draft saved locally. Preview it before publishing.')
+    message(hosted?'Draft saved. Preview it before publishing.':'Draft saved locally. Preview it before publishing.')
   })
 })
 
@@ -124,7 +130,14 @@ async function showPreview(lang) {
   preview.replaceChildren(title,description)
   if (data.image) {
     const image = document.createElement('img')
-    image.src = '/api/image?'+new URLSearchParams(data.hasUpload ? {slug:savedSlug} : {path:data.image})
+    if (hosted) {
+      if (data.hasUpload) {
+        const blob = await globalThis.portfolioRequest('image?'+new URLSearchParams({slug:savedSlug}))
+        const previewSource = URL.createObjectURL(blob)
+        image.addEventListener('load',()=>URL.revokeObjectURL(previewSource),{once:true})
+        image.src = previewSource
+      } else image.src = new URL(data.image,hosted.site).href
+    } else image.src = '/api/image?'+new URLSearchParams(data.hasUpload ? {slug:savedSlug} : {path:data.image})
     image.alt = data.alt
     preview.append(image)
   }
@@ -162,4 +175,11 @@ document.querySelector('#new').onclick = ()=>{
   message('New article')
 }
 document.querySelector('#refresh').onclick = ()=>run(refresh)
-void run(async()=>{await refresh();message('Create an article or open a saved draft.')})
+const initializeEditor = ()=>run(async()=>{await refresh();message('Create an article or open a saved draft.')})
+if (hosted) globalThis.portfolioEditor = {initialize:initializeEditor,clear:()=>{
+  replaceForm()
+  document.querySelector('#drafts').replaceChildren()
+  document.querySelector('#published').replaceChildren()
+  preview.replaceChildren()
+}}
+else void initializeEditor()

@@ -2,10 +2,13 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { base, credentials, email, github, linkedIn, profile } from './content.mjs'
+import { base, credentials, email, linkedIn, linkedInMessage, profile } from './content.mjs'
 import { blogRoute, escapeHtml, languages, loadPosts, renderMarkdown } from './blog-content.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+const api = new URL(process.env.PORTFOLIO_API_URL || 'https://api.sportsbriefly.com/portfolio-api/')
+if (api.protocol !== 'https:' || api.username || api.password || api.search || api.hash) throw Error('PORTFOLIO_API_URL must be a clean HTTPS URL')
+const apiBase = api.href.replace(/\/*$/,'/')
 const posts = loadPosts(root)
 const localizedPosts = lang => posts.filter(post=>post[lang])
 const version = file => createHash('sha256').update(readFileSync(root + 'assets/' + file)).digest('hex').slice(0,10)
@@ -21,7 +24,7 @@ const cvFile = lang => `Anania-Devsurashvili-CV-${lang.toUpperCase()}.pdf`
 const other = lang => lang === 'ka' ? 'en' : 'ka'
 const locale = lang => lang === 'ka' ? 'ka_GE' : 'en_US'
 const absolute = (lang, project) => base + route(lang, project)
-const links = [linkedIn, github]
+const links = [linkedIn]
 const icons = {
   pause: '<path d="M8.5 5.5v13m7-13v13" stroke-width="3"/>',
   play: '<path d="M7 5v14l12-7Z" fill="currentColor"/>',
@@ -35,11 +38,10 @@ const icons = {
   menu: '<path d="M2 8h20M2 16h20"/>',
   close: '<path d="m5 5 14 14M19 5 5 19"/>',
   linkedIn: '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.4 1.6h17.2a1.8 1.8 0 0 1 1.8 1.8v17.2a1.8 1.8 0 0 1-1.8 1.8H3.4a1.8 1.8 0 0 1-1.8-1.8V3.4a1.8 1.8 0 0 1 1.8-1.8ZM5 9h3v10H5zm1.5-4.9a1.8 1.8 0 1 0 .01 3.6 1.8 1.8 0 0 0-.01-3.6ZM10 9h2.9v1.4Q14 8.6 16 8.7c3.2 0 3.5 2.3 3.5 5.1V19h-3v-5c0-1.3-.1-2.6-1.7-2.6-1.7 0-1.8 1.4-1.8 2.7V19h-3Z"/>',
-  github: '<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.57.1.79-.25.79-.55v-2.14c-3.19.69-3.86-1.35-3.86-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.71.08-.71 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.54-.29-5.22-1.28-5.22-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.17a11 11 0 0 1 5.74 0c2.19-1.48 3.15-1.17 3.15-1.17.63 1.58.24 2.75.12 3.04.73.8 1.17 1.83 1.17 3.08 0 4.43-2.68 5.4-5.24 5.68.42.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/>',
   copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/>'
 }
 const icon = name => `<svg class="icon i-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`
-const social = `<a href="${linkedIn}">${icon('linkedIn')}LinkedIn</a><a href="${github}">${icon('github')}GitHub</a>`
+const social = `<a href="${linkedIn}">${icon('linkedIn')}LinkedIn</a>`
 const heading = label => `<h2><i class="slashes" aria-hidden="true"></i>${label}</h2>`
 const cvLink = ({t, lang}, prefix) => `<a class="button" download href="${prefix}assets/${cvFile(lang)}">${icon('download')}${t('Download CV','CV-ის ჩამოტვირთვა')}</a>`
 
@@ -133,6 +135,8 @@ function page(p, project, body, blog) {
   <meta name="author" content="${name}">
   <meta name="theme-color" content="#0b0b0c">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="portfolio-api" content="${apiBase}">
+  <meta name="portfolio-root" content="${base}">
   <link rel="canonical" href="${url}">
   ${[...equivalents,'x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${base+equivalent(l==='x-default'?defaultLanguage:l)}">`).join('\n  ')}
   <link rel="alternate" type="application/rss+xml" title="${t('Blog RSS','ბლოგის RSS')}" href="${prefix}${blogRoute(lang)}feed.xml">
@@ -172,10 +176,10 @@ function page(p, project, body, blog) {
       <nav id="nav" aria-label="${t('Main','მთავარი მენიუ')}">
         ${nav.map(([id,label])=>`<a href="${home}#${id}"${!blog && id===(project?'projects':'home')?' aria-current="location"':''}>${label}</a>`).join('\n        ')}
         <a href="${prefix}${blogRoute(lang)}"${blog?' aria-current="location"':''}>${t('Blog','ბლოგი')}</a>
+        <a href="#contact">${t('Contact','კონტაქტი')}</a>
       </nav>
       <div class="tools">
         <div class="lang" role="group" aria-label="${t('Language','ენა')}">${languages.map(l=>l===lang?`<span aria-current="true">${l.toUpperCase()}</span>`:`<a href="${prefix}${equivalent(l)}" lang="${l}" hreflang="${l}" aria-label="${l==='ka'?'KA — ქართული':'EN — English'}">${l.toUpperCase()}</a>`).join('<i>/</i>')}</div>
-        <a class="button talk" href="#contact">${t('Let’s talk','კონტაქტი')} ${icon('upRight')}</a>
         <button class="menu" aria-label="${t('Menu','მენიუ')}" aria-expanded="false" aria-controls="nav" hidden>${icon('menu')}${icon('close')}</button>
       </div>
     </div>
@@ -184,18 +188,18 @@ function page(p, project, body, blog) {
   <footer id="contact">
     <div class="wrap">
       <div class="foot-main">
-        <div><p class="status">${escape(p.available)}</p>
-          <h2>${t('Let’s talk','დამიკავშირდით')}<span>.</span></h2>
-          <p>${t('Hiring? Tell me about the team and the role. Planning a project? Tell me what you want to build and when.',
-            'თუ თანამშრომელს ეძებთ, მომწერეთ გუნდისა და პოზიციის შესახებ. თუ პროექტს გეგმავთ, მომწერეთ მიზანი და სასურველი ვადა.')}</p>
-          <div class="contact-options">
-            <a class="button primary" href="mailto:${email}?subject=${encodeURIComponent(t('Job opportunity','სამუშაო შეთავაზება'))}">${t('Job opportunity','სამუშაო შეთავაზება')}${icon('upRight')}</a>
-            <a class="button" href="mailto:${email}?subject=${encodeURIComponent(t('Project enquiry','პროექტის შეთავაზება'))}">${t('Discuss a project','პროექტის განხილვა')}${icon('upRight')}</a>
-          </div>
+        <div class="contact-intro">
+          <p class="status">${escape(p.available)}</p>
+          <h2>${escapeHtml(p.copy.contactHeading)}</h2>
+          <p>${escapeHtml(p.copy.contactBody)}</p>
         </div>
         <div class="reach">
-          <a class="email" href="mailto:${email}">${email}${icon('upRight')}</a>
-          <div class="social">${social}<button hidden data-copy="${email}">${icon('copy')}<span aria-live="polite">${t('Copy email','ელფოსტის კოპირება')}</span></button></div>
+          <a class="contact-linkedin" href="${linkedInMessage}">${icon('linkedIn')}<strong>${t('Message me on LinkedIn','მომწერეთ LinkedIn-ზე')}</strong>${icon('upRight')}</a>
+          <div class="contact-email">
+            <a class="email" href="mailto:${email}">${email}</a>
+            <button class="button" hidden data-copy="${email}">${icon('copy')}<span aria-live="polite">${t('Copy email','ელფოსტის კოპირება')}</span></button>
+          </div>
+          <a class="contact-profile" href="${linkedIn}">${t('View LinkedIn profile','LinkedIn პროფილი')} ${icon('upRight')}</a>
         </div>
       </div>
       <div class="foot-bottom">© 2026 ${name}<a href="#top">${t('Back to top','დასაწყისში')} ${icon('up')}</a></div>
@@ -246,7 +250,7 @@ function home(p,prefix) {
           <p class="status">${escape(available)}</p>
           <h1 id="name">${first} <br>${last}<span>.</span></h1>
           <p class="identity"><span>${role} <i>/</i> ${coach}</span> <span>${escape(p.interest)}</span></p>
-          <p class="intro">${intro}</p>
+          <p class="intro">${escapeHtml(intro)}</p>
           <div class="actions">
             <a href="#projects" class="button primary">${t('View projects','პროექტები')}${icon('down')}</a>
             ${cvLink(p,prefix)}
@@ -291,10 +295,8 @@ function home(p,prefix) {
       </div>
       <div>
         ${heading(t('About me','ჩემ შესახებ'))}
-        <p class="large">${t('When I coach a team, I start with the time they spend waiting.',
-              'გუნდთან მუშაობისას პირველ რიგში მაინტერესებს, რაში ეკარგებათ დრო.')}</p>
-        <p>${t('Two teams might be waiting for the same decision. Or the work is ready and nobody knows who can sign it off. I bring those people together, and we try one change on the next release to see if it helps.',
-              'ზოგჯერ ორი გუნდი ერთსა და იმავე გადაწყვეტილებას ელოდება. ზოგჯერ საქმე დასრულებულია, მაგრამ გაურკვეველია, ვინ უნდა დაადასტუროს შედეგი. ასეთ დროს ვკრებ მონაწილეებს, ერთად ვირჩევთ ერთ ცვლილებას და შემდეგი ვერსიის გამოშვებისას ვამოწმებთ, დაგვეხმარა თუ არა.')}</p>
+        <p class="large">${escapeHtml(p.copy.aboutLead)}</p>
+        <p>${escapeHtml(p.copy.aboutBody)}</p>
         <p>${t('I’m based in Tbilisi and work European hours. I’m open to full-time Scrum Master and delivery roles, team coaching contracts and AI automation projects.',
               'ვცხოვრობ თბილისში და ვმუშაობ ევროპის დროით. მაინტერესებს Scrum Master-ისა და პროექტების მართვის პოზიციები სრული განაკვეთით. ასევე ვთანამშრომლობ გუნდებთან ქოუჩინგისა და AI ავტომატიზაციის პროექტებზე.')}</p>
         <p>${p.languages}</p>
@@ -489,6 +491,10 @@ User-agent: *
 Allow: /
 
 Sitemap: ${base}sitemap.xml`)
+write('admin/config.js','globalThis.portfolioAdmin = '+JSON.stringify({api:apiBase,site:base})+';')
+for (const filename of ['editor.js','editor.css']) {
+  write('admin/'+filename,readFileSync(root+'tools/editor/'+filename,'utf8'))
+}
 
 const sections = (p,full) => `# ${p.name}
 
@@ -497,7 +503,7 @@ const sections = (p,full) => `# ${p.name}
 - [${p.title}](${absolute(p.lang)})
 - [CV (PDF)](${base}assets/${cvFile(p.lang)})
 - ${p.available} · ${p.city}
-- [LinkedIn](${linkedIn}) · [GitHub](${github})
+- [LinkedIn](${linkedIn})
 - [${p.t('University teaching','სწავლება უნივერსიტეტში')}](${absolute(p.lang)}#impact) — ${p.teaching}
 - ${email}
 

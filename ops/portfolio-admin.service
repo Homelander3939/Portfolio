@@ -1,0 +1,24 @@
+[Unit]
+Description=Portfolio admin API and visitor statistics
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=portfolio-admin
+Group=portfolio-admin
+WorkingDirectory=/var/lib/portfolio-admin/repo
+EnvironmentFile=/etc/portfolio-admin.env
+Environment=PORTFOLIO_EDITOR_DATA=/var/lib/portfolio-admin/data
+ExecStart=/opt/portfolio-admin/node/bin/node tools/portfolio-api.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/portfolio-admin
+
+[Install]
+WantedBy=multi-user.target

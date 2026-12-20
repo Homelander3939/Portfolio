@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import { fileURLToPath } from 'node:url'
-import { base, email, linkedIn, github, profile, credentials } from './content.mjs'
+import { base, email, linkedIn, profile, credentials } from './content.mjs'
+import { escapeHtml } from './blog-content.mjs'
 
 const out = fileURLToPath(new URL('../assets/', import.meta.url))
 const browser = await chromium.launch({args:['--disable-gpu'],channel:process.env.BROWSER_CHANNEL || 'chrome'})
@@ -56,9 +57,9 @@ function cv({lang,t,name,role,coach,interest,city,summary,jobs,education,project
       <h1>${name}</h1>
       <h2>${role} · ${coach} · ${interest}</h2>
       <p>${city} · ${t('Remote, European hours','დისტანციურად, ევროპის დროით')}</p>
-      <p><a href="mailto:${email}">${email}</a> &nbsp; / &nbsp; <a href="${linkedIn}">LinkedIn</a> &nbsp; / &nbsp; <a href="${github}">GitHub</a> &nbsp; / &nbsp; <a href="${home}">${t('Portfolio','პორტფოლიო')}</a></p>
+      <p><a href="mailto:${email}">${email}</a> &nbsp; / &nbsp; <a href="${linkedIn}">LinkedIn</a> &nbsp; / &nbsp; <a href="${home}">${t('Portfolio','პორტფოლიო')}</a></p>
     </header>
-    <p>${summary}</p>
+    <p>${escapeHtml(summary)}</p>
     <h3>${t('Work experience','სამუშაო გამოცდილება')}</h3>
     ${jobs.slice(0,3).map(position).join('')}
     <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები')}</strong> · ${jobs.slice(3).map(j=>j.company+' ('+j.role+', '+j.date.match(/\d{4}/g).join('–')+')').join(' · ')}</p>

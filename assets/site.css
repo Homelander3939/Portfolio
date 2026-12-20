@@ -489,6 +489,17 @@ footer{background:#101012;border-top:1px solid var(--line)}
 .walkthrough figure img{max-height:480px;border-radius:7px;object-fit:contain}
 .walkthrough [data-demo-frame="1"] img{max-height:430px}
 .walkthrough figcaption{color:#d1d1d4;padding:5px}
+.foot-main{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:clamp(24px,6vw,90px)}
+.foot-main h2{line-height:1.07;margin:15px 0}
+.reach{border:1px solid #39393c;padding:clamp(14px,3vw,32px);border-radius:14px;background:#131314;min-width:0}
+.contact-linkedin{display:flex;align-items:center;gap:14px;color:#0a0a0b;background:var(--orange);border:1px solid var(--orange);border-radius:8px;padding:16px;min-height:64px;font-size:clamp(16px,1.7vw,24px)}
+.contact-linkedin .i-upRight{margin-left:auto}
+.contact-linkedin:hover{background:#ff925f;border-color:#ff925f;color:#0a0a0b}
+.contact-email{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 10px}
+.contact-email .email{border:0;padding:0;max-width:100%;overflow-wrap:anywhere;font-size:clamp(15px,1.44vw,21px)}
+.contact-email .button{height:40px;padding-inline:10px;gap:6px;font-size:13px}
+.contact-profile{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#c6c6cb}
+@media(max-width:850px){.foot-main{grid-template-columns:1fr}}
 @media(max-width:780px){
   .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
