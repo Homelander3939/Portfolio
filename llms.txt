@@ -12,7 +12,6 @@
 ## Blog
 
 - [All articles](https://homelander3939.github.io/Portfolio/blog/)
-- [Where did the work spend its time waiting?](https://homelander3939.github.io/Portfolio/blog/where-work-waits/): A practical retrospective for work that keeps waiting for a decision, a reviewer or another team.
 - [Which translation still needs an editor?](https://homelander3939.github.io/Portfolio/blog/translation-needs-an-editor/): How I track a story and each of its five language editions at TechNewsList.
 
 ## Projects
