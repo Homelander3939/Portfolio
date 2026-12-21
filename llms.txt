@@ -12,7 +12,7 @@
 ## Blog
 
 - [All articles](https://homelander3939.github.io/Portfolio/blog/)
-- [Which translation still needs an editor?](https://homelander3939.github.io/Portfolio/blog/translation-needs-an-editor/): How I track a story and each of its five language editions at TechNewsList.
+
 
 ## Projects
 
