@@ -169,7 +169,7 @@ async function fill(post={},mode,initial){
   changeLang(initial||(post.ka&&!post.en?'ka':'en'))
   $('#article-title').textContent=mode==='published'?'Edit article':mode==='draft'?'Edit draft':'New article'
   notice.textContent=mode==='published'?'Published · Save your changes as a draft to review them.':mode==='draft'?'Saved draft · Only visible to you and authorized agents.':'Write in English, Georgian or both. Leave an unused language blank.'
-  $('#publish').disabled=mode!=='draft'
+  $('#publish').disabled=busy||mode!=='draft'
   await updateCover()
 }
 async function openArticle(row){

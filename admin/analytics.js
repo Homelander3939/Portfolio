@@ -38,7 +38,8 @@ function comparison(key) {
   const prev=report.previous?.[key]
   const diff=report[key]-prev
   if(!prev || !report.firstView || report.firstView>daysAgo(Math.floor((Date.now()-Date.parse(report.from))/86400000)+report.days.length)) {
-    return key==='views'?number(report.days.filter(d=>d.views).length)+' days with visits':'Distinct browser IDs'
+    const count=report.days.filter(d=>d.views).length
+    return key==='views'?number(count)+(count===1?' day':' days')+' with visits':'Distinct browser IDs'
   }
   return (diff>0?'+':'')+Math.round(100*diff/prev)+'% vs preceding period'
 }
