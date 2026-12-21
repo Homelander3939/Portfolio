@@ -41,7 +41,7 @@ const icons = {
   copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/>'
 }
 const icon = name => `<svg class="icon i-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`
-const social = p => `<a href="${escape(p.linkedIn)}">${icon('linkedIn')}${escape(p.labels.social)}</a>`
+const social = p => `<a href="${escape(p.linkedIn)}" target="_blank" rel="noopener">${icon('linkedIn')}${escape(p.labels.social)}</a>`
 const heading = label => `<h2><i class="slashes" aria-hidden="true"></i>${escape(label)}</h2>`
 const cvLink = (p, prefix) => `<a class="button" download href="${prefix}assets/${cvFile(p.lang)}">${icon('download')}${escape(p.labels.downloadCV)}</a>`
 
@@ -194,12 +194,12 @@ function page(p, project, body, blog) {
           <p>${escapeHtml(p.contactBody)}</p>
         </div>
         <div class="reach">
-          <a class="contact-linkedin" href="${escape(p.linkedInMessage)}">${icon('linkedIn')}<strong>${escape(p.labels.messageLinkedIn)}</strong>${icon('upRight')}</a>
+          <a class="contact-linkedin" href="${escape(p.linkedInMessage)}" target="_blank" rel="noopener">${icon('linkedIn')}<strong>${escape(p.labels.messageLinkedIn)}</strong>${icon('upRight')}</a>
           <div class="contact-email">
             <a class="email" href="mailto:${p.email}">${p.email}</a>
             <button class="button" hidden data-copied="${escape(p.labels.copied)}" data-selected="${escape(p.labels.selected)}" data-copy="${p.email}">${icon('copy')}<span aria-live="polite">${escape(p.labels.copyEmail)}</span></button>
           </div>
-          <a class="contact-profile" href="${escape(p.linkedIn)}">${escape(p.labels.profileLink)} ${icon('upRight')}</a>
+          <a class="contact-profile" href="${escape(p.linkedIn)}" target="_blank" rel="noopener">${escape(p.labels.profileLink)} ${icon('upRight')}</a>
         </div>
       </div>
       <div class="foot-bottom">© 2026 ${escape(name)}<a href="#top">${escape(p.labels.backToTop)} ${icon('up')}</a></div>

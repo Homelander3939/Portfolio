@@ -52,6 +52,10 @@ try {
       assert.equal(data.lang,lang)
       assert.equal(data.h1,1)
       assert.equal(data.canonical,url)
+      for (const link of await page.locator('a[href^="https://www.linkedin.com/"]').all()) {
+        assert.equal(await link.getAttribute('target'),'_blank',url)
+        assert.match(await link.getAttribute('rel'),/\bnoopener\b/,url)
+      }
       assert.equal(data.alternate.length,post && !(post.en && post.ka)?2:3)
       assert(data.alternate.every(link=>pages.includes(link)))
       assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':post?'BlogPosting':isBlog?'CollectionPage':'Article'))

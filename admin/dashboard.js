@@ -158,7 +158,7 @@ function updateGuide() {
   const actions=permission.value==='analytics:read'
     ? 'Call portfolio_read_analytics with an inclusive UTC date range. Report page views, distinct browser IDs for the entire period, the leading articles and referral sources. Do not sum daily unique counts.'
     : 'Use portfolio_list_posts to check slugs and covers. Read existing work with portfolio_get_post before editing. Write both English and Georgian editions with title, description, alt text and Markdown body, plus tags and a cover. Save with portfolio_save_draft. Check both editions with portfolio_preview_draft. '+
-      (permission.value==='blog:publish'?'Obtain my approval for the exact preview before calling portfolio_publish_post with confirmed set to true.':'Send me the draft slug for review. Leave publishing to me.')
+      (permission.value==='blog:publish'?'Obtain my approval for the exact preview. Pass its revision to portfolio_publish_post and set confirmed to true.':'Send me the draft slug for review. Leave publishing to me.')
   $('#agent-instructions').textContent='Use the Portfolio MCP server from this checkout via node tools/blog-mcp.mjs. Use PORTFOLIO_API_URL='+apiRoot.href+' and the secret PORTFOLIO_API_TOKEN from your environment. Stop if the secret is missing. '+actions
 }
 permission.onchange=updateGuide

@@ -172,7 +172,8 @@ export async function previewDraft(slug, lang) {
   const article = draft[lang]
   if (!article) throw Error('Save that language to preview it.')
   return {title:article.title,description:article.description,alt:article.alt,
-    body:renderMarkdown(article.body),image:draft.image,hasUpload:Boolean(draft.coverData)}
+    body:renderMarkdown(article.body.replaceAll('{{site}}',base+(lang==='ka'?'ka/':''))),
+    image:draft.image,hasUpload:Boolean(draft.coverData),revision:draft.saved}
 }
 
 export async function draftImage(slug) {

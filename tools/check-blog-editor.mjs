@@ -72,7 +72,13 @@ try {
   await page.getByText('Draft saved locally. Preview it before publishing.').waitFor()
   const uploaded = await call('portfolio_get_post',{slug,source:'draft'})
   assert(uploaded.hasUpload)
-  const ready = await call('portfolio_publish_post',{slug,confirmed:true})
+  const approvedPreview = await call('portfolio_preview_draft',{slug,lang:'en'})
+  const outdated = await client.callTool({name:'portfolio_publish_post',arguments:{
+    slug,confirmed:true,revision:'2000-01-01T00:00:00.000Z'
+  }})
+  assert(outdated.isError)
+  assert.match(outdated.content[0].text,/The draft changed/)
+  const ready = await call('portfolio_publish_post',{slug,confirmed:true,revision:approvedPreview.revision})
   assert.equal(ready.status,'pushed')
   assert(!ready.urls.ka)
   const remotePage = (await git('git',['--git-dir',remote,'show','main:blog/'+slug+'/index.html'])).stdout

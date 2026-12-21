@@ -49,45 +49,54 @@ try {
   }
 } finally {await browser.close()}
 
-function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,summary,jobs,education,projects,languages}) {
+function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,trainingList,intro,jobs,education,projects,languages}) {
   const home = base+(lang==='ka'?'ka/':'')
-  const position = j => `<div class="position-cv"><div><strong>${j.company}</strong> · ${j.role}</div><time>${j.date}</time></div><p>${j.text}</p>`
+  const plain = escapeHtml
+  const position = job => `<div class="position-cv"><div><strong>${plain(job.company)}</strong> · ${plain(job.role)}</div><time>${plain(job.date)}</time></div><p>${plain(job.text)}</p>`
+  const skills = [
+    [t('Agile coaching','Agile ქოუჩინგი'),t('Scrum and Kanban adoption, team coaching, sprint planning, retrospectives','Scrum-ისა და Kanban-ის დანერგვა, გუნდების ქოუჩინგი, სპრინტის დაგეგმვა, რეტროსპექტივები')],
+    [t('Delivery and product','პროექტებისა და პროდუქტების მართვა'),t('Backlog refinement, release planning, cross-team coordination, cycle time, lead time and work in progress','ბექლოგის დახვეწა, რელიზების დაგეგმვა, გუნდებს შორის კოორდინაცია, ციკლისა და შესრულების დრო, მიმდინარე სამუშაო')],
+    [t('Tools and automation','ინსტრუმენტები და ავტომატიზაცია'),t('Jira workflows and dashboards, Confluence, Miro, AI agents and publishing automation','Jira-ს სამუშაო პროცესები და დაფები, Confluence, Miro, AI აგენტები და გამოქვეყნების ავტომატიზაცია')]
+  ]
   return `<article>
     <header>
-      <h1>${name}</h1>
-      <h2>${role} · ${coach} · ${interest}</h2>
-      <p>${city} · ${t('Remote, European hours','დისტანციურად, ევროპის დროით')}</p>
-      <p><a href="mailto:${email}">${email}</a> &nbsp; / &nbsp; <a href="${escapeHtml(linkedIn)}">LinkedIn</a> &nbsp; / &nbsp; <a href="${home}">${t('Portfolio','პორტფოლიო')}</a></p>
+      <h1>${plain(name)}</h1>
+      <p class="cv-roles">${plain(role)} · ${plain(coach)} · ${plain(interest)}</p>
+      <p>${plain(city)} · ${t('Remote, European hours','დისტანციურად, ევროპის დროით')}</p>
+      <p><a href="mailto:${plain(email)}">${plain(email)}</a> &nbsp; / &nbsp; <a href="${plain(linkedIn)}" target="_blank" rel="noopener">LinkedIn</a> &nbsp; / &nbsp; <a href="${home}">${t('Portfolio','პორტფოლიო')}</a></p>
     </header>
-    <p>${escapeHtml(summary)}</p>
-    <h3>${t('Work experience','სამუშაო გამოცდილება')}</h3>
+    <p class="cv-summary">${plain(intro)} ${t('I help product and engineering teams spot delivery bottlenecks and improve how they plan and release software.','პროდუქტისა და საინჟინრო გუნდებს ვეხმარები დაბრკოლებების აღმოჩენასა და პროგრამული უზრუნველყოფის დაგეგმვისა და გამოშვების გაუმჯობესებაში.')}</p>
+    <h2>${t('Work experience','სამუშაო გამოცდილება')}</h2>
     ${jobs.slice(0,3).map(position).join('')}
-    <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები')}</strong> · ${jobs.slice(3).map(j=>j.company+' ('+j.role+', '+(j.date.match(/\d{4}/g)||[j.date]).join('–')+')').join(' · ')}</p>
-    <h3>${t('Projects','პროექტები')}</h3>
-    ${projects.map(q=>`<p><a href="${home}work/${q.slug}/">${q.name}</a> · ${q.blurb}</p>`).join('')}
-    <h3>${t('Skills and credentials','უნარები და სერტიფიკატები')}</h3>
-    <p>Scrum, Kanban, Jira, Confluence, Miro, ${t('team coaching, release planning, AI automation','გუნდების ქოუჩინგი, რელიზების დაგეგმვა, AI ავტომატიზაცია')}</p>
-    <p>Scrum Alliance · CSM &nbsp; / &nbsp; Scrum.org · ${credentials.slice(1).map(c=>c[0]).join(', ')}</p>
-    <h3>${t('Education and languages','განათლება და ენები')}</h3>
-    ${education.map(([degree,school,date])=>`<p><strong>${degree}</strong> · ${school} · ${date}</p>`).join('')}
-    <p>${languages}</p>
+    <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები')}</strong> · ${jobs.slice(3).map(job=>plain(job.company+' ('+job.role+', '+(job.date.match(/\d{4}/g)||[job.date]).join('–')+')')).join(' · ')}</p>
+    <h2>${t('Education','განათლება')}</h2>
+    ${education.map(([degree,school,date])=>`<div class="cv-degree"><div><strong>${plain(degree)}</strong><br>${plain(school)}</div><time>${plain(date)}</time></div>`).join('')}
+    <h2>${t('Certifications and training','სერტიფიკატები და კურსები')}</h2>
+    ${credentials.map(([short,label,issuer])=>`<p><strong>${plain(short)}</strong> · ${plain(label)} · ${plain(issuer)}</p>`).join('')}
+    <p><strong>${t('Additional training','დამატებითი კურსები')}</strong> · ${plain(trainingList)}</p>
+    <h2>${t('Skills and languages','უნარები და ენები')}</h2>
+    ${skills.map(([label,detail])=>`<p><strong>${label}</strong> · ${detail}</p>`).join('')}
+    <p><strong>${t('Languages','ენები')}</strong> · ${plain(languages)}</p>
+    <h2>${t('Completed projects','შესრულებული პროექტები')}</h2>
+    <p class="cv-projects">${projects.map(project=>`<a href="${home}work/${project.slug}/">${plain(project.name)}</a>`).join(' · ')}</p>
   </article>`
 }
 
 function styles(lang) {
   return `@page {size:A4;margin:0}
     html,body{background:#fff;color:#13161c;color-scheme:light}
-    article{width:210mm;padding:11mm 14mm 8mm;font-size:${lang==='ka'?12.6:13.6}px;line-height:1.42}
-    article p{color:#303539;margin-top:4px}
+    article{width:210mm;padding:10mm 14mm 8mm;font-size:${lang==='ka'?12.5:13.5}px;line-height:1.35}
+    article p{color:#303539;margin-top:3px}
     article a{color:#873512;font-weight:600;text-decoration:underline;text-underline-offset:2px}
-    article header{border-top:4px solid #e8521c;padding-top:16px;margin-bottom:16px}
+    article header{border-top:4px solid #e8521c;padding-top:12px;margin-bottom:12px}
     article h1{font-size:36px;letter-spacing:-.04em;line-height:1.2}
-    article h2,article:lang(ka) h2{font:550 17px/1.4 Geist,Noto,sans-serif;letter-spacing:0;margin:4px 0 7px}
-    article h3,article:lang(ka) h3{font:650 15px/1.3 Space,Noto,sans-serif;letter-spacing:.035em;margin:13px 0 6px;text-transform:uppercase;color:#95320e;border-bottom:1px solid #e2dedc;padding-bottom:4px}
-    article:lang(ka) h3{text-transform:none}
-    .position-cv{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:8px}
+    article .cv-roles{font:600 17px/1.4 Geist,Noto,sans-serif;letter-spacing:0;margin:3px 0 5px;color:#13161c}
+    article h2,article:lang(ka) h2{font:650 15px/1.3 Space,Noto,sans-serif;letter-spacing:.035em;margin:11px 0 5px;text-transform:uppercase;color:#95320e;border-bottom:1px solid #e2dedc;padding-bottom:3px}
+    article:lang(ka) h2{text-transform:none}
+    .cv-degree,.position-cv{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:6px}
     .position-cv strong{font-size:1.08em}
-    .position-cv time{white-space:nowrap;color:#454b56;font-size:.95em}
-    .earlier{margin-top:8px}
+    article time{white-space:nowrap;color:#454b56;font-size:.95em}
+    article .earlier{margin-top:6px}
+    .cv-projects a{white-space:nowrap}
   `
 }

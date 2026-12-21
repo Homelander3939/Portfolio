@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="dashboard.css?v=2">
   <link rel="stylesheet" href="editor.css?v=3">
   <script defer src="config.js"></script>
-  <script defer src="dashboard.js?v=2"></script>
+  <script defer src="dashboard.js?v=3"></script>
   <script defer src="analytics.js?v=2"></script>
   <script defer src="editor.js?v=3"></script>
   <script defer src="copy.js?v=2"></script>
@@ -165,7 +165,7 @@
               <li><code>GET article?slug=example&amp;source=published</code> reads an existing article.</li>
               <li><code>POST draft</code> saves a draft. Include a slug, series (<code>Agile</code>, <code>AI</code> or <code>Product</code>), tags, and at least one of <code>en</code> or <code>ka</code>. Each language contains <code>title</code>, <code>description</code>, <code>alt</code> and a Markdown <code>body</code>. Choose <code>image.project</code> or upload <code>image.base64</code>.</li>
               <li><code>GET preview?slug=example&amp;lang=en</code> returns the draft for review.</li>
-              <li><code>POST publish</code> takes <code>{"slug":"example","confirmed":true}</code> and pushes the post to <code>main</code>.</li>
+              <li><code>POST publish</code> takes the slug and <code>confirmed: true</code>. Include the revision from the preview to publish that exact draft to <code>main</code>.</li>
               <li><code>GET analytics?from=2026-12-01&amp;to=2026-12-31</code> returns daily and hourly views, distinct browser counts, top pages, article traffic, referrals, devices, browser families and languages. Both dates are inclusive in UTC.</li>
             </ul>
           </div>
