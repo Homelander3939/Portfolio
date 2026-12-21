@@ -106,7 +106,7 @@ try {
           if(bounds[0]>bounds[1] || bounds[2]>bounds[3])errors.push({url,width,js,bounds})
         }
       }
-      if(js&&(isHome||url.includes('smartbookly')||isBlog)){
+      if(js&&(isHome||url.includes('smartbookly')||isBlog||post)){
         const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
         for(const v of result.violations) errors.push({url,rule:v.id,nodes:v.nodes.map(n=>n.target)})
         const theme=page.getByRole('switch')
@@ -115,6 +115,11 @@ try {
         await page.keyboard.press('Space')
         assert.equal(await theme.getAttribute('aria-checked'),'true')
         assert.equal(await page.locator('html').getAttribute('data-theme'),'light')
+        await page.setViewportSize({width:390,height:844})
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390,url)
+        if(isHome) {
+          assert.notEqual(await page.locator('.local').evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)')
+        }
         const light=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
         for(const v of light.violations) errors.push({url,theme:'light',rule:v.id,nodes:v.nodes.map(n=>n.target)})
         if(isHome && lang==='en'){
@@ -129,6 +134,7 @@ try {
         }
         await theme.click()
         assert.equal(await page.locator('html').getAttribute('data-theme'),null)
+        await page.setViewportSize({width:1680,height:860})
       }
       if(js&&url.endsWith('/work/smartbookly/')){
         await page.locator('[data-demo-view="1"]').click()

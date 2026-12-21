@@ -9,7 +9,7 @@ function applyTheme(light) {
   else delete document.documentElement.dataset.theme
   themeSwitch.setAttribute('aria-checked', String(light))
   themeSwitch.title = light ? themeSwitch.dataset.dark : themeSwitch.dataset.light
-  browserThemeColor.content = light ? '#faf7f2' : '#0a0a0b'
+  browserThemeColor.content = light ? '#fcf9f5' : '#0a0a0b'
 }
 if (themeSwitch) {
   applyTheme(document.documentElement.dataset.theme === 'light')
