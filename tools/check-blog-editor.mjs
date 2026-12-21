@@ -37,7 +37,6 @@ try {
   connected = true
   assert.equal((await client.listTools()).tools.length,5)
   const initial = await call('portfolio_list_posts')
-  assert(initial.published.length>=3)
   const slug = 'test-publishing-flow-'+Date.now()
   const article = {
     slug,series:'AI',tags:['Test'],
@@ -45,10 +44,16 @@ try {
       alt:'A sample portfolio cover',body:'A paragraph for the fixture article.\n\n## Review\n\n<script>alert(1)</script>\n\nThe review text ends here.'},
     image:{project:'technewslist'}
   }
+  // Keep the latest-three check independent of how many real articles are live.
+  for (let i=initial.published.length; i<3; i++) {
+    const seed = {...article,slug:slug+'-seed-'+i,en:{...article.en,title:'Earlier test article '+i}}
+    await call('portfolio_save_draft',seed)
+    await call('portfolio_publish_post',{slug:seed.slug,confirmed:true})
+  }
   await call('portfolio_save_draft',article)
   const preview = await call('portfolio_preview_draft',{slug,lang:'en'})
   assert(preview.body.includes('&lt;script&gt;'))
-  assert.equal((await call('portfolio_list_posts')).published.length,initial.published.length)
+  assert.equal((await call('portfolio_list_posts')).published.length,Math.max(3,initial.published.length))
 
   admin = spawn(process.execPath,[join(repo,'tools','blog-admin.mjs')],{env,stdio:['ignore','pipe','inherit']})
   const [line] = await once(createInterface({input:admin.stdout}),'line',{signal:AbortSignal.timeout(12000)})

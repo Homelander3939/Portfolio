@@ -83,6 +83,33 @@ try {
   assert.match(await output('index.html'),/Menu &quot;button&quot;/)
   await request('copy',{token,body:{copy:{...copy,en:{...copy.en,intro:'Conflicting change'}},expected:copy,confirmed:true},expected:400})
 
+  // The API fixture uses a private bare repository. Exercise an empty Git tree
+  // and the first bilingual publication with the same scope used by MCP.
+  assert.equal((await exec('git',['-C',repo,'remote','get-url','origin'])).stdout.trim().replaceAll('\\','/'),remote.replaceAll('\\','/'))
+  for (const entry of (await request('articles',{token})).published) {
+    await request('article',{token,method:'DELETE',body:{
+      source:'published',slug:entry.slug,revision:entry.updated,draftRevision:null,confirmed:true
+    }})
+  }
+  assert.equal((await exec('git',['--git-dir',remote,'ls-tree','main','--','blog-content'])).stdout,'')
+  const publisher=await request('keys',{token,body:{label:'Publishing test',scope:'blog:publish',days:1},expected:201})
+  const example={
+    slug:'start-with-the-booking',series:'Product',tags:['Test'],image:{project:'smartbookly'},
+    en:{title:'A booking test',description:'A test of first publication on an empty site.',
+      alt:'Calendar view',body:'An article for the publishing test. This paragraph checks the bilingual blog.'},
+    ka:{title:'ჯავშნის ტესტი',description:'ცარიელ ბლოგში პირველი სტატიის გამოქვეყნების ტესტი.',
+      alt:'კალენდარი',body:'ეს ჩანაწერი ამოწმებს პირველი სტატიის გამოქვეყნებას ბლოგის ორივე ენობრივ ვერსიაში.'}
+  }
+  const firstDraft=await request('draft',{token:publisher.token,body:example})
+  await request('publish',{token:publisher.token,body:{slug:example.slug,revision:firstDraft.saved,confirmed:true}})
+  for (const [prefix,lang] of [['','en'],['ka/','ka']]) {
+    for (const path of ['index.html','blog/index.html','blog/feed.xml','blog/'+example.slug+'/index.html']) {
+      assert((await output(prefix+path)).includes(example[lang].title),prefix+path)
+    }
+  }
+  await request('draft',{token,body:{...example,slug:'where-work-waits',en:{...example.en,title:'Related test article'}}})
+  await request('publish',{token,body:{slug:'where-work-waits',confirmed:true}})
+
   browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'})
   const context=await browser.newContext()
   const page=await context.newPage()

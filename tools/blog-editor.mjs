@@ -248,7 +248,10 @@ export async function publishDraft(slug, repo = root, revision) {
       await mkdir(dirname(cover),{recursive:true})
       await writeFile(cover,Buffer.from(draft.coverData,'base64'))
     }
-    await writeFile(join(worktree,'blog-content',slug+'.json'),text(post))
+    // Git omits this directory after the last article is deleted.
+    const postFile = join(worktree,'blog-content',slug+'.json')
+    await mkdir(dirname(postFile),{recursive:true})
+    await writeFile(postFile,text(post))
     const stage = ['blog-content/'+slug+'.json','blog','ka/blog','index.html','ka/index.html','sitemap.xml','llms.txt','llms-full.txt']
     if (draft.coverData) stage.push(post.image)
     const commit = await push(stage,'Publish blog article: '+slug)
