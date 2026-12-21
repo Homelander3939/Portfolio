@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { base, profile } from './content.mjs'
-import { blogRoute, escapeHtml, languages, loadPosts, renderMarkdown } from './blog-content.mjs'
+import { blogRoute, escapeHtml, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown } from './blog-content.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const api = new URL(process.env.PORTFOLIO_API_URL || 'https://api.sportsbriefly.com/portfolio-api/')
@@ -11,6 +11,8 @@ if (api.protocol !== 'https:' || api.username || api.password || api.search || a
 const apiBase = api.href.replace(/\/*$/,'/')
 const posts = loadPosts(root)
 const localizedPosts = lang => posts.filter(post=>post[lang])
+const publicBlogPosts = orderBlogPosts(posts,loadBlogOrder(root))
+const localizedBlogOrder = lang => publicBlogPosts.filter(post=>post[lang])
 const version = file => createHash('sha256').update(readFileSync(root + 'assets/' + file,'utf8').replaceAll('\r\n','\n')).digest('hex').slice(0,10)
 const cssVersion = version('site.css')
 const jsVersion = version('site.js')
@@ -76,7 +78,7 @@ function schema(p, project, title, description, image, blog) {
       datePublished:post.published,dateModified:post.updated,articleSection:post.series,
       keywords:post.tags,image
     } : {...entry,'@type':'CollectionPage',name:title,mainEntity:{
-      '@type':'ItemList',itemListElement:localizedPosts(p.lang).map((entry,index)=>({
+      '@type':'ItemList',itemListElement:localizedBlogOrder(p.lang).map((entry,index)=>({
         '@type':'ListItem',position:index+1,name:entry[p.lang].title,url:base+blogRoute(p.lang,entry.slug)
       }))
     }}
@@ -407,7 +409,7 @@ function postGrid(p,prefix,entries) {
 }
 
 function latestPosts(p,prefix) {
-  const entries = localizedPosts(p.lang).slice(0,3)
+  const entries = localizedBlogOrder(p.lang).slice(0,3)
   if (!entries.length) return ''
   return `<section class="section wrap" id="latest">
     <div class="section-top">${heading(p.labels.latest)}
@@ -422,7 +424,7 @@ function blogPage(p,prefix,post) {
   if (!post) return `<section class="section wrap blog-index">
     <div class="blog-index-head"><div><h1>${escape(p.labels.blog)}</h1>
     <p>${escape(p.labels.blogIntro)}</p></div>${feed}</div>
-    ${postGrid(p,prefix,localizedPosts(p.lang))}
+    ${postGrid(p,prefix,localizedBlogOrder(p.lang))}
   </section>`
   const entry = post[p.lang]
   const related = localizedPosts(p.lang).filter(item=>item.slug!==post.slug).slice(0,2)

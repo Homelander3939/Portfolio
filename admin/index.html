@@ -9,11 +9,12 @@
 
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="dashboard.css?v=2">
-  <link rel="stylesheet" href="editor.css?v=3">
+  <link rel="stylesheet" href="editor.css?v=4">
   <script defer src="config.js"></script>
   <script defer src="dashboard.js?v=3"></script>
   <script defer src="analytics.js?v=2"></script>
   <script defer src="editor.js?v=3"></script>
+  <script defer src="article-order.js?v=1"></script>
   <script defer src="copy.js?v=2"></script>
 </head>
 <body>
@@ -72,7 +73,7 @@
             <div id="traffic-result" aria-live="polite"></div>
           </section>
           <section id="articles" hidden>
-            <header class="row"><h1>Articles</h1><div class="actions"><button id="refresh" data-icon="refresh">Refresh</button><button id="compose" class="primary" data-icon="plus">New article</button></div></header>
+            <header class="row"><h1>Articles</h1><div class="actions"><button id="refresh" data-icon="refresh">Refresh</button><button id="open-article-order" type="button">Reorder articles</button><button id="compose" class="primary" data-icon="plus">New article</button></div></header>
             <div class="row filters">
               <div id="states" class="segmented"></div>
               <div class="actions"><input type="search" id="query" aria-label="Find articles" placeholder="Search title, slug or tag">
@@ -176,6 +177,22 @@
       </div>
     </div>
   </main>
+  <dialog id="article-order" aria-labelledby="article-order-title" aria-describedby="article-order-help">
+    <form id="article-order-form" class="stack">
+      <h2 id="article-order-title">Public article order</h2>
+      <p id="article-order-help">This order applies to both blog pages. Each homepage shows the first three articles available in its language.</p>
+      <p id="article-order-mode"></p>
+      <ol id="article-order-items"></ol>
+      <p id="article-order-status" role="status"></p>
+      <div class="row">
+        <button id="reset-article-order" type="button">Use newest first</button>
+        <div class="actions">
+          <button id="cancel-article-order" type="button" autofocus>Cancel</button>
+          <button id="save-article-order" class="primary" type="submit">Publish order</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
   <dialog id="delete-article" aria-labelledby="delete-title" aria-describedby="delete-description">
     <form id="delete-form" class="stack">
       <h2 id="delete-title"></h2>

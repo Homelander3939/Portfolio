@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, mkdtemp, open, readFile, readdir, realpath, rename, rm, rmdir, stat, symlink, writeFile } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
 import { basename, join, dirname } from 'node:path'
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import sharp from 'sharp'
 import { base, profile } from './content.mjs'
-import { blogRoute, draftInput, languages, loadPosts, renderMarkdown, slugField } from './blog-content.mjs'
+import { blogOrderFile, blogOrderSchema, blogRoute, draftInput, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown, slugField } from './blog-content.mjs'
 import { copySchema } from './site-copy.mjs'
 
 const exec = promisify(execFile)
@@ -24,11 +24,13 @@ const text = value => JSON.stringify(value,null,2)+'\n'
 const limit = 8 * 1024 * 1024
 const remote = 'origin'
 const branch = 'main'
+const mainRef = remote+'/'+branch
 
 const git = async (cwd,...args) => (await exec('git',['-c','credential.username=Homelander3939',...args],{
   cwd, timeout:120_000, maxBuffer:2_000_000,
   env:{...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'Never'}
 })).stdout
+const refreshMain = repo => git(repo,'fetch',remote,branch+':refs/remotes/'+mainRef)
 const draftPath = slug => join(draftDir,slugField.parse(slug)+'.json')
 const readJson = async file => JSON.parse(await readFile(file,'utf8'))
 const contents = post => ({
@@ -38,15 +40,61 @@ const contents = post => ({
 export const urlsFor = post => Object.fromEntries(languages.filter(lang=>post[lang])
   .map(lang=>[lang,base+blogRoute(lang,post.slug)]))
 
-export async function publishedPosts(repo = root) {
+async function remoteHead(repo) {
   try {
-    await git(repo,'rev-parse','--verify',remote+'/'+branch)
-  } catch { return loadPosts(repo) }
-  const filenames = (await git(repo,'ls-tree','-r','--name-only',remote+'/'+branch,'--','blog-content'))
+    return (await git(repo,'rev-parse','--verify',mainRef)).trim()
+  } catch { return null }
+}
+
+async function postsAtRef(repo,ref) {
+  const filenames = (await git(repo,'ls-tree','-r','--name-only',ref,'--','blog-content'))
     .trim().split(/\r?\n/).filter(name=>/^blog-content\/[a-z0-9-]+\.json$/.test(name))
   return (await Promise.all(filenames.map(async name=>
-    JSON.parse(await git(repo,'show',remote+'/'+branch+':'+name))
-  ))).sort((a,b)=>b.published.localeCompare(a.published))
+    JSON.parse(await git(repo,'show',ref+':'+name))
+  ))).sort((a,b)=>b.published.localeCompare(a.published)||a.slug.localeCompare(b.slug))
+}
+
+export async function publishedPosts(repo = root) {
+  const ref = await remoteHead(repo)
+  return ref ? postsAtRef(repo,ref) : loadPosts(repo)
+}
+
+function orderingRevision(posts,order) {
+  return createHash('sha256').update(text([posts.map(post=>post.slug),order])).digest('hex')
+}
+
+export async function publishedBlogOrder(repo = root) {
+  await refreshMain(repo)
+  const ref = (await git(repo,'rev-parse','--verify',mainRef)).trim()
+  const posts = await postsAtRef(repo,ref)
+  const found = (await git(repo,'ls-tree','--name-only',ref,'--',blogOrderFile)).trim()
+  const order = found ? blogOrderSchema.parse(JSON.parse(await git(repo,'show',ref+':'+blogOrderFile))) : []
+  return {
+    revision:orderingRevision(posts,order),
+    custom:order.length>0,
+    newest:posts.map(post=>post.slug),
+    articles:orderBlogPosts(posts,order).map(articleSummary)
+  }
+}
+
+export async function publishBlogOrder({order,revision},repo=root) {
+  return withPublish(repo,async(worktree,push)=>{
+    const posts = loadPosts(worktree)
+    const current = loadBlogOrder(worktree)
+    if (orderingRevision(posts,current)!==revision) {
+      throw Error('The published articles or their order changed. Reopen the order editor and try again.')
+    }
+    const live = new Set(posts.map(post=>post.slug))
+    if (order && (order.length!==live.size || order.some(slug=>!live.has(slug)))) {
+      throw Error('Include every published article exactly once.')
+    }
+    const updated = order??[]
+    if (text(updated)===text(current)) return {status:'already-published'}
+    await writeFile(join(worktree,blogOrderFile),text(updated))
+    const commit = await push([blogOrderFile,'index.html','ka/index.html','blog/index.html','ka/blog/index.html'],
+      'Update public blog order')
+    return {status:'pushed',commit}
+  })
 }
 
 export async function getDraft(slug) {
@@ -99,6 +147,11 @@ export async function deletePublishedArticle({slug,revision,draftRevision}, repo
         await rm(join(worktree,blogRoute(lang,post.slug),'index.html'),{force:true})
       }
       const stage = [content,'blog','ka/blog','index.html','ka/index.html','sitemap.xml','llms.txt','llms-full.txt']
+      const order = loadBlogOrder(worktree)
+      if (order.includes(slug)) {
+        await writeFile(join(worktree,blogOrderFile),text(order.filter(item=>item!==slug)))
+        stage.push(blogOrderFile)
+      }
       commit = await push(stage,'Delete blog article: '+post.slug)
     }
     if (draft) {
@@ -195,7 +248,7 @@ async function withPublish(repo,action) {
   let worktree
   let checkedOut = false
   try {
-    await git(repo,'fetch',remote,branch+':refs/remotes/'+remote+'/'+branch)
+    await refreshMain(repo)
     workspace = await mkdtemp(join(tmpdir(),'portfolio-publish-'))
     worktree = join(workspace,'checkout')
     await git(repo,'worktree','add','--detach',worktree,remote+'/'+branch)

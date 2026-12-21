@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { base, profile } from './content.mjs'
-import { blogRoute, loadPosts } from './blog-content.mjs'
+import { blogRoute, loadBlogOrder, loadPosts, orderBlogPosts } from './blog-content.mjs'
 
 const root = new URL('../', import.meta.url)
 const pages = [...readFileSync(new URL('sitemap.xml',root),'utf8').matchAll(/<loc>(.+?)<\/loc>/g)].map(m=>m[1])
@@ -14,6 +14,7 @@ const toFile = url => {
   return new URL(path.href.slice(base.length).split(/[?#]/)[0]+(path.pathname.endsWith('/')?'index.html':''),root)
 }
 const blogPosts=loadPosts(fileURLToPath(root))
+const displayOrder=orderBlogPosts(blogPosts,loadBlogOrder(fileURLToPath(root)))
 assert.equal(new Set(pages).size,2*(profile('en').projects.length+2)+blogPosts.reduce((total,post)=>total+Number(Boolean(post.en))+Number(Boolean(post.ka)),0))
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--disable-gpu']})
 const errors=[]
@@ -83,8 +84,12 @@ try {
         assert.equal(await page.locator('#nav a:last-child').getAttribute('href'),'#contact')
         assert.match(await page.locator('.contact-email a').getAttribute('href'),/^mailto:/)
         assert.equal(await page.locator('a[href*="github.com/Homelander3939"]').count(),0)
-        const latest=blogPosts.filter(post=>post[lang]).slice(0,3)
+        const latest=displayOrder.filter(post=>post[lang]).slice(0,3)
         assert.deepEqual(await page.locator('#latest h3').allTextContents(),latest.map(post=>post[lang].title))
+      }
+      if(isBlog) {
+        const entries=displayOrder.filter(post=>post[lang])
+        assert.deepEqual(await page.locator('.post-grid h3').allTextContents(),entries.map(post=>post[lang].title))
       }
       for(const link of data.local){
         const file=toFile(link)

@@ -6,6 +6,20 @@ import { z } from 'zod'
 export const languages = ['en', 'ka']
 export const slugField = z.string().max(72).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
   .refine(slug => !['feed', 'index'].includes(slug), 'This slug is reserved.')
+export const blogOrderFile = 'blog-order.json'
+export const blogOrderSchema = z.array(slugField)
+  .refine(slugs=>new Set(slugs).size===slugs.length,'Each article can only appear once.')
+
+export function loadBlogOrder(root) {
+  const file = join(root,blogOrderFile)
+  return existsSync(file) ? blogOrderSchema.parse(JSON.parse(readFileSync(file,'utf8'))) : []
+}
+
+export function orderBlogPosts(newestFirst, order) {
+  const rank = new Map(order.map((slug,index)=>[slug,index]))
+  return [...newestFirst].sort((a,b)=>(rank.get(a.slug)??order.length)-(rank.get(b.slug)??order.length))
+}
+
 export const translation = z.object({
   title: z.string().trim().min(3).max(110),
   description: z.string().trim().min(20).max(220),

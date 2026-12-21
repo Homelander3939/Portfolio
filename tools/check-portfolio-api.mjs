@@ -20,7 +20,7 @@ const origin = new URL(base).origin
 const api = 'http://127.0.0.1:4331/'
 const password = randomBytes(20).toString('base64url')
 const exec = promisify(execFile)
-let child,browser
+let child,browser,page
 async function request(path,{token,body,method=body?'POST':'GET',expected=200}={}) {
   const result = await fetch(new URL(path,api),{method,headers:{
     Origin:origin,'User-Agent':'Mozilla/5.0 Portfolio Verification',
@@ -112,7 +112,7 @@ try {
 
   browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'})
   const context=await browser.newContext()
-  const page=await context.newPage()
+  page=await context.newPage()
   await page.setViewportSize({width:1440,height:980})
   page.setDefaultTimeout(6000)
   page.on('pageerror',e=>console.error(e))
@@ -159,6 +159,43 @@ try {
   await click('Articles')
   await page.locator('#library .post-name').first().waitFor()
   await shot('articles')
+  const orderBefore=await request('article-order',{token})
+  assert.deepEqual(orderBefore.articles.map(article=>article.slug),['where-work-waits','start-with-the-booking'])
+  await request('article-order',{token:publisher.token,expected:403})
+  await request('article-order',{token,body:{order:[example.slug,example.slug],revision:orderBefore.revision},expected:400})
+  await click('Reorder articles')
+  const orderDialog=page.getByRole('dialog',{name:'Public article order'})
+  await orderDialog.getByRole('button',{name:'Move A booking test up'}).click()
+  await orderDialog.getByRole('button',{name:'Publish order'}).click()
+  await orderDialog.waitFor({state:'hidden',timeout:15000})
+  await page.getByText('Order saved. GitHub Pages is deploying both homepages and blog pages.',{exact:true}).waitFor({timeout:15000})
+  const custom=await request('article-order',{token})
+  assert.equal(custom.custom,true)
+  assert.deepEqual(custom.articles.map(article=>article.slug),[example.slug,'where-work-waits'])
+  await request('article-order',{token,body:{order:null,revision:orderBefore.revision},expected:400})
+  for (const file of ['index.html','ka/index.html','blog/index.html','ka/blog/index.html']) {
+    const html=await output(file)
+    assert(html.indexOf('/'+example.slug+'/')>=0)
+    assert(html.indexOf('/'+example.slug+'/')<html.indexOf('/where-work-waits/'),file)
+  }
+  // New articles stay below the arranged ones. Language filtering happens
+  // before the homepage limit so each locale shows its own first three.
+  for(const slug of ['additional-article','english-only']){
+    const {ka,...english}=example
+    await request('draft',{token:publisher.token,body:{...(slug==='english-only'?english:example),slug,en:{...example.en,title:slug}}})
+    await request('publish',{token:publisher.token,body:{slug,confirmed:true}})
+  }
+  const homepage=(await output('index.html')).split('<section class="section wrap" id="latest">')[1].split('</section>')[0]
+  assert.match(homepage,/english-only/)
+  assert.doesNotMatch(homepage,/additional-article/)
+  assert.match(await output('ka/index.html'),/additional-article/)
+  assert.doesNotMatch(await output('ka/index.html'),/english-only/)
+  await click('Reorder articles')
+  await orderDialog.getByRole('button',{name:'Use newest first'}).click()
+  await orderDialog.getByRole('button',{name:'Publish order'}).click()
+  await orderDialog.waitFor({state:'hidden',timeout:15000})
+  await page.getByText('Order saved. GitHub Pages is deploying both homepages and blog pages.',{exact:true}).waitFor({timeout:15000})
+  assert.equal((await request('article-order',{token})).custom,false)
   await page.locator('#query').fill('booking')
   assert.equal(await page.locator('#library .post-name').count(),1)
   await page.locator('#library .post-name').first().click()
@@ -249,6 +286,7 @@ try {
   await page.getByRole('heading',{name:'Sign in'}).waitFor()
   console.log('Hosted sign-in, visitor counts, token scopes, revocation, dashboard, site copy and isolated Git publish passed.')
 } finally {
+  if(page) await page.unrouteAll({behavior:'ignoreErrors'})
   if(browser) await browser.close()
   if(child) child.kill()
   await rm(join(repo,'node_modules'),{force:true}).catch(()=>{})

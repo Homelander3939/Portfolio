@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { base, email } from './content.mjs'
-import { languages, renderMarkdown, slugField } from './blog-content.mjs'
-import { articleSummary, dataDir, deleteDraft, deletePublishedArticle, draftImage, drafts, getDraft, imageChoices, previewDraft, publishCopy, publishDraft, publishedCopy, publishedPosts, root, saveDraft, urlsFor } from './blog-editor.mjs'
+import { blogOrderSchema, languages, renderMarkdown, slugField } from './blog-content.mjs'
+import { articleSummary, dataDir, deleteDraft, deletePublishedArticle, draftImage, drafts, getDraft, imageChoices, previewDraft, publishBlogOrder, publishCopy, publishDraft, publishedBlogOrder, publishedCopy, publishedPosts, root, saveDraft, urlsFor } from './blog-editor.mjs'
 import { digest, newToken, verifyPassword } from './portfolio-auth.mjs'
 import { traffic } from './portfolio-traffic.mjs'
 
@@ -21,6 +21,7 @@ const scopes = ['analytics:read','blog:draft','blog:publish']
 const newKey = z.object({label:z.string().trim().min(2).max(70),scope:z.enum(scopes),days:z.number().int().min(1).max(365)})
 const updatingArticles = new Set()
 const publish = z.object({slug:slugField,revision:z.iso.datetime().optional(),confirmed:z.literal(true)})
+const blogOrderUpdate = z.strictObject({order:blogOrderSchema.nullable(),revision:z.string().regex(/^[a-f0-9]{64}$/)})
 const deleteArticle = z.discriminatedUnion('source',[
   z.object({source:z.literal('draft'),slug:slugField,revision:z.iso.datetime(),confirmed:z.literal(true)}),
   z.object({source:z.literal('published'),slug:slugField,revision:z.iso.datetime(),draftRevision:z.iso.datetime().nullable(),confirmed:z.literal(true)})
@@ -157,6 +158,13 @@ const server = createServer(async(req,res)=>{
         const input = await unpack(req)
         if (input.confirmed!==true) return send(400,{error:'Confirm that you want to publish.'})
         return send(200,await publishCopy(input,repo))
+      }
+    }
+    if (route==='/article-order' && owner) {
+      if (method==='GET') return send(200,await publishedBlogOrder(repo))
+      if (method==='POST') {
+        const input = blogOrderUpdate.parse(await unpack(req))
+        return send(200,await publishBlogOrder(input,repo))
       }
     }
     if (reading) {
