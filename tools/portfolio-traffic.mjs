@@ -15,7 +15,10 @@ export function traffic(db,salt,site) {
   );
   CREATE INDEX IF NOT EXISTS views_time ON views(occurred);
   CREATE INDEX IF NOT EXISTS views_visitor_time ON views(visitor,occurred);`)
-  const add = db.prepare('INSERT INTO views VALUES (?,?,?,?,?,?)')
+  if (!db.prepare('PRAGMA table_info(views)').all().some(c=>c.name==='browser')) {
+    db.exec("ALTER TABLE views ADD COLUMN browser TEXT NOT NULL DEFAULT 'Unknown'")
+  }
+  const add = db.prepare('INSERT INTO views(occurred,visitor,path,referrer,device,country,browser) VALUES (?,?,?,?,?,?,?)')
   const latest = db.prepare('SELECT 1 FROM views WHERE visitor=? AND path=? AND occurred>=? LIMIT 1')
   const parsed = new URL(site)
   return {
@@ -29,7 +32,9 @@ export function traffic(db,salt,site) {
       const now = Math.floor(Date.now()/1000)
       if (latest.get(visitor,suffix,now-6)) return
       const device = /tablet|ipad/i.test(agent)?'Tablet':/mobi|iphone|android/i.test(agent)?'Mobile':'Desktop'
-      add.run(now,visitor,suffix,item.referrer===parsed.hostname?'':item.referrer,device,'')
+      const browser = /Edg/i.test(agent)?'Edge':/Firefox|FxiOS/i.test(agent)?'Firefox':
+        /OPR\//i.test(agent)?'Opera':/Chrome|CriOS/i.test(agent)?'Chrome':/Safari/i.test(agent)?'Safari':'Other'
+      add.run(now,visitor,suffix,item.referrer===parsed.hostname?'':item.referrer,device,'',browser)
     },
     report(search) {
       const now = new Date()
@@ -54,12 +59,22 @@ export function traffic(db,salt,site) {
         const date = isoDay(new Date(instant*1000))
         days.push(rows.get(date)||{date,views:0,visitors:0})
       }
-      function breakdown(column) {
+      function breakdown(column,filter='',limit=15) {
         return db.prepare(`SELECT ${column} AS name,${counters} FROM views ${condition}
-          GROUP BY ${column} ORDER BY views DESC,name LIMIT 15`).all(from,to)
+          ${filter} GROUP BY ${column} ORDER BY views DESC,name LIMIT ${limit}`).all(from,to)
       }
-      return {from:start,to:end,timezone:'UTC',...total,days,pages:breakdown('path'),
-        sources:breakdown('referrer'),devices:breakdown('device')}
+      const previous = db.prepare(`SELECT ${counters} FROM views ${condition}`).get(from-(to-from),from)
+      const firstView = db.prepare("SELECT date(min(occurred),'unixepoch') AS date FROM views").get().date
+      const hours = breakdown("strftime('%H',occurred,'unixepoch')",'',24)
+      return {from:start,to:end,timezone:'UTC',...total,days,previous,firstView,
+        hours:Array.from({length:24},(_,i)=>{
+          const name = String(i).padStart(2,'0')
+          return hours.find(row=>row.name===name)||{name,views:0,visitors:0}
+        }),
+        pages:breakdown('path'), sources:breakdown('referrer'), devices:breakdown('device'),
+        browsers:breakdown('browser'),
+        languages:breakdown("CASE WHEN path LIKE '/ka/%' THEN 'Georgian' ELSE 'English' END"),
+        articles:breakdown("replace(path,'/ka/blog/','/blog/')","AND (path LIKE '/blog/_%/' OR path LIKE '/ka/blog/_%/')",1000)}
     },
     retain() {
       db.prepare('DELETE FROM views WHERE occurred<?').run(Math.floor(Date.now()/1000)-366*86400)

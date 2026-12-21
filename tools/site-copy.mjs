@@ -1,34 +1,25 @@
 import { readFileSync } from 'node:fs'
 import { z } from 'zod'
 
-export const copyDefaults = {
-  en: {
-    intro:'I’ve worked in IT for 8 years, including 6 years leading and coaching software teams.',
-    aboutLead:'When I coach a team, I start with the time they spend waiting.',
-    aboutBody:'Two teams might be waiting for the same decision. Or the work is ready and nobody knows who can sign it off. I bring those people together, and we try one change on the next release to see if it helps.',
-    contactHeading:'Get in touch',
-    contactBody:'Tell me a little about your team, the role you’re hiring for, or what you’d like to build.'
-  },
-  ka: {
-    intro:'IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში.',
-    aboutLead:'გუნდთან მუშაობისას პირველ რიგში მაინტერესებს, რაში ეკარგებათ დრო.',
-    aboutBody:'ზოგჯერ ორი გუნდი ერთსა და იმავე გადაწყვეტილებას ელოდება. ზოგჯერ საქმე დასრულებულია, მაგრამ გაურკვეველია, ვინ უნდა დაადასტუროს შედეგი. ასეთ დროს ვკრებ მონაწილეებს, ერთად ვირჩევთ ერთ ცვლილებას და შემდეგი ვერსიის გამოშვებისას ვამოწმებთ, დაგვეხმარა თუ არა.',
-    contactHeading:'დამიკავშირდით',
-    contactBody:'მომწერეთ თქვენი გუნდის, ვაკანსიის ან იმ პროექტის შესახებ, რომლის შექმნაც გსურთ.'
+// The checked-in catalogue defines the editable shape. Routes, anchor IDs,
+// grouping and the number/order of slots stay under version control.
+const catalogue = JSON.parse(readFileSync(new URL('../site-copy.json', import.meta.url),'utf8'))
+function field(value, key) {
+  if (Array.isArray(value)) return z.tuple(value.map(item=>field(item,key)))
+  if (typeof value==='object') {
+    return z.strictObject(Object.fromEntries(Object.entries(value).map(([k,v])=>[k,field(v,k)])))
   }
-}
-const blocks = z.object({
-  intro:z.string().trim().min(8).max(240),
-  aboutLead:z.string().trim().min(8).max(180),
-  aboutBody:z.string().trim().min(8).max(650),
-  contactHeading:z.string().trim().min(2).max(55),
-  contactBody:z.string().trim().min(8).max(320)
-}).strict()
-export const copySchema=z.object({en:blocks,ka:blocks}).strict()
-export function loadCopy() {
-  try { return copySchema.parse(JSON.parse(readFileSync(new URL('../site-copy.json',import.meta.url),'utf8'))) }
-  catch(error) {
-    if(error.code==='ENOENT') return copyDefaults
-    throw error
+  if (['id','slug','category'].includes(key)) return z.literal(value)
+  if (key==='email') return z.email()
+  if (['linkedIn','linkedInMessage','url'].includes(key)) {
+    return z.url({protocol:/^https$/}).max(512).refine(text=>{
+      const url = new URL(text)
+      return !url.username && !url.password && (key==='url'||['www.linkedin.com','linkedin.com'].includes(url.hostname))
+    },'Use a public HTTPS link to the correct site.')
   }
+  const max = {intro:240,aboutLead:180,aboutBody:650,contactHeading:55,contactBody:320,
+    first:40,last:60,role:90,description:320,alt:200,title:180,courseHours:12,teachingYears:12}
+  return z.string().trim().min(1).max(max[key]||1200).regex(/^[^\x00-\x08\x0b-\x1f<>]+$/, 'Use plain text without HTML.')
 }
+export const copySchema = field(catalogue)
+export const loadCopy = () => copySchema.parse(catalogue)

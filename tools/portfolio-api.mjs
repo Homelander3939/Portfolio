@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { base, email } from './content.mjs'
-import { languages, slugField } from './blog-content.mjs'
-import { dataDir, draftImage, drafts, getDraft, imageChoices, previewDraft, publishCopy, publishDraft, publishedCopy, publishedPosts, root, saveDraft, urlsFor } from './blog-editor.mjs'
+import { languages, renderMarkdown, slugField } from './blog-content.mjs'
+import { articleSummary, dataDir, draftImage, drafts, getDraft, imageChoices, previewDraft, publishCopy, publishDraft, publishedCopy, publishedPosts, root, saveDraft, urlsFor } from './blog-editor.mjs'
 import { digest, newToken, verifyPassword } from './portfolio-auth.mjs'
 import { traffic } from './portfolio-traffic.mjs'
 
@@ -19,7 +19,8 @@ const allowedOrigins = new Set([new URL(base).origin,...(process.env.PORTFOLIO_O
 const accounts = z.object({email:z.email(),password:z.string().min(1).max(256)})
 const scopes = ['analytics:read','blog:draft','blog:publish']
 const newKey = z.object({label:z.string().trim().min(2).max(70),scope:z.enum(scopes),days:z.number().int().min(1).max(365)})
-const publish = z.object({slug:slugField,confirmed:z.literal(true)})
+const saving = new Set()
+const publish = z.object({slug:slugField,revision:z.iso.datetime().optional(),confirmed:z.literal(true)})
 const second = ()=>Math.floor(Date.now()/1000)
 const sessionHours = 8
 await mkdir(dataDir,{recursive:true})
@@ -148,11 +149,12 @@ const server = createServer(async(req,res)=>{
       }
     }
     if (reading) {
-      if (route==='/articles' && method==='GET') return send(200,{
-        drafts:await drafts(), published:(await publishedPosts(repo)).map(post=>({
-          slug:post.slug,title:(post.en||post.ka).title,urls:urlsFor(post)
-        })),imageChoices
-      })
+      if (route==='/articles' && method==='GET') {
+        const live = await publishedPosts(repo)
+        return send(200,{drafts:await drafts(live),published:live.map(post=>({
+          ...articleSummary(post),urls:urlsFor(post)
+        })),imageChoices})
+      }
       if (route==='/article' && method==='GET') {
         const slug = slugField.parse(url.searchParams.get('slug'))
         if (url.searchParams.get('source')==='published') {
@@ -161,10 +163,24 @@ const server = createServer(async(req,res)=>{
         }
         return send(200,await getDraft(slug))
       }
+      if (owner && route==='/render' && method==='POST') {
+        const {body,lang} = z.object({body:z.string().max(50000),lang:z.enum(languages)}).parse(await unpack(req))
+        return send(200,{html:renderMarkdown(body.replaceAll('{{site}}',base+(lang==='ka'?'ka/':'')))})
+      }
       if (route==='/draft' && method==='POST') {
         const input = await unpack(req,12_400_000)
         if (input.image?.inboxFile) return send(400,{error:'Upload image bytes or choose a project cover.'})
-        return send(200,await saveDraft(input,repo))
+        const slug = slugField.parse(input.slug)
+        if (saving.has(slug)) throw Error('Another save is in progress. Reload the draft before continuing.')
+        saving.add(slug)
+        try {
+          if (owner && 'revision' in input) {
+            const existing = (await drafts(await publishedPosts(repo))).find(entry=>entry.slug===slug)
+            if ((existing?.saved??null)!==input.revision) throw Error('The draft has changed. Reload it to see the latest edits.')
+            delete input.revision
+          }
+          return send(200,await saveDraft(input,repo))
+        } finally { saving.delete(slug) }
       }
       if (route==='/preview' && method==='GET') {
         const lang = z.enum(languages).parse(url.searchParams.get('lang'))
@@ -172,12 +188,15 @@ const server = createServer(async(req,res)=>{
       }
       if (route==='/image' && method==='GET') return send(200,await draftImage(url.searchParams.get('slug')))
       if (route==='/publish' && method==='POST' && (owner||entry.scope==='blog:publish')) {
-        const {slug} = publish.parse(await unpack(req))
-        return send(200,await publishDraft(slug,repo))
+        const {slug,revision} = publish.parse(await unpack(req))
+        return send(200,await publishDraft(slug,repo,revision))
       }
     }
     return send(403,{error:'This action is outside the access token’s scope.'})
   } catch(error) {
+    if (error instanceof z.ZodError) {
+      return send(400,{error:error.issues.map(issue=>issue.path.join(' · ')+' — '+issue.message).join(' / ')})
+    }
     // Avoid reflecting Git credentials, paths or remote stderr in a browser response.
     if (error.cmd || error.code?.startsWith?.('SQLITE')) {
       console.error('Portfolio operation failed',error.code)

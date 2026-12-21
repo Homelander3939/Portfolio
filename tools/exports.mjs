@@ -1,6 +1,6 @@
 import { chromium } from 'playwright'
 import { fileURLToPath } from 'node:url'
-import { base, email, linkedIn, profile, credentials } from './content.mjs'
+import { base, profile } from './content.mjs'
 import { escapeHtml } from './blog-content.mjs'
 
 const out = fileURLToPath(new URL('../assets/', import.meta.url))
@@ -30,7 +30,7 @@ try {
         .study-head{height:630px;padding:0;gap:4%}
         .study-head h1{font-size:48px}
         :lang(ka) .study-head h1{font-size:37px}
-        .study-head>div:first-child:after{content:"${p.name}";display:block;margin-top:38px;font-size:20px}
+        .study-head>div:first-child:after{content:${JSON.stringify(p.name)};display:block;margin-top:38px;font-size:20px}
       `})
       await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.cover img')].map(el=>el.decode()))})
       await page.screenshot({path:out+`share-${project.slug}-${lang}.jpg`,quality:86})
@@ -49,7 +49,7 @@ try {
   }
 } finally {await browser.close()}
 
-function cv({lang,t,name,role,coach,interest,city,summary,jobs,education,projects,languages}) {
+function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,summary,jobs,education,projects,languages}) {
   const home = base+(lang==='ka'?'ka/':'')
   const position = j => `<div class="position-cv"><div><strong>${j.company}</strong> · ${j.role}</div><time>${j.date}</time></div><p>${j.text}</p>`
   return `<article>
@@ -57,12 +57,12 @@ function cv({lang,t,name,role,coach,interest,city,summary,jobs,education,project
       <h1>${name}</h1>
       <h2>${role} · ${coach} · ${interest}</h2>
       <p>${city} · ${t('Remote, European hours','დისტანციურად, ევროპის დროით')}</p>
-      <p><a href="mailto:${email}">${email}</a> &nbsp; / &nbsp; <a href="${linkedIn}">LinkedIn</a> &nbsp; / &nbsp; <a href="${home}">${t('Portfolio','პორტფოლიო')}</a></p>
+      <p><a href="mailto:${email}">${email}</a> &nbsp; / &nbsp; <a href="${escapeHtml(linkedIn)}">LinkedIn</a> &nbsp; / &nbsp; <a href="${home}">${t('Portfolio','პორტფოლიო')}</a></p>
     </header>
     <p>${escapeHtml(summary)}</p>
     <h3>${t('Work experience','სამუშაო გამოცდილება')}</h3>
     ${jobs.slice(0,3).map(position).join('')}
-    <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები')}</strong> · ${jobs.slice(3).map(j=>j.company+' ('+j.role+', '+j.date.match(/\d{4}/g).join('–')+')').join(' · ')}</p>
+    <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები')}</strong> · ${jobs.slice(3).map(j=>j.company+' ('+j.role+', '+(j.date.match(/\d{4}/g)||[j.date]).join('–')+')').join(' · ')}</p>
     <h3>${t('Projects','პროექტები')}</h3>
     ${projects.map(q=>`<p><a href="${home}work/${q.slug}/">${q.name}</a> · ${q.blurb}</p>`).join('')}
     <h3>${t('Skills and credentials','უნარები და სერტიფიკატები')}</h3>

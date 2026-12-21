@@ -8,7 +8,7 @@ import { promisify } from 'node:util'
 import sharp from 'sharp'
 import { base, profile } from './content.mjs'
 import { blogRoute, draftInput, languages, loadPosts, renderMarkdown, slugField } from './blog-content.mjs'
-import { copyDefaults, copySchema } from './site-copy.mjs'
+import { copySchema } from './site-copy.mjs'
 
 const exec = promisify(execFile)
 export const root = fileURLToPath(new URL('../',import.meta.url))
@@ -54,12 +54,18 @@ export async function getDraft(slug) {
   return {...draft,hasUpload:Boolean(coverData)}
 }
 
-export async function drafts() {
+export function articleSummary(post) {
+  return {slug:post.slug,title:(post.en||post.ka)?.title??post.slug,series:post.series,tags:post.tags,
+    titles:Object.fromEntries(languages.filter(lang=>post[lang]).map(lang=>[lang,post[lang].title])),
+    image:post.image,hasUpload:post.hasUpload,updated:post.updated,published:post.published}
+}
+export async function drafts(live=[]) {
   await mkdir(draftDir,{recursive:true})
   const records = await Promise.all((await readdir(draftDir)).filter(name=>name.endsWith('.json'))
     .map(name=>getDraft(basename(name,'.json'))))
-  return records.map(post=>({
-    slug:post.slug,title:(post.en||post.ka)?.title??post.slug,saved:post.saved,
+  return records.filter(post=>!live.some(entry=>entry.slug===post.slug &&
+    entry.image===post.image && text(contents(entry))===text(contents(post)))).map(post=>({
+    ...articleSummary(post),saved:post.saved,
     editing:Boolean(post.expected)
   })).sort((a,b)=>b.saved.localeCompare(a.saved))
 }
@@ -181,8 +187,9 @@ async function withPublish(repo,action) {
   }
 }
 
-export async function publishDraft(slug, repo = root) {
+export async function publishDraft(slug, repo = root, revision) {
   const draft = await readJson(draftPath(slug))
+  if (revision && revision!==draft.saved) throw Error('The draft changed. Reload and review it before publishing.')
   if (!draft.en && !draft.ka) throw Error('Add an article in at least one language.')
   if (!draft.image) throw Error('Add a cover image and localized alternative text.')
   return withPublish(repo,async(worktree,push)=>{
@@ -215,8 +222,6 @@ export async function publishDraft(slug, repo = root) {
 }
 
 export async function publishedCopy(repo=root) {
-  const files = await git(repo,'ls-tree','--name-only',remote+'/'+branch,'--','site-copy.json')
-  if (!files.trim()) return copyDefaults
   return copySchema.parse(JSON.parse(await git(repo,'show',remote+'/'+branch+':site-copy.json')))
 }
 
@@ -224,9 +229,7 @@ export async function publishCopy({copy,expected}, repo=root) {
   const value = copySchema.parse(copy)
   const previous = copySchema.parse(expected)
   return withPublish(repo,async (worktree,push)=>{
-    let current
-    try { current = copySchema.parse(await readJson(join(worktree,'site-copy.json'))) }
-    catch(error) { if(error.code!=='ENOENT') throw error; current = copyDefaults }
+    const current = copySchema.parse(await readJson(join(worktree,'site-copy.json')))
     if (text(value)===text(current)) return {status:'already-published'}
     if (text(previous)!==text(current)) throw Error('Someone updated the site text. Reload and review their changes.')
     await writeFile(join(worktree,'site-copy.json'),text(value))

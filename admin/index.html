@@ -6,85 +6,125 @@
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https:; img-src 'self' https: blob:; frame-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>Portfolio admin · Anania Devsurashvili</title>
-  <link rel="stylesheet" href="editor.css">
-  <link rel="stylesheet" href="dashboard.css">
+
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="dashboard.css?v=2">
+  <link rel="stylesheet" href="editor.css?v=2">
   <script defer src="config.js"></script>
-  <script defer src="editor.js"></script>
-  <script defer src="dashboard.js"></script>
+  <script defer src="dashboard.js?v=2"></script>
+  <script defer src="analytics.js?v=2"></script>
+  <script defer src="editor.js?v=2"></script>
+  <script defer src="copy.js?v=2"></script>
 </head>
 <body>
-  <header class="bar">
-    <div><strong>AD<span>.</span></strong><h1>Portfolio admin</h1></div>
-    <div class="bar-actions"><a id="live" href="../blog/">View public blog ↗</a><button id="logout" hidden>Sign out</button></div>
-  </header>
-  <main class="dashboard">
+  <main>
     <section id="sign-in" class="sign-in" hidden>
-      <h2>Sign in</h2>
-      <form id="login">
+      <div class="card">
+        <img src="../assets/mark.svg" alt="AD" width="62" height="36">
+        <p class="eyebrow">Portfolio admin</p>
+        <h1>Sign in</h1>
+        <form id="login">
         <label>Email<input name="email" type="email" value="ananiadevsurashvili@gmail.com" autocomplete="username" required></label>
         <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
         <button class="primary" type="submit">Sign in</button>
       </form>
       <p id="login-notice" role="status"></p>
+
+        <a href="../">Return to site ↗</a>
+      </div>
     </section>
     <div id="workspace" hidden>
-      <nav class="admin-nav" aria-label="Admin sections">
-        <button data-section="overview" aria-pressed="true">Traffic</button>
-        <button data-section="articles" aria-pressed="false">Articles</button>
-        <button data-section="site-copy" aria-pressed="false">Site copy</button>
-        <button data-section="agent-tools" aria-pressed="false">API keys &amp; guide</button>
-      </nav>
-      <p id="dashboard-status" role="status"></p>
-      <section id="overview" class="admin-panel">
-        <div class="panel-title"><div><h2>Visitor traffic</h2><p>Dates use UTC. A unique visitor is a distinct browser ID.</p></div>
-          <form id="date-range">
-            <label>From<input name="from" type="date" required></label>
-            <label>Through<input name="to" type="date" required></label>
-            <button type="submit">Apply</button>
-          </form>
+      <aside class="rail">
+        <a href="../" class="brand" target="_blank" rel="noopener"><img src="../assets/mark.svg" alt="" width="48" height="30"><div>Portfolio<small>Admin</small></div></a>
+        <nav aria-label="Admin sections">
+          <span class="eyebrow">Workspace</span>
+          <button data-section="overview" data-icon="grid">Dashboard</button>
+          <button data-section="analytics" data-icon="chart">Analytics</button>
+          <span class="eyebrow">Content</span>
+          <button data-section="articles" data-icon="book">Articles</button>
+          <button id="new" data-icon="write">New article</button>
+          <button data-section="site-copy" data-icon="layers">Site copy</button>
+          <span class="eyebrow">Developer</span>
+          <button data-section="agent-tools" data-icon="key">API keys &amp; guide</button>
+        </nav>
+        <div class="user"><img src="../assets/anania-devsurashvili.webp" alt=""><div>Anania<small>Owner</small></div>
+          <button id="logout" aria-label="Sign out" title="Sign out" data-icon="logout"></button>
         </div>
-        <div id="traffic-result"></div>
-      </section>
-      <section id="articles" class="layout" hidden aria-label="Articles">
-        <aside aria-label="Article list">
-          <button id="new" type="button">New article</button>
-          <h2>Drafts</h2><ul id="drafts"></ul>
-          <h2>Published</h2><ul id="published"></ul>
-          <button id="refresh" type="button">Refresh lists</button>
-        </aside>
-        <section aria-label="Article editor">
-          <p id="notice" role="status">Loading articles…</p>
-          <form id="editor">
-            <div class="details">
-              <label>URL slug<input name="slug" required placeholder="the-work-after-booking" maxlength="72" pattern="[a-z0-9]+(?:-[a-z0-9]+)*"></label>
-              <label>Section<select name="series"><option>Agile</option><option>AI</option><option>Product</option></select></label>
+      </aside>
+      <div class="canvas">
+        <header class="top"><div>Admin <span> / </span> <strong id="crumb"></strong></div>
+          <div><a href="../" target="_blank" rel="noopener">View site ↗</a><a id="live" href="../blog/" target="_blank" rel="noopener">View blog ↗</a></div>
+        </header>
+        <div class="content">
+          <p id="dashboard-status" role="status"></p>
+          <section id="overview">
+            <header class="row"><h1 id="report-title">Dashboard</h1><div class="actions">
+              <button id="export" data-icon="download">Export CSV</button>
+              <button class="primary" id="create" data-icon="plus">New article</button>
+            </div></header>
+            <div class="row filters">
+              <div id="presets" class="segmented"><button data-days="1">Today</button><button data-days="7">7 days</button><button data-days="30">30 days</button><button data-days="90">90 days</button></div>
+              <form id="date-range">
+                <input aria-label="From" name="from" type="date" required>–<input aria-label="Through" name="to" type="date" required>
+                <button type="submit">Apply</button>
+              </form>
             </div>
-            <label>Tags, separated by commas<input name="tags" placeholder="AI, Product design"></label>
-            <div class="details">
-              <label>Cover from portfolio<select name="project"><option value="">Keep current or upload</option></select></label>
-              <label>Upload a cover<input name="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <div id="traffic-result" aria-live="polite"></div>
+          </section>
+          <section id="articles" hidden>
+            <header class="row"><h1>Articles</h1><div class="actions"><button id="refresh" data-icon="refresh">Refresh</button><button id="compose" class="primary" data-icon="plus">New article</button></div></header>
+            <div class="row filters">
+              <div id="states" class="segmented"></div>
+              <div class="actions"><input type="search" id="query" aria-label="Find articles" placeholder="Search title, slug or tag">
+                <select id="edition-filter" aria-label="Language"><option value="">All languages</option><option value="en">English</option><option value="ka">ქართული</option></select>
+                <select id="sort" aria-label="Sort articles"><option value="recent">Recently edited</option><option value="views">Most viewed</option><option value="name">Title A–Z</option></select>
+              </div>
             </div>
-            <p class="hint" id="cover-note">JPEG, PNG or WebP up to 8 MB. Uploads are cropped to 1200 × 630.</p>
-            <div id="editions"></div>
-            <div class="actions">
-              <button type="submit">Save draft</button>
-              <button id="preview-en" type="button">Preview English</button>
-              <button id="preview-ka" type="button">Preview Georgian</button>
-              <button id="publish" type="button">Publish saved draft</button>
-            </div>
-          </form>
-          <section id="preview" hidden aria-label="Saved draft preview"></section>
-        </section>
-      </section>
-      <section id="site-copy" class="admin-panel" hidden>
-        <h2>Edit public site copy</h2>
-        <p>Edit the homepage introduction, About text, and Contact heading and message in both languages.</p>
-        <form id="copy-editor"><div id="copy-fields" class="copy-fields"></div><button class="primary" type="submit">Publish site copy</button></form>
-      </section>
-      <section id="agent-tools" class="admin-panel" hidden>
-        <h2>AI agent access</h2>
+            <div id="library" class="card"></div>
+          </section>
+          <section id="writer" hidden>
+            <form id="editor">
+              <header class="row"><h1 id="article-title">New article</h1><div class="actions">
+                <button type="button" id="back">All articles</button><button type="submit" data-icon="save">Save draft</button>
+                <button id="publish" class="primary" type="button" data-icon="arrow">Publish</button>
+              </div></header>
+              <p id="notice" role="status"></p>
+              <div class="editor-grid">
+                <div class="card">
+                  <div class="row"><div id="languages" class="segmented"><button type="button" data-lang="en">English</button><button type="button" data-lang="ka">ქართული</button></div>
+                    <button type="button" id="preview-btn" data-icon="eye">Preview</button></div>
+                  <div id="editions"></div>
+                </div>
+                <div class="stack">
+                  <div class="card stack">
+                    <h2>Article settings</h2>
+                    <label>URL slug<input name="slug" required placeholder="short-article-name" maxlength="72" pattern="[a-z0-9]+(?:-[a-z0-9]+)*"></label>
+                    <label>Section<select name="series"><option>Agile</option><option>AI</option><option>Product</option></select></label>
+                    <label>Tags<input name="tags" placeholder="Agile, Coaching"></label>
+                    <small>Separate up to eight tags with commas.</small>
+                  </div>
+                  <div class="card stack">
+                    <h2>Cover image</h2>
+                    <img id="cover" alt="Cover preview" hidden>
+                    <label>From portfolio<select name="project"><option value="">Keep current or upload</option></select></label>
+                    <label>Upload image<input name="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                    <small>JPEG, PNG or WebP · 8 MB max · cropped to 1200 × 630</small>
+                  </div>
+                </div>
+              </div>
+            </form>
+            <dialog id="preview"><button id="close-preview" type="button">Close preview</button><div id="preview-body"></div></dialog>
+          </section>
+          <section id="site-copy" hidden>
+            <header class="row"><h1>Site copy</h1><div class="actions"><button id="undo-all">Discard edits</button><button id="review" class="primary">Review changes</button></div></header>
+            <div class="row filters"><input type="search" id="find-copy" aria-label="Find site text" placeholder="Find a phrase or field…"><div class="segmented" id="copy-lang"><button data-locales="both">Both</button><button data-locales="en">English</button><button data-locales="ka">ქართული</button></div></div>
+            <div class="copy-grid"><nav id="groups" aria-label="Copy sections"></nav><div id="copy-fields"></div></div>
+            <dialog id="changes"><form id="copy-editor"><header class="row"><h2>Review changes</h2><button id="cancel-copy" type="button">Back</button></header><div id="diff"></div><p role="status" id="publish-status"></p><button class="primary">Publish site copy</button></form></dialog>
+          </section>
+          <section id="agent-tools" class="admin-panel" hidden>
+        <h1>AI agent access</h1>
         <p>Create a key for the smallest set of actions your agent needs. The token appears once after creation.</p>
-        <form id="new-key" class="key-form">
+        <form id="new-key" class="key-form card">
           <label>Name<input name="label" maxlength="70" placeholder="Copilot blog drafts" required></label>
           <label>Permission<select name="scope">
             <option value="blog:draft">Read articles and save drafts</option>
@@ -99,7 +139,7 @@
           <button id="copy-token" type="button">Copy API token</button>
         </div>
         <div id="keys"></div>
-        <details open>
+        <details class="card" open>
           <summary>Connect an MCP client</summary>
           <ol>
             <li>Open the Portfolio folder in VS Code or another local MCP client. Install dependencies with <code>npm ci</code>.</li>
@@ -109,7 +149,7 @@
           </ol>
           <p>Use a drafting key for day-to-day writing. Review the draft and cover, then publish from Articles. A publishing key can also call <code>portfolio_publish_post</code> with <code>confirmed: true</code>.</p>
         </details>
-        <details>
+        <details class="card">
           <summary>REST API and agent handoff</summary>
           <div class="documentation">
             <p>API base URL <code id="api-address"></code></p>
@@ -125,16 +165,21 @@
           </div>
         </details>
       </section>
+
+        </div>
+      </div>
     </div>
   </main>
   <template id="edition">
-    <details>
-      <summary></summary>
-      <label>Title<input data-field="title" maxlength="110"></label>
-      <label>Search description<textarea data-field="description" rows="2" maxlength="220"></textarea></label>
-      <label>Cover alternative text<input data-field="alt" maxlength="200"></label>
-      <label>Article body in Markdown<textarea data-field="body" class="body-input" rows="10" maxlength="50000" placeholder="Start with a short paragraph. Use ## for section headings."></textarea></label>
-    </details>
+    <section class="edition stack">
+      <label>Title<input data-field="title" placeholder="Article title" maxlength="110"></label>
+      <label>Search description<textarea data-field="description" rows="3" maxlength="220" placeholder="What will the reader learn?"></textarea></label>
+      <label>Cover alternative text<input data-field="alt" maxlength="200" placeholder="Describe the image"></label>
+      <div><div class="format"></div><textarea aria-label="Article body in Markdown" data-field="body" rows="15" maxlength="50000" placeholder="Write your article in Markdown…"></textarea>
+        <small class="reading"></small></div>
+      <div class="snippet"><h3>Search preview</h3><small></small><strong></strong><p></p></div>
+      <p class="checks"></p>
+    </section>
   </template>
 </body>
 </html>

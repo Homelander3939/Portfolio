@@ -9,7 +9,6 @@ signIn.hidden = false
 const apiRoot = new URL(portfolioAdmin.api)
 document.querySelector('#api-address').textContent = apiRoot.href
 let session
-let copyBaseline
 let active = 'overview'
 
 const el = (tag,value,className)=>{
@@ -24,9 +23,9 @@ function clearToken() {
 }
 function reset() {
   session = undefined
-  copyBaseline = undefined
+  clearCopy(); clearArticles(); clearReports()
   clearToken()
-  portfolioEditor.clear()
+
   for (const id of ['traffic-result','keys','copy-fields']) document.getElementById(id).replaceChildren()
   signIn.hidden = false
   signOut.hidden = true
@@ -72,107 +71,11 @@ document.querySelector('#login').onsubmit = event=>submit(event,async values=>{
   await showSection('overview').catch(error=>{adminStatus.textContent=error.message})
 },loginStatus)
 signOut.onclick = async()=>{
+  if (hasChanges() && !confirm('Discard unsaved changes and sign out?')) return
   try { await request('logout',{}) } finally { reset(); loginStatus.textContent='Signed out.' }
 }
 
 const day = date=>date.toISOString().slice(0,10)
-range.elements.from.value = day(new Date(Date.now()-29*86400000))
-range.elements.to.value = day(new Date())
-const number = value=>Number(value).toLocaleString()
-function table(headers,rows) {
-  const element = el('table')
-  const head = element.createTHead().insertRow()
-  for (const title of headers) {
-    const th = el('th',title)
-    th.scope = 'col'
-    head.append(th)
-  }
-  const body = element.createTBody()
-  for (const row of rows) {
-    const tr = body.insertRow()
-    row.forEach(value=>tr.insertCell().textContent=value)
-  }
-  const scroll = el('div',undefined,'table-wrap')
-  scroll.append(element)
-  return scroll
-}
-async function renderTraffic(values) {
-  const report = await request('analytics?'+new URLSearchParams(values))
-  const host = document.querySelector('#traffic-result')
-  const totals = el('div',undefined,'totals')
-  for (const [label,count] of [['Page views',report.views],['Unique visitors',report.visitors]]) {
-    const card = el('div',undefined,'stats-card')
-    card.append(el('p',label),el('strong',number(count)))
-    totals.append(card)
-  }
-  const daily = el('section',undefined,'report-block')
-  daily.append(el('h3','Daily traffic'))
-  const chart = el('div',undefined,'chart')
-  const displayed = report.days.slice(-31)
-  const max = Math.max(1,...displayed.map(item=>item.views))
-  for (const entry of displayed) {
-    const row = el('div',undefined,'chart-row')
-    const meter = el('meter')
-    meter.max=max
-    meter.value=entry.views
-    meter.setAttribute('aria-label',entry.date+' page views')
-    row.append(el('span',entry.date),meter,el('span',number(entry.views)+' views · '+number(entry.visitors)+' unique'))
-    chart.append(row)
-  }
-  daily.append(chart)
-  if(report.days.length>31) daily.append(el('p','Chart shows the last 31 days of the selected period.'))
-  const dates = el('details')
-  dates.append(el('summary','View all dates'),table(['UTC date','Views','Unique'],
-    report.days.map(item=>[item.date,number(item.views),number(item.visitors)])))
-  daily.append(dates)
-  const breakdown = el('div',undefined,'breakdowns')
-  for (const [title,rows,fallback] of [['Top pages',report.pages,'/'],['Referral domains',report.sources,'Direct or unknown'],['Devices',report.devices,'Unknown']]) {
-    const block = el('section',undefined,'report-block')
-    block.append(el('h3',title),rows.length?table(['Name','Views','Unique'],rows.map(item=>[
-      item.name||fallback,number(item.views),number(item.visitors)
-    ])):el('p','No traffic in this period.'))
-    breakdown.append(block)
-  }
-  host.replaceChildren(totals,daily,breakdown)
-}
-range.onsubmit = event=>submit(event,renderTraffic)
-
-const copyLabels = {
-  intro:'Homepage introduction',aboutLead:'About heading',aboutBody:'About paragraph',
-  contactHeading:'Contact heading',contactBody:'Contact message'
-}
-async function renderCopy() {
-  copyBaseline = await request('copy')
-  const columns = document.querySelector('#copy-fields')
-  columns.replaceChildren()
-  for (const [lang,text] of [['en','English'],['ka','ქართული']]) {
-    const fieldset = el('fieldset')
-    fieldset.append(el('legend',text))
-    for (const [key,label] of Object.entries(copyLabels)) {
-      const wrapper = el('label',label)
-      const input = el('textarea')
-      input.name = lang+'.'+key
-      input.rows = key.endsWith('Body')?4:2
-      input.lang = lang
-      input.value = copyBaseline[lang][key]
-      input.required = true
-      wrapper.append(input)
-      fieldset.append(wrapper)
-    }
-    columns.append(fieldset)
-  }
-}
-document.querySelector('#copy-editor').onsubmit = event=>{
-  if (!confirm('Publish this site copy to GitHub Pages?')) return event.preventDefault()
-  return submit(event,async values=>{
-    const copy = Object.fromEntries(['en','ka'].map(lang=>[lang,Object.fromEntries(Object.keys(copyLabels)
-      .map(key=>[key,values.get(lang+'.'+key)]))]))
-    const result = await request('copy',{copy,expected:copyBaseline,confirmed:true})
-    copyBaseline = copy
-    return result.commit?'Pushed '+result.commit.slice(0,7)+'. GitHub Pages is deploying.':'This copy is already published.'
-  })
-}
-
 async function renderKeys() {
   const rows = await request('keys')
   const host = document.querySelector('#keys')
@@ -207,20 +110,69 @@ document.querySelector('#copy-token').onclick = async()=>{
   } catch { document.querySelector('#token-output').select() }
 }
 
+
+const $ = selector=>document.querySelector(selector)
+const icons = {
+  grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  chart:'M3 3v18h18 M7 16v-4m6 4V5m6 11V9',
+  book:'M4 4a2 2 0 012-2h14v20H6a2 2 0 01-2-2z M4 18h16 M8 7h8 M8 11h5',
+  write:'M14 5l5 5M4 16L17 3a2 2 0 013 0l1 1a2 2 0 010 3L8 20l-5 1z',
+  layers:'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5',
+  key:'M14 14a6 6 0 116-10 6 6 0 01-6 10zM12 12l-9 9v-4l6-6M17 7h.1',
+  logout:'M9 3H3v18h6M8 12h13m-5-5 5 5-5 5',
+  eye:'M2 12Q12 -3 22 12Q12 27 2 12z M15 12a3 3 0 11-6 0 3 3 0 016 0',
+  visitors:'M14 8a4 4 0 11-8 0 4 4 0 018 0 M2 21a8 7 0 0116 0M17 5q6 4 0 7m2 3q3 2 3 6',
+  plus:'M12 5v14M5 12h14', arrow:'M4 12h16m-7-7 7 7-7 7',
+  download:'M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4',
+  save:'M3 3h14l4 4v14H3z M7 3v6h9V3 M7 21v-8h10v8',
+  refresh:'M20 7a9 9 0 10.5 9M20 2v6h-6'
+}
+function icon(key) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg')
+  const path = document.createElementNS(svg.namespaceURI,'path')
+  path.setAttribute('d',icons[key])
+  svg.setAttribute('viewBox','0 0 24 24')
+  svg.setAttribute('aria-hidden','true')
+  svg.classList.add('icon')
+  svg.append(path)
+  return svg
+}
+for (const btn of document.querySelectorAll('[data-icon]')) btn.prepend(icon(btn.dataset.icon))
+function action(text,onClick,style) {
+  const button=el('button',text,style)
+  button.type='button'
+  button.onclick=onClick
+  return button
+}
+const number = value=>Number(value).toLocaleString('en')
+function pressed(button,value) { button.setAttribute('aria-pressed',String(value)) }
+function fail(error) { adminStatus.textContent=error.message }
+function hasChanges() { return writing || copyEdits.size>0 }
+addEventListener('beforeunload',event=>{
+  if (hasChanges()) { event.preventDefault(); event.returnValue=true }
+})
+const sections = {overview:'Dashboard',analytics:'Analytics',articles:'Articles',writer:'Article editor','site-copy':'Site copy','agent-tools':'API keys & guide'}
 async function showSection(name) {
   if (active==='agent-tools' && name!==active) clearToken()
   active = name
   adminStatus.textContent = ''
-  for (const button of dashboard.querySelectorAll('[data-section]')) {
-    const selected = button.dataset.section===name
-    button.setAttribute('aria-pressed',String(selected))
-    document.getElementById(button.dataset.section).hidden = !selected
+  $('#crumb').textContent=sections[name]
+  for (const btn of dashboard.querySelectorAll('[data-section]')) pressed(btn,btn.dataset.section===name)
+  pressed($('#new'),name==='writer')
+  for (const id of Object.keys(sections)) {
+    if(id!=='analytics') $('#'+id).hidden = id!==name && !(id==='overview'&&name==='analytics')
   }
-  if (name==='overview') await renderTraffic(new FormData(range))
-  if (name==='articles') await portfolioEditor.initialize()
-  if (name==='site-copy' && !copyBaseline) await renderCopy()
+  window.scrollTo(0,0)
+  if (name==='overview'||name==='analytics') {
+    $('#report-title').textContent=sections[name]
+    $('#export').hidden=name!=='analytics'
+    $('#create').hidden=name==='analytics'
+    await renderTraffic()
+  }
+  if (name==='articles') await refreshLibrary()
+  if (name==='site-copy') await openCopy()
   if (name==='agent-tools') await renderKeys()
 }
-for (const button of dashboard.querySelectorAll('[data-section]')) {
-  button.onclick=()=>showSection(button.dataset.section).catch(error=>{adminStatus.textContent=error.message})
+for (const btn of dashboard.querySelectorAll('[data-section]')) {
+  btn.onclick=()=>showSection(btn.dataset.section).catch(fail)
 }

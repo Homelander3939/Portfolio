@@ -138,13 +138,13 @@ if (navigator.clipboard && copy) {
     clearTimeout(reset)
     try {
       await navigator.clipboard.writeText(copy.dataset.copy)
-      label.textContent = ka ? 'დაკოპირდა' : 'Copied'
+      label.textContent = copy.dataset.copied
     } catch {
       const range = document.createRange()
       range.selectNodeContents(document.querySelector('.email'))
       getSelection().removeAllRanges()
       getSelection().addRange(range)
-      label.textContent = ka ? 'მონიშნულია' : 'Email selected'
+      label.textContent = copy.dataset.selected
     }
     reset = setTimeout(() => { label.textContent = original }, 2600)
   })
