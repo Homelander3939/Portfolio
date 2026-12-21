@@ -1,4 +1,4 @@
-.post-row{display:grid;grid-template-columns:minmax(0,1fr) 98px 85px 106px 54px 36px;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.post-row{display:grid;grid-template-columns:minmax(0,1fr) 98px 85px 106px 54px 110px;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .post-row:last-child{border:0}
 .post-list{margin:0}
 .column-names{padding:17px 0 11px}
@@ -13,6 +13,15 @@
 .locales>*{color:inherit;border:1px solid #393e48;border-radius:5px;padding:2px 5px;font-size:11px}
 .locales a:hover{color:var(--hot)}
 .edit{padding:8px;background:transparent;color:var(--soft)}
+.article-actions{display:flex;justify-content:flex-end;gap:8px}
+button.danger{background:transparent;color:#ffada9;border-color:#754543}
+button.danger:hover{background:#432929;color:#ffd0cd}
+button.danger-solid{background:#ef9792;color:#231313;border-color:transparent}
+button.danger-solid:hover{background:#ffc0bb;color:#231313}
+#delete-article{width:min(460px,calc(100vw - 32px))}
+#delete-status:empty{display:none}
+#delete-status{color:#ffada9}
+#delete-article .actions{justify-content:flex-end}
 .badge{display:inline-flex;align-items:center;gap:5px;width:fit-content;border-radius:20px;font-size:12px;padding:4px 9px;font-weight:500}
 .badge:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 .published{background:#1b3431;color:#78dfc8}
@@ -58,7 +67,7 @@ ins{color:#a7e4cb;background:#203832}
 #preview iframe{width:100%;height:50vh;border:0}
 #close-preview{position:sticky;top:0;display:block;margin-left:auto}
 @media(max-width:1100px){
-  .post-row{grid-template-columns:minmax(0,1fr) 89px 70px 90px 42px 34px;gap:8px}
+  .post-row{grid-template-columns:minmax(0,1fr) 89px 70px 90px 42px 102px;gap:8px}
   .post-info img{width:55px}
   .copy-grid{grid-template-columns:150px minmax(0,1fr)}
 }
@@ -70,7 +79,7 @@ ins{color:#a7e4cb;background:#203832}
   .column-names{display:none}
   .post-info{width:100%}
   .post-info img{width:72px}
-  .edit{margin-left:auto}
+  .article-actions{margin-left:auto}
   .count:after{content:' views'}
   .editor-grid .stack{grid-template-columns:minmax(0,1fr)}
 }

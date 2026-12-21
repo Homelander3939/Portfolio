@@ -151,6 +151,47 @@ try {
   await click('Publish')
   await page.getByText(/Pages is deploying/).waitFor({timeout:15000}).catch(async e=>{console.log(await page.locator('#notice').textContent());throw e})
   assert.match(await output('blog/start-with-the-booking/index.html'),/The revised article from the test/)
+  const slug='start-with-the-booking'
+  const post=await request('article?source=published&slug='+slug,{token})
+  const revised={slug,series:post.series,tags:post.tags,en:{...post.en,title:'Private edits'},ka:post.ka}
+  const saved=await request('draft',{token,body:revised})
+  const deletePrivate={slug,source:'draft',revision:saved.saved,confirmed:true}
+  await request('article',{token:draft.token,method:'DELETE',body:deletePrivate,expected:403})
+  await request('article',{token,method:'DELETE',body:{...deletePrivate,revision:post.published},expected:400})
+  await click('Articles')
+  const modal=page.locator('#delete-article')
+  await page.getByRole('button',{name:'Delete draft Private edits',exact:true}).click()
+  await modal.getByRole('button',{name:'Cancel',exact:true}).click()
+  assert(await request('article?slug='+slug,{token}))
+  await page.getByRole('button',{name:'Delete draft Private edits',exact:true}).click()
+  await modal.getByRole('button',{name:'Delete draft',exact:true}).click()
+  await page.getByText('Draft deleted.',{exact:true}).waitFor()
+  assert.equal((await request('articles',{token})).drafts.length,0)
+  assert.match(await output('blog/start-with-the-booking/index.html'),/The revised article from the test/)
+
+  await request('draft',{token,body:revised})
+  const live=await request('articles',{token})
+  const target=live.published.find(article=>article.slug===slug)
+  await request('article',{token,method:'DELETE',
+    body:{slug,source:'published',revision:target.updated,draftRevision:null,confirmed:true},expected:400})
+  await click('Refresh')
+  await page.getByRole('button',{name:'Delete draft Private edits',exact:true}).waitFor()
+  await page.getByRole('button',{name:'Delete published The revised article from the test',exact:true}).click()
+  await modal.getByRole('button',{name:'Delete article',exact:true}).click()
+  await modal.waitFor({state:'hidden',timeout:15000}).catch(async error=>{
+    throw Error(await modal.locator('#delete-status').textContent(),{cause:error})
+  })
+  await page.getByText('Article deleted. GitHub Pages is deploying the update.',{exact:true}).waitFor({timeout:15000})
+  const remaining=await request('articles',{token})
+  assert(!remaining.published.some(article=>article.slug===slug))
+  assert(!remaining.drafts.some(article=>article.slug===slug))
+  for(const file of ['blog-content/'+slug+'.json','blog/'+slug+'/index.html','ka/blog/'+slug+'/index.html']) {
+    await assert.rejects(output(file))
+  }
+  for(const file of ['index.html','ka/index.html','sitemap.xml','llms.txt','llms-full.txt','blog/feed.xml','ka/blog/feed.xml',
+    'blog/index.html','ka/blog/index.html','blog/where-work-waits/index.html']) {
+    assert(!(await output(file)).includes('/'+slug+'/'),file+' still links to the deleted article')
+  }
   await click('Site copy')
   await page.locator('#groups button').first().waitFor()
   await shot('copy')

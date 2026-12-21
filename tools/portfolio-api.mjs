@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { base, email } from './content.mjs'
 import { languages, renderMarkdown, slugField } from './blog-content.mjs'
-import { articleSummary, dataDir, draftImage, drafts, getDraft, imageChoices, previewDraft, publishCopy, publishDraft, publishedCopy, publishedPosts, root, saveDraft, urlsFor } from './blog-editor.mjs'
+import { articleSummary, dataDir, deleteDraft, deletePublishedArticle, draftImage, drafts, getDraft, imageChoices, previewDraft, publishCopy, publishDraft, publishedCopy, publishedPosts, root, saveDraft, urlsFor } from './blog-editor.mjs'
 import { digest, newToken, verifyPassword } from './portfolio-auth.mjs'
 import { traffic } from './portfolio-traffic.mjs'
 
@@ -19,8 +19,19 @@ const allowedOrigins = new Set([new URL(base).origin,...(process.env.PORTFOLIO_O
 const accounts = z.object({email:z.email(),password:z.string().min(1).max(256)})
 const scopes = ['analytics:read','blog:draft','blog:publish']
 const newKey = z.object({label:z.string().trim().min(2).max(70),scope:z.enum(scopes),days:z.number().int().min(1).max(365)})
-const saving = new Set()
+const updatingArticles = new Set()
 const publish = z.object({slug:slugField,revision:z.iso.datetime().optional(),confirmed:z.literal(true)})
+const deleteArticle = z.discriminatedUnion('source',[
+  z.object({source:z.literal('draft'),slug:slugField,revision:z.iso.datetime(),confirmed:z.literal(true)}),
+  z.object({source:z.literal('published'),slug:slugField,revision:z.iso.datetime(),draftRevision:z.iso.datetime().nullable(),confirmed:z.literal(true)})
+])
+
+async function updateArticle(slug, operation) {
+  if (updatingArticles.has(slug)) throw Error('Another change is in progress for this article. Refresh Articles and try again.')
+  updatingArticles.add(slug)
+  try { return await operation() }
+  finally { updatingArticles.delete(slug) }
+}
 const second = ()=>Math.floor(Date.now()/1000)
 const sessionHours = 8
 await mkdir(dataDir,{recursive:true})
@@ -151,9 +162,19 @@ const server = createServer(async(req,res)=>{
     if (reading) {
       if (route==='/articles' && method==='GET') {
         const live = await publishedPosts(repo)
+        const privateDrafts = owner ? await drafts() : []
+        const draftRevisions = new Map(privateDrafts.map(draft=>[draft.slug,draft.saved]))
         return send(200,{drafts:await drafts(live),published:live.map(post=>({
-          ...articleSummary(post),urls:urlsFor(post)
+          ...articleSummary(post),urls:urlsFor(post),
+          ...(owner?{draftRevision:draftRevisions.get(post.slug)??null}:{})
         })),imageChoices})
+      }
+      if (route==='/article' && method==='DELETE' && owner) {
+        const input = deleteArticle.parse(await unpack(req,2048))
+        const result = await updateArticle(input.slug,()=>input.source==='draft'
+          ? deleteDraft(input.slug,input.revision)
+          : deletePublishedArticle(input,repo))
+        return send(200,result)
       }
       if (route==='/article' && method==='GET') {
         const slug = slugField.parse(url.searchParams.get('slug'))
@@ -171,16 +192,15 @@ const server = createServer(async(req,res)=>{
         const input = await unpack(req,12_400_000)
         if (input.image?.inboxFile) return send(400,{error:'Upload image bytes or choose a project cover.'})
         const slug = slugField.parse(input.slug)
-        if (saving.has(slug)) throw Error('Another save is in progress. Reload the draft before continuing.')
-        saving.add(slug)
-        try {
+        const result = await updateArticle(slug,async()=>{
           if (owner && 'revision' in input) {
             const existing = (await drafts(input.revision===null?await publishedPosts(repo):[])).find(entry=>entry.slug===slug)
             if ((existing?.saved??null)!==input.revision) throw Error('The draft has changed. Reload it to see the latest edits.')
             delete input.revision
           }
-          return send(200,await saveDraft(input,repo))
-        } finally { saving.delete(slug) }
+          return saveDraft(input,repo)
+        })
+        return send(200,result)
       }
       if (route==='/preview' && method==='GET') {
         const lang = z.enum(languages).parse(url.searchParams.get('lang'))
@@ -189,7 +209,7 @@ const server = createServer(async(req,res)=>{
       if (route==='/image' && method==='GET') return send(200,await draftImage(url.searchParams.get('slug')))
       if (route==='/publish' && method==='POST' && (owner||entry.scope==='blog:publish')) {
         const {slug,revision} = publish.parse(await unpack(req))
-        return send(200,await publishDraft(slug,repo,revision))
+        return send(200,await updateArticle(slug,()=>publishDraft(slug,repo,revision)))
       }
     }
     return send(403,{error:'This action is outside the access token’s scope.'})
@@ -200,7 +220,7 @@ const server = createServer(async(req,res)=>{
     // Avoid reflecting Git credentials, paths or remote stderr in a browser response.
     if (error.cmd || error.code?.startsWith?.('SQLITE')) {
       console.error('Portfolio operation failed',error.code)
-      return send(502,{error:'The publishing backend could not complete this operation. Your draft is still available.'})
+      return send(502,{error:'The publishing backend could not complete this operation. Refresh Articles before retrying.'})
     }
     return send(400,{error:error.message})
   }

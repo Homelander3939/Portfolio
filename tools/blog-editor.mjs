@@ -54,6 +54,13 @@ export async function getDraft(slug) {
   return {...draft,hasUpload:Boolean(coverData)}
 }
 
+async function findDraft(slug) {
+  try { return await getDraft(slug) }
+  catch (error) {
+    if (error.code!=='ENOENT') throw error
+  }
+}
+
 export function articleSummary(post) {
   return {slug:post.slug,title:(post.en||post.ka)?.title??post.slug,series:post.series,tags:post.tags,
     titles:Object.fromEntries(languages.filter(lang=>post[lang]).map(lang=>[lang,post[lang].title])),
@@ -62,12 +69,47 @@ export function articleSummary(post) {
 export async function drafts(live=[]) {
   await mkdir(draftDir,{recursive:true})
   const records = await Promise.all((await readdir(draftDir)).filter(name=>name.endsWith('.json'))
-    .map(name=>getDraft(basename(name,'.json'))))
-  return records.filter(post=>!live.some(entry=>entry.slug===post.slug &&
+    .map(name=>findDraft(basename(name,'.json'))))
+  return records.filter(post=>post && !live.some(entry=>entry.slug===post.slug &&
     entry.image===post.image && text(contents(entry))===text(contents(post)))).map(post=>({
     ...articleSummary(post),saved:post.saved,
     editing:Boolean(post.expected)
   })).sort((a,b)=>b.saved.localeCompare(a.saved))
+}
+
+export async function deleteDraft(slug, revision) {
+  const draft = await findDraft(slug)
+  if (!draft) return {status:'already-deleted'}
+  if (draft.saved!==revision) throw Error('The draft changed. Refresh Articles and review it before deleting.')
+  await rm(draftPath(slug))
+  return {status:'deleted'}
+}
+
+export async function deletePublishedArticle({slug,revision,draftRevision}, repo = root) {
+  return withPublish(repo,async(worktree,push)=>{
+    const post = loadPosts(worktree).find(post=>post.slug===slug)
+    if (post && post.updated!==revision) throw Error('The published article changed. Refresh Articles before deleting.')
+    const draft = await findDraft(slug)
+    if (draft && draft.saved!==draftRevision) throw Error('The private draft changed. Refresh Articles and review it before deleting.')
+    let commit
+    if (post) {
+      const content = 'blog-content/'+post.slug+'.json'
+      await rm(join(worktree,content))
+      for (const lang of languages.filter(code=>post[code])) {
+        await rm(join(worktree,blogRoute(lang,post.slug),'index.html'),{force:true})
+      }
+      const stage = [content,'blog','ka/blog','index.html','ka/index.html','sitemap.xml','llms.txt','llms-full.txt']
+      commit = await push(stage,'Delete blog article: '+post.slug)
+    }
+    if (draft) {
+      try { await deleteDraft(slug,draftRevision) }
+      catch (error) {
+        if (!commit) throw error
+        return {status:'pushed',commit,draftCleanupFailed:true}
+      }
+    }
+    return commit?{status:'pushed',commit}:{status:'already-deleted'}
+  })
 }
 
 async function normalizeCover(image) {

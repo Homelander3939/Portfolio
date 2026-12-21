@@ -9,11 +9,11 @@
 
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="dashboard.css?v=2">
-  <link rel="stylesheet" href="editor.css?v=2">
+  <link rel="stylesheet" href="editor.css?v=3">
   <script defer src="config.js"></script>
   <script defer src="dashboard.js?v=2"></script>
   <script defer src="analytics.js?v=2"></script>
-  <script defer src="editor.js?v=2"></script>
+  <script defer src="editor.js?v=3"></script>
   <script defer src="copy.js?v=2"></script>
 </head>
 <body>
@@ -86,6 +86,7 @@
             <form id="editor">
               <header class="row"><h1 id="article-title">New article</h1><div class="actions">
                 <button type="button" id="back">All articles</button><button type="submit" data-icon="save">Save draft</button>
+                <button id="delete-from-editor" class="danger" type="button" hidden>Delete</button>
                 <button id="publish" class="primary" type="button" data-icon="arrow">Publish</button>
               </div></header>
               <p id="notice" role="status"></p>
@@ -175,6 +176,17 @@
       </div>
     </div>
   </main>
+  <dialog id="delete-article" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <form id="delete-form" class="stack">
+      <h2 id="delete-title"></h2>
+      <p id="delete-description"></p>
+      <p id="delete-status" role="status"></p>
+      <div class="actions">
+        <button id="cancel-delete" type="button" autofocus>Cancel</button>
+        <button id="confirm-delete" class="danger-solid" type="submit"></button>
+      </div>
+    </form>
+  </dialog>
   <template id="edition">
     <section class="edition stack">
       <label>Title<input data-field="title" placeholder="Article title" maxlength="110"></label>

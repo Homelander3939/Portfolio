@@ -1,6 +1,7 @@
 const form=$('#editor'), fields=form.elements, notice=$('#notice')
 const editions={}
 let articles, filter='All', lang='en', writing=false, selected={}, source, busy=false
+let pendingDeletion, deleting=false
 const site=portfolioAdmin.site
 const loadArticles=async()=>articles=await request('articles')
 function clearArticles() {
@@ -8,6 +9,10 @@ function clearArticles() {
   writing=false
   $('#new').lastChild.textContent='New article'
   selected={}
+  source=undefined
+  $('#delete-from-editor').hidden=true
+  $('#delete-article').close()
+  pendingDeletion=undefined
   form.reset()
   $('#library').replaceChildren()
   $('#preview').close()
@@ -22,11 +27,11 @@ function libraryRows(state) {
     views:report?.articles.find(row=>row.name==='/blog/'+post.slug+'/')?.views||0
   }))).sort((a,b)=>b.date.localeCompare(a.date))
 }
-function articleList(rows) {
+function articleList(rows,{allowDelete=false}={}) {
   const list=el('div',undefined,'post-list')
   if (!rows.length) return el('p','No articles match your filters.')
   const head=el('div',undefined,'post-row column-names')
-  for(const label of ['Article','Status','Language','Edited · UTC','Views',''])head.append(el('span',label))
+  for(const label of ['Article','Status','Language','Edited · UTC','Views','Actions'])head.append(el('span',label))
   list.append(head)
   for (const post of rows) {
     const row=el('div',undefined,'post-row')
@@ -61,7 +66,14 @@ function articleList(rows) {
     const pencil=action('',edit,'edit')
     pencil.setAttribute('aria-label','Edit '+post.title)
     pencil.append(icon('write'))
-    row.append(info,badge,languages,stamp,count,pencil)
+    const controls=el('div',undefined,'article-actions')
+    controls.append(pencil)
+    if (allowDelete) {
+      const remove=action('Delete',()=>confirmDeletion(post),'danger')
+      remove.setAttribute('aria-label','Delete '+post.status.toLowerCase()+' '+title.textContent)
+      controls.append(remove)
+    }
+    row.append(info,badge,languages,stamp,count,controls)
     list.append(row)
   }
   return list
@@ -82,7 +94,7 @@ function renderLibrary(){
     [post.slug,...post.tags,...Object.values(post.titles)].join(' ').toLowerCase().includes(search))
   if($('#sort').value==='views')matches.sort((a,b)=>b.views-a.views)
   if($('#sort').value==='name')matches.sort((a,b)=>a.title.localeCompare(b.title))
-  $('#library').replaceChildren(articleList(matches),el('small',`${matches.length} of ${rows.length} entries · Views from ${report.from} to ${report.to} · Select EN or KA to open a published article.`))
+  $('#library').replaceChildren(articleList(matches,{allowDelete:true}),el('small',`${matches.length} of ${rows.length} entries · Views from ${report.from} to ${report.to} · Select EN or KA to open a published article.`))
 }
 async function refreshLibrary() {
   await loadArticles()
@@ -91,6 +103,71 @@ async function refreshLibrary() {
 }
 for(const input of ['#query','#edition-filter','#sort'])$(input).oninput=renderLibrary
 $('#refresh').onclick=()=>refreshLibrary().catch(fail)
+
+function confirmDeletion(post) {
+  if (busy || deleting) return
+  const published = post.status==='Published'
+  const title = post.titles[$('#edition-filter').value] || post.title
+  pendingDeletion = {
+    slug:post.slug, source:published?'published':'draft',
+    revision:published?post.updated:post.saved,
+    ...(published?{draftRevision:post.draftRevision??null}:{}),
+    confirmed:true
+  }
+  const label = published?'Delete article':'Delete draft'
+  const effect = published
+    ? 'All published languages and any saved draft will be removed when GitHub Pages deploys the update.'
+    : 'The private draft will be deleted. Any published version will stay online.'
+  const unsaved = writing && selected.slug===post.slug
+    ? ' Unsaved edits in this editor will also be discarded.'
+    : ''
+  $('#delete-title').textContent=label+'?'
+  $('#delete-description').textContent='“'+title+'” '+effect+unsaved
+  $('#delete-status').textContent=''
+  $('#confirm-delete').textContent=label
+  $('#delete-article').showModal()
+}
+$('#cancel-delete').onclick=()=>$('#delete-article').close()
+$('#delete-article').oncancel=event=>{ if(deleting) event.preventDefault() }
+$('#delete-from-editor').onclick=()=>{
+  const post=source==='published'?articles.published.find(item=>item.slug===selected.slug):selected
+  if(!post)return fail(Error('Refresh Articles and reopen the article before deleting.'))
+  confirmDeletion({
+    ...post,
+    status:source==='published'?'Published':'Draft',
+    title:(selected[lang]||selected.en||selected.ka).title,
+    titles:{},
+    updated:selected.updated
+  })
+}
+$('#delete-form').onsubmit=async event=>{
+  event.preventDefault()
+  if (!pendingDeletion || deleting) return
+  const target=pendingDeletion
+  const button=$('#confirm-delete'), cancel=$('#cancel-delete')
+  deleting=button.disabled=cancel.disabled=true
+  $('#delete-status').textContent='Deleting…'
+  try {
+    const result=await request('article',target,'DELETE')
+    $('#delete-article').close()
+    if (selected.slug===target.slug && (target.source==='published'||source==='draft')) await fill()
+    const message=result.commit?'Article deleted. GitHub Pages is deploying the update.':
+      target.source==='draft'?'Draft deleted.':'Article already removed.'
+    const feedback=message+(result.draftCleanupFailed?' The private draft is still in the library.':'')
+    try {
+      await showSection('articles')
+      $('#query').focus()
+      adminStatus.textContent=feedback
+    } catch(error) {
+      adminStatus.textContent=feedback+' Refresh Articles to update the list. '+error.message
+    }
+  } catch(error) {
+    $('#delete-status').textContent=error.message
+  } finally {
+    deleting=button.disabled=cancel.disabled=false
+  }
+}
+
 function setBlob(image,blob) {
   const url=URL.createObjectURL(blob)
   const release=()=>URL.revokeObjectURL(url)
@@ -173,6 +250,7 @@ async function fill(post={},mode,initial){
   $('#article-title').textContent=mode==='published'?'Edit article':mode==='draft'?'Edit draft':'New article'
   notice.textContent=mode==='published'?'Published · Save your changes as a draft to review them.':mode==='draft'?'Saved draft · Only visible to you and authorized agents.':'Write in English, Georgian or both. Leave an unused language blank.'
   $('#publish').disabled=busy||mode!=='draft'
+  $('#delete-from-editor').hidden=!mode
   await updateCover()
 }
 async function openArticle(row){
