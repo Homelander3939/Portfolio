@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import sharp from 'sharp'
 import { base, profile } from './content.mjs'
-import { blogOrderFile, blogOrderSchema, blogRoute, draftInput, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown, slugField } from './blog-content.mjs'
+import { blogOrderFile, blogOrderSchema, blogRoute, draftInput, draftPatch, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown, slugField, translation } from './blog-content.mjs'
 import { copySchema } from './site-copy.mjs'
 
 const exec = promisify(execFile)
@@ -25,6 +25,13 @@ const limit = 8 * 1024 * 1024
 const remote = 'origin'
 const branch = 'main'
 const mainRef = remote+'/'+branch
+
+export class DraftError extends Error {
+  constructor(message,status) {
+    super(message)
+    this.status=status
+  }
+}
 
 const git = async (cwd,...args) => (await exec('git',['-c','credential.username=Homelander3939',...args],{
   cwd, timeout:120_000, maxBuffer:2_000_000,
@@ -97,16 +104,25 @@ export async function publishBlogOrder({order,revision},repo=root) {
   })
 }
 
-export async function getDraft(slug) {
-  const {coverData,...draft} = await readJson(draftPath(slug))
-  return {...draft,hasUpload:Boolean(coverData)}
-}
-
-async function findDraft(slug) {
-  try { return await getDraft(slug) }
+async function readDraftRecord(slug) {
+  try { return await readJson(draftPath(slug)) }
   catch (error) {
     if (error.code!=='ENOENT') throw error
   }
+}
+
+function draftView({coverData,...draft}) {
+  return {...draft,hasUpload:Boolean(coverData)}
+}
+
+export async function getDraft(slug) {
+  const draft = await readDraftRecord(slug)
+  if (!draft) throw new DraftError('Draft not found.',404)
+  return draftView(draft)
+}
+
+function matchesPublished(draft,post) {
+  return post && draft.image===post.image && text(contents(draft))===text(contents(post))
 }
 
 export function articleSummary(post) {
@@ -117,18 +133,20 @@ export function articleSummary(post) {
 export async function drafts(live=[]) {
   await mkdir(draftDir,{recursive:true})
   const records = await Promise.all((await readdir(draftDir)).filter(name=>name.endsWith('.json'))
-    .map(name=>findDraft(basename(name,'.json'))))
-  return records.filter(post=>post && !live.some(entry=>entry.slug===post.slug &&
-    entry.image===post.image && text(contents(entry))===text(contents(post)))).map(post=>({
+    .map(name=>getDraft(basename(name,'.json')).catch(error=>{
+      if (!(error instanceof DraftError && error.status===404)) throw error
+    })))
+  const publishedBySlug = new Map(live.map(post=>[post.slug,post]))
+  return records.filter(post=>post && !matchesPublished(post,publishedBySlug.get(post.slug))).map(post=>({
     ...articleSummary(post),saved:post.saved,
     editing:Boolean(post.expected)
   })).sort((a,b)=>b.saved.localeCompare(a.saved))
 }
 
 export async function deleteDraft(slug, revision) {
-  const draft = await findDraft(slug)
+  const draft = await readDraftRecord(slug)
   if (!draft) return {status:'already-deleted'}
-  if (draft.saved!==revision) throw Error('The draft changed. Refresh Articles and review it before deleting.')
+  if (revision!==undefined && draft.saved!==revision) throw Error('The draft changed. Refresh Articles and review it before deleting.')
   await rm(draftPath(slug))
   return {status:'deleted'}
 }
@@ -137,7 +155,7 @@ export async function deletePublishedArticle({slug,revision,draftRevision}, repo
   return withPublish(repo,async(worktree,push)=>{
     const post = loadPosts(worktree).find(post=>post.slug===slug)
     if (post && post.updated!==revision) throw Error('The published article changed. Refresh Articles before deleting.')
-    const draft = await findDraft(slug)
+    const draft = await readDraftRecord(slug)
     if (draft && draft.saved!==draftRevision) throw Error('The private draft changed. Refresh Articles and review it before deleting.')
     let commit
     if (post) {
@@ -167,9 +185,20 @@ export async function deletePublishedArticle({slug,revision,draftRevision}, repo
 
 async function normalizeCover(image) {
   let bytes
+  let suppliedMime = image.mimeType
   if (image.base64) {
-    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(image.base64)) throw Error('Upload must be a base64-encoded image.')
-    bytes = Buffer.from(image.base64,'base64')
+    const input = image.base64.trim()
+    const dataUri = /^data:(image\/(?:jpeg|png|webp));base64,/i.exec(input)
+    if (dataUri) {
+      const mediaType = dataUri[1].toLowerCase()
+      if (suppliedMime && suppliedMime!==mediaType) throw Error('Image MIME type does not match the Data URI.')
+      suppliedMime = mediaType
+    }
+    const encoded = input.slice(dataUri?.[0].length??0).replace(/[\t\r\n ]/g,'')
+    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded) || encoded.length%4===1 || (encoded.includes('=')&&encoded.length%4!==0)) {
+      throw Error('Use raw base64 or a JPEG, PNG or WebP base64 Data URI.')
+    }
+    bytes = Buffer.from(encoded,'base64')
   } else {
     await mkdir(inbox,{recursive:true})
     if (!/^[\p{L}\p{N} _.-]+\.(jpe?g|png|webp)$/iu.test(image.inboxFile)) throw Error('Use a JPEG, PNG or WebP filename from the inbox.')
@@ -182,21 +211,46 @@ async function normalizeCover(image) {
   const input = sharp(bytes,{limitInputPixels:30_000_000,failOn:'error'})
   const info = await input.metadata()
   if (!['jpeg','png','webp'].includes(info.format) || (info.pages??1)>1) throw Error('Choose a still JPEG, PNG or WebP.')
+  if (suppliedMime && suppliedMime!=='image/'+info.format) throw Error('Image MIME type does not match the uploaded bytes.')
   return (await input.rotate().resize(1200,630,{fit:'cover'}).flatten({background:'#171719'})
     .jpeg({quality:83,mozjpeg:true}).toBuffer()).toString('base64')
 }
 
-export async function saveDraft(input, repo = root) {
-  const values = draftInput.parse(input)
+export async function saveDraft(input, repo = root, {merge=false} = {}) {
+  const values = (merge?draftPatch:draftInput).parse(input)
   const path = draftPath(values.slug)
   await mkdir(draftDir,{recursive:true})
-  let previous
-  try { previous = await readJson(path) } catch (error) { if (error.code!=='ENOENT') throw error }
+  const existing = await readDraftRecord(values.slug)
   const published = (await publishedPosts(repo)).find(post=>post.slug===values.slug)
+  if (values.mode==='create' && (existing||published)) {
+    throw new DraftError('This slug is already in use by a draft or published article.',409)
+  }
+  if ((merge||values.mode==='update') && !existing && !published) {
+    throw new DraftError('No draft or published article exists for this slug.',404)
+  }
+  const expectedDraft = values.revision===null && existing && matchesPublished(existing,published)
+    ? null : existing?.saved??null
+  if (values.revision!==undefined && values.revision!==expectedDraft) {
+    throw new DraftError('The draft has changed. Reload it to see the latest edits.',409)
+  }
   if (values.publishedVersion && values.publishedVersion!==published?.updated) {
     throw Error('The published version has changed. Reload it before saving.')
   }
-  if (values.publishedVersion) previous = undefined
+  const previous = !merge && values.publishedVersion ? undefined : existing
+  if (merge) {
+    for (const key of ['series','tags']) {
+      values[key] ??= previous?.[key] ?? published?.[key]
+    }
+    for (const lang of languages) {
+      const before = previous?.[lang] ?? published?.[lang]
+      if (values[lang]) {
+        const result = translation.safeParse({...before,...values[lang]})
+        if (!result.success) throw Error('Include a complete '+(lang==='ka'?'Georgian':'English')+' edition when adding a language. '+result.error.issues[0].message)
+        values[lang] = result.data
+      } else if (before) values[lang] = before
+    }
+  }
+  if (!values.en && !values.ka) throw Error('Add at least one language.')
   let coverData = previous?.coverData
   let image = previous?.image || published?.image
   if (values.image) {
@@ -216,7 +270,7 @@ export async function saveDraft(input, repo = root) {
   const staging = path+'.'+randomUUID()+'.tmp'
   await writeFile(staging,text(draft),{flag:'wx'})
   await rename(staging,path)
-  return getDraft(values.slug)
+  return draftView(draft)
 }
 
 export async function previewDraft(slug, lang) {
@@ -316,7 +370,7 @@ export async function publishDraft(slug, repo = root, revision) {
       await writeFile(pending,text({...latest,expected:post.updated}))
       await rename(pending,draftPath(slug))
     }
-    return {status:'pushed',commit,urls:urlsFor(post)}
+    return {status:'pushed',action:current?'updated':'created',commit,urls:urlsFor(post)}
   })
 }
 

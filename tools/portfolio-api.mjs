@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { base, email } from './content.mjs'
 import { blogOrderSchema, languages, renderMarkdown, slugField } from './blog-content.mjs'
-import { articleSummary, dataDir, deleteDraft, deletePublishedArticle, draftImage, drafts, getDraft, imageChoices, previewDraft, publishBlogOrder, publishCopy, publishDraft, publishedBlogOrder, publishedCopy, publishedPosts, root, saveDraft, urlsFor } from './blog-editor.mjs'
+import { articleSummary, dataDir, deleteDraft, deletePublishedArticle, DraftError, draftImage, drafts, getDraft, imageChoices, previewDraft, publishBlogOrder, publishCopy, publishDraft, publishedBlogOrder, publishedCopy, publishedPosts, root, saveDraft, urlsFor } from './blog-editor.mjs'
 import { digest, newToken, verifyPassword } from './portfolio-auth.mjs'
 import { traffic } from './portfolio-traffic.mjs'
 
@@ -97,7 +97,7 @@ const server = createServer(async(req,res)=>{
     if (!allowedOrigins.has(origin)) return send(403,{error:'Origin is not configured for this portfolio.'})
     res.setHeader('Access-Control-Allow-Origin',origin)
     res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type')
-    res.setHeader('Access-Control-Allow-Methods','GET, POST, DELETE, OPTIONS')
+    res.setHeader('Access-Control-Allow-Methods','GET, POST, PATCH, DELETE, OPTIONS')
   }
   if (method==='OPTIONS') return send(204)
   try {
@@ -196,18 +196,17 @@ const server = createServer(async(req,res)=>{
         const {body,lang} = z.object({body:z.string().max(50000),lang:z.enum(languages)}).parse(await unpack(req))
         return send(200,{html:renderMarkdown(body.replaceAll('{{site}}',base+(lang==='ka'?'ka/':'')))})
       }
-      if (route==='/draft' && method==='POST') {
+      if (route==='/draft' && (method==='POST'||method==='PATCH')) {
         const input = await unpack(req,12_400_000)
-        if (input.image?.inboxFile) return send(400,{error:'Upload image bytes or choose a project cover.'})
-        const slug = slugField.parse(input.slug)
-        const result = await updateArticle(slug,async()=>{
-          if (owner && 'revision' in input) {
-            const existing = (await drafts(input.revision===null?await publishedPosts(repo):[])).find(entry=>entry.slug===slug)
-            if ((existing?.saved??null)!==input.revision) throw Error('The draft has changed. Reload it to see the latest edits.')
-            delete input.revision
-          }
-          return saveDraft(input,repo)
-        })
+        if (input?.image?.inboxFile!==undefined) return send(400,{error:'Upload image bytes or choose a project cover.'})
+        const slug = slugField.parse(input?.slug)
+        const result = await updateArticle(slug,()=>saveDraft(input,repo,{merge:method==='PATCH'}))
+        return send(200,result)
+      }
+      if (route==='/draft' && method==='DELETE') {
+        const slug = slugField.parse(url.searchParams.get('slug'))
+        const revision = z.iso.datetime().optional().parse(url.searchParams.get('revision')??undefined)
+        const result = await updateArticle(slug,()=>deleteDraft(slug,revision))
         return send(200,result)
       }
       if (route==='/preview' && method==='GET') {
@@ -222,6 +221,7 @@ const server = createServer(async(req,res)=>{
     }
     return send(403,{error:'This action is outside the access token’s scope.'})
   } catch(error) {
+    if (error instanceof DraftError) return send(error.status,{error:error.message})
     if (error instanceof z.ZodError) {
       return send(400,{error:error.issues.map(issue=>issue.path.join(' · ')+' — '+issue.message).join(' / ')})
     }

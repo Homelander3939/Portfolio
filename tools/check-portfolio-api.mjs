@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFile, spawn } from 'node:child_process'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { once } from 'node:events'
-import { mkdtemp, rm, symlink } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { createInterface } from 'node:readline'
@@ -100,8 +100,42 @@ try {
     ka:{title:'ჯავშნის ტესტი',description:'ცარიელ ბლოგში პირველი სტატიის გამოქვეყნების ტესტი.',
       alt:'კალენდარი',body:'ეს ჩანაწერი ამოწმებს პირველი სტატიის გამოქვეყნებას ბლოგის ორივე ენობრივ ვერსიაში.'}
   }
-  const firstDraft=await request('draft',{token:publisher.token,body:example})
-  await request('publish',{token:publisher.token,body:{slug:example.slug,revision:firstDraft.saved,confirmed:true}})
+  const mimeType='image/jpeg'
+  const coverBytes=await readFile(join(repo,'assets/blog/start-with-the-booking.jpg'))
+  const jpegDataUri='data:'+mimeType+';base64,'+coverBytes.toString('base64')
+  const firstDraft=await request('draft',{token:publisher.token,body:{
+    ...example,mode:'create',image:{base64:jpegDataUri,mimeType}
+  }})
+  assert(firstDraft.hasUpload)
+  const firstPush=await request('publish',{token:publisher.token,body:{slug:example.slug,revision:firstDraft.saved,confirmed:true}})
+  assert.equal(firstPush.action,'created')
+  await request('draft',{token:draft.token,body:{...example,mode:'create'},expected:409})
+  await request('draft',{token:draft.token,body:{...example,slug:'missing-slug',mode:'update'},expected:404})
+  await request('draft',{token:draft.token,method:'PATCH',body:{slug:example.slug,revision:null,en:{title:'Stale edit'}},expected:200})
+  const currentDraft=await request('article?slug='+example.slug,{token:draft.token})
+  await request('draft',{token:draft.token,method:'PATCH',body:{slug:example.slug,revision:null,tags:[]},expected:409})
+  const patch={slug:example.slug,revision:currentDraft.saved,en:{title:example.en.title,description:'An updated description for this English article.'},tags:['Partial update']}
+  const merged=await request('draft',{token:draft.token,method:'PATCH',body:patch})
+  assert.equal(merged.image,firstDraft.image)
+  assert.deepEqual(merged.ka,example.ka)
+  assert.deepEqual(merged.en,{...example.en,...patch.en})
+  const changed=await request('publish',{token:publisher.token,body:{slug:example.slug,revision:merged.saved,confirmed:true}})
+  assert.equal(changed.action,'updated')
+  await request('draft?slug='+example.slug+'&revision='+encodeURIComponent(firstDraft.saved),{token:draft.token,method:'DELETE',expected:400})
+  assert.equal((await request('draft?slug='+example.slug+'&revision='+encodeURIComponent(merged.saved),{token:draft.token,method:'DELETE'})).status,'deleted')
+  assert.equal((await request('draft?slug='+example.slug,{token:draft.token,method:'DELETE'})).status,'already-deleted')
+  await request('article?slug='+example.slug,{token:draft.token,expected:404})
+  const currentPublic=await request('article?source=published&slug='+example.slug,{token:draft.token})
+  assert.equal(currentPublic.image,firstDraft.image)
+  assert.deepEqual(currentPublic.ka,example.ka)
+  const noImage = {...example,mode:'update',publishedVersion:currentPublic.updated}
+  delete noImage.image
+  const textOnly = await request('draft',{token:draft.token,body:noImage})
+  assert.equal(textOnly.image,firstDraft.image)
+  await request('draft?slug='+example.slug,{token:draft.token,method:'DELETE'})
+  await request('draft',{token:draft.token,body:{...example,slug:'bad-image',image:{
+    base64:jpegDataUri,mimeType:'image/png'
+  }},expected:400})
   for (const [prefix,lang] of [['','en'],['ka/','ka']]) {
     for (const path of ['index.html','blog/index.html','blog/feed.xml','blog/'+example.slug+'/index.html']) {
       assert((await output(prefix+path)).includes(example[lang].title),prefix+path)
@@ -117,7 +151,16 @@ try {
   page.setDefaultTimeout(6000)
   page.on('pageerror',e=>console.error(e))
   page.on('console',msg=>{if(msg.type()==='error')console.error(msg.text())})
-  await page.route(new URL('assets/**',base).href,route=>route.fulfill({path:join(repo,route.request().url().slice(base.length))}))
+  await page.route(new URL('assets/**',base).href,async route=>{
+    const path=new URL(route.request().url()).pathname.slice(new URL(base).pathname.length)
+    if (path.startsWith('assets/blog/')) {
+      try {
+        const {stdout}=await exec('git',['--git-dir',remote,'show','main:'+path],{encoding:'buffer'})
+        return await route.fulfill({contentType:'image/jpeg',body:stdout})
+      } catch { return route.fulfill({status:404}) }
+    }
+    return route.fulfill({path:join(repo,path)})
+  })
   await page.route(new URL('admin/**',base).href,route=>{
     const path=new URL(route.request().url()).pathname.split('/admin/')[1]||'index.html'
     if(path==='config.js') return route.fulfill({contentType:'text/javascript',body:'globalThis.portfolioAdmin='+JSON.stringify({api:'https://api.example.test/',site:base})})

@@ -29,9 +29,18 @@ The editor runs on this computer and its link is valid for that session. Drafts 
 
 Open the project folder in VS Code with the Copilot harness. The repository includes [.mcp.json](.mcp.json) for the local `portfolio-blog` server. A different local MCP client can launch `node` with the absolute path to `tools/blog-mcp.mjs` as its argument. See the [Copilot MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
 
-Start by asking the agent to call `portfolio_list_posts`. To prepare an article, ask it to call `portfolio_save_draft` with the slug, series, tags, cover source, and the title, description, alt text and Markdown for each language. Reuse a listed cover or place a file in the image inbox reported by the tool and pass its filename as `image.inboxFile`.
+Start with `portfolio_list_posts`. Use `portfolio_save_draft` with `mode: "create"` for a new article. Include its slug, series, tags, cover and at least one complete language edition. A complete edition has a title, description, cover alt text and Markdown body. Choose a listed portfolio cover or supply a JPEG, PNG or WebP under 8 MB as raw base64 or a Data URI in `image.base64`. The server produces a 1200 × 630 JPEG. Local MCP also accepts `image.inboxFile`.
 
-Use `portfolio_preview_draft` to review the saved copy. When ready, ask the agent to call `portfolio_publish_post` with the slug and `confirmed: true`. The publisher reports the commit and article URLs. Drafts saved by the agent appear in the visual editor after **Refresh lists**.
+For text or metadata edits, use `portfolio_update_draft` with just the slug and fields to change. The tool keeps omitted fields, languages and cover. Use the saved revision from `portfolio_get_post` when modifying an existing draft. Use `portfolio_preview_draft` to review the saved copy, then pass its revision and `confirmed: true` to `portfolio_publish_post`. The publisher reports the commit, article URLs and whether it `created` or `updated` a public article. An unchanged retry returns `status: "already-published"`. Drafts saved by the agent appear in the visual editor after **Refresh**.
+
+### REST draft requests
+
+| Request | Behavior |
+| --- | --- |
+| `POST /draft` | Save a complete draft. Omit `image` to keep the existing cover. `mode: "create"` rejects an existing slug with HTTP 409. `mode: "update"` requires an existing article or draft and returns HTTP 404 for an unknown slug. Omitting `mode` preserves the original create-or-replace behavior. |
+| `PATCH /draft` | Merge fields into an existing draft, or start a draft from a published article. For example, send `{"slug":"example","ka":{"title":"განახლებული სათაური"}}`. Include `revision` from the draft’s `saved` field to reject stale edits. Send an empty array to clear tags. |
+| `DELETE /draft?slug=example` | Delete the private draft with a `blog:draft` or `blog:publish` key. Include `revision` as a query parameter to require a match. A missing draft returns `status: "already-deleted"`. The MCP equivalent is `portfolio_delete_draft`, which asks for the saved revision and confirmation. The public article stays online. |
+| `POST /publish` | Publish a reviewed draft using `slug`, `confirmed: true` and the preview’s `revision`. A successful push returns `action: "created"` or `action: "updated"`. |
 
 ## Search and discovery
 

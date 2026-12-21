@@ -35,7 +35,7 @@ try {
     command:process.execPath,args:[join(repo,'tools','blog-mcp.mjs')],env
   }))
   connected = true
-  assert.equal((await client.listTools()).tools.length,5)
+  assert.equal((await client.listTools()).tools.length,7)
   const initial = await call('portfolio_list_posts')
   const slug = 'test-publishing-flow-'+Date.now()
   const article = {
@@ -94,6 +94,12 @@ try {
   assert.equal(published.published,live.published)
   assert.equal(published.image,live.image)
   assert.equal(published.en.title,revised.en.title)
+  const partial=await call('portfolio_update_draft',{slug,en:{description:'An updated description using MCP.'}})
+  assert.equal(partial.image,published.image)
+  assert.equal(partial.en.body,published.en.body)
+  const removed=await call('portfolio_delete_draft',{slug,revision:partial.saved,confirmed:true})
+  assert.equal(removed.status,'deleted')
+  assert.equal((await call('portfolio_get_post',{slug,source:'published'})).en.title,revised.en.title)
   const remoteHome = (await git('git',['--git-dir',remote,'show','main:index.html'])).stdout
   assert.equal((remoteHome.match(/class="post-card"/g)||[]).length,3)
   assert(remoteHome.includes('Revised publishing workflow test'),'The newest article should appear on the homepage.')

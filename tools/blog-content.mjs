@@ -35,16 +35,31 @@ export const fields = {
   ka: translation.optional()
 }
 export const imageField = z.string().regex(/^assets\/(?:blog\/[a-z0-9-]+\.jpg|[a-z0-9-]+\.webp)$/)
-export const editorFields = {
-  ...fields,
+const draftOptions = {
   publishedVersion: z.iso.datetime().optional(),
+  revision: z.iso.datetime().nullable().optional(),
   image: z.object({
     project: z.string().max(80).optional(),
     base64: z.string().max(12_000_000).optional(),
-    inboxFile: z.string().max(120).optional()
+    inboxFile: z.string().max(120).optional(),
+    mimeType: z.enum(['image/jpeg','image/png','image/webp']).optional()
   }).optional()
 }
+export const editorFields = {
+  ...fields,
+  ...draftOptions,
+  mode: z.enum(['create','update']).optional()
+}
 export const draftInput = z.object(editorFields).strict()
+export const draftPatch = z.strictObject({
+  slug: slugField,
+  ...draftOptions,
+  series: fields.series.optional(),
+  tags: tags.optional(),
+  en: translation.partial().strict().optional(),
+  ka: translation.partial().strict().optional()
+}).refine(input=>input.image || input.series || input.tags || Object.keys(input.en||{}).length ||
+  Object.keys(input.ka||{}).length,'Include a field to update.')
 const postSchema = z.object({
   ...fields, image: imageField,
   published: z.iso.datetime(), updated: z.iso.datetime()
