@@ -103,6 +103,8 @@ try {
         assert(!await page.locator('[data-demo-frame="0"]').isVisible())
       }
       if(js&&isHome){
+        await page.locator('#nav a:last-child').click()
+        await page.waitForFunction(()=>document.querySelector('#nav a[href="#contact"]').getAttribute('aria-current')==='location')
         await page.setViewportSize({width:390,height:844})
         await page.locator('.menu').click()
         assert(await page.locator('nav').isVisible())

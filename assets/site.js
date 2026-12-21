@@ -92,7 +92,9 @@ if (filters) {
   const entries = [...nav.querySelectorAll('a[href^="#"]')].map(link=>[link,document.querySelector(link.hash)])
   let queued = false
   function highlight() {
-    const active = entries.filter(([, section]) => section.getBoundingClientRect().top <= innerHeight * 0.34).at(-1) || entries[0]
+    const atBottom = scrollY>0 && document.documentElement.scrollHeight-scrollY-innerHeight<=2
+    const active = atBottom ? entries.at(-1)
+      : entries.filter(([, section]) => section.getBoundingClientRect().top <= innerHeight * 0.34).at(-1) || entries[0]
     if (!active[0].hasAttribute('aria-current')) {
       for (const [link] of entries) {
         if (active[0] === link) link.setAttribute('aria-current','location')
