@@ -19,7 +19,7 @@ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrom
 const errors=[]
 try {
   for(const js of [true,false]) {
-    const context=await browser.newContext({javaScriptEnabled:js,reducedMotion:'reduce'})
+    const context=await browser.newContext({javaScriptEnabled:js,reducedMotion:'reduce',colorScheme:'light'})
     // Serve the checked-out version under the real Pages subpath without network access.
     await context.route('**/*',async route=>{
       const url=route.request().url()
@@ -52,6 +52,7 @@ try {
       assert.equal(data.lang,lang)
       assert.equal(data.h1,1)
       assert.equal(data.canonical,url)
+      assert.equal(await page.locator('.lang [aria-current]').innerText(),lang.toUpperCase())
       for (const link of await page.locator('a[href^="https://www.linkedin.com/"]').all()) {
         assert.equal(await link.getAttribute('target'),'_blank',url)
         assert.match(await link.getAttribute('rel'),/\bnoopener\b/,url)
@@ -96,10 +97,38 @@ try {
         await page.setViewportSize({width,height:860})
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
         if(overflow>1)errors.push({url,width,js,overflow})
+        if(width>850){
+          const bounds=await page.evaluate(()=>{
+            const nav=document.querySelectorAll('#nav a')
+            return [document.querySelector('.brand').getBoundingClientRect().right,nav[0].getBoundingClientRect().left,
+              nav[nav.length-1].getBoundingClientRect().right,document.querySelector('.tools').getBoundingClientRect().left]
+          })
+          if(bounds[0]>bounds[1] || bounds[2]>bounds[3])errors.push({url,width,js,bounds})
+        }
       }
       if(js&&(isHome||url.includes('smartbookly')||isBlog)){
         const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
         for(const v of result.violations) errors.push({url,rule:v.id,nodes:v.nodes.map(n=>n.target)})
+        const theme=page.getByRole('switch')
+        assert.equal(await theme.getAttribute('aria-checked'),'false')
+        await theme.focus()
+        await page.keyboard.press('Space')
+        assert.equal(await theme.getAttribute('aria-checked'),'true')
+        assert.equal(await page.locator('html').getAttribute('data-theme'),'light')
+        const light=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
+        for(const v of light.violations) errors.push({url,theme:'light',rule:v.id,nodes:v.nodes.map(n=>n.target)})
+        if(isHome && lang==='en'){
+          await page.locator('.lang a').click()
+          await page.waitForURL(base+'ka/')
+          assert.equal(await theme.getAttribute('aria-checked'),'true')
+          await page.reload()
+          assert.equal(await theme.getAttribute('aria-checked'),'true')
+          await page.locator('.lang a').click()
+          await page.waitForURL(base)
+          assert.equal(await theme.getAttribute('aria-checked'),'true')
+        }
+        await theme.click()
+        assert.equal(await page.locator('html').getAttribute('data-theme'),null)
       }
       if(js&&url.endsWith('/work/smartbookly/')){
         await page.locator('[data-demo-view="1"]').click()

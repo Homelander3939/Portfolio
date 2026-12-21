@@ -2,6 +2,27 @@
 const nav = document.querySelector('#nav')
 const menu = document.querySelector('.menu')
 const language = document.documentElement.lang
+const themeSwitch = document.querySelector('.theme-switch')
+const browserThemeColor = document.querySelector('meta[name="theme-color"]')
+function applyTheme(light) {
+  if (light) document.documentElement.dataset.theme = 'light'
+  else delete document.documentElement.dataset.theme
+  themeSwitch.setAttribute('aria-checked', String(light))
+  themeSwitch.title = light ? themeSwitch.dataset.dark : themeSwitch.dataset.light
+  browserThemeColor.content = light ? '#faf7f2' : '#0a0a0b'
+}
+if (themeSwitch) {
+  applyTheme(document.documentElement.dataset.theme === 'light')
+  themeSwitch.hidden = false
+  themeSwitch.addEventListener('click', () => {
+    const light = themeSwitch.getAttribute('aria-checked') === 'false'
+    applyTheme(light)
+    try { localStorage.setItem('portfolio-theme', light ? 'light' : 'dark') } catch { /* Keep the current page usable. */ }
+  })
+  window.addEventListener('storage', event => {
+    if (event.key === 'portfolio-theme' && event.storageArea === localStorage) applyTheme(event.newValue === 'light')
+  })
+}
 const apiEndpoint = document.querySelector('meta[name="portfolio-api"]')?.content
 const siteRoot = document.querySelector('meta[name="portfolio-root"]')?.content
 if (apiEndpoint && siteRoot && location.href.startsWith(siteRoot) &&

@@ -26,6 +26,8 @@ const locale = lang => lang === 'ka' ? 'ka_GE' : 'en_US'
 const absolute = (lang, project) => base + route(lang, project)
 
 const icons = {
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',
+  moon: '<path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/>',
   pause: '<path d="M8.5 5.5v13m7-13v13" stroke-width="3"/>',
   play: '<path d="M7 5v14l12-7Z" fill="currentColor"/>',
   upRight: '<path d="M5 19 19 5M5 5h14v14"/>',
@@ -41,6 +43,10 @@ const icons = {
   copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/>'
 }
 const icon = name => `<svg class="icon i-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`
+const brandMark = readFileSync(root+'assets/mark.svg','utf8')
+  .replace('fill="#fafafa"', 'fill="currentColor" width="64" height="36" aria-hidden="true"')
+  .replace(/<title>.*?<\/title>/, '')
+  .trim()
 const social = p => `<a href="${escape(p.linkedIn)}" target="_blank" rel="noopener">${icon('linkedIn')}${escape(p.labels.social)}</a>`
 const heading = label => `<h2><i class="slashes" aria-hidden="true"></i>${escape(label)}</h2>`
 const cvLink = (p, prefix) => `<a class="button" download href="${prefix}assets/${cvFile(p.lang)}">${icon('download')}${escape(p.labels.downloadCV)}</a>`
@@ -164,6 +170,7 @@ function page(p, project, body, blog) {
   <meta name="twitter:image:alt" content="${escape(alt)}">
   <link rel="icon" href="${prefix}assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="${prefix}assets/fonts/${t('space-grotesk','noto-sans-georgian')}.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">
   <script type="application/ld+json">${schema(p,project,title,description,image,blog)}</script>
   <script defer src="${prefix}assets/site.js?v=${jsVersion}"></script>
@@ -172,14 +179,15 @@ function page(p, project, body, blog) {
   <a class="skip" href="#main">${escape(p.labels.skipToContent)}</a>
   <header class="mast">
     <div class="wrap mast-row">
-      <a class="brand" href="${home}#home" aria-label="${escape(name)}"><img src="${prefix}assets/mark.svg" alt="" width="64" height="36"></a>
+      <a class="brand" href="${home}#home" aria-label="${escape(name)}">${brandMark}</a>
       <nav id="nav" aria-label="${escape(p.labels.main)}">
         ${nav.map(([id,label])=>`<a href="${home}#${id}"${!blog && id===(project?'projects':'home')?' aria-current="location"':''}>${escape(label)}</a>`).join('\n        ')}
         <a href="${prefix}${blogRoute(lang)}"${blog?' aria-current="location"':''}>${escape(p.labels.blog)}</a>
         <a href="#contact">${escape(p.labels.contact)}</a>
       </nav>
       <div class="tools">
-        <div class="lang" role="group" aria-label="${escape(p.labels.language)}">${languages.map(l=>l===lang?`<span aria-current="true">${l.toUpperCase()}</span>`:`<a href="${prefix}${equivalent(l)}" lang="${l}" hreflang="${l}" aria-label="${l==='ka'?'KA — ქართული':'EN — English'}">${l.toUpperCase()}</a>`).join('<i>/</i>')}</div>
+        <div class="lang" role="group" aria-label="${escape(p.labels.language)}">${languages.map(l=>l===lang?`<span aria-current="true" title="${l==='ka'?'ქართული':'English'}">${l.toUpperCase()}</span>`:`<a href="${prefix}${equivalent(l)}" lang="${l}" hreflang="${l}" title="${l==='ka'?'ქართული':'English'}" aria-label="${l==='ka'?'KA — ქართული':'EN — English'}">${l.toUpperCase()}</a>`).join('')}</div>
+        <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="${t('Light mode','ღია რეჟიმი')}" data-light="${t('Switch to light mode','ღია რეჟიმზე გადასვლა')}" data-dark="${t('Switch to dark mode','მუქ რეჟიმზე გადასვლა')}" hidden>${icon('sun')}${icon('moon')}</button>
         <button class="menu" aria-label="${escape(p.labels.menu)}" aria-expanded="false" aria-controls="nav" hidden>${icon('menu')}${icon('close')}</button>
       </div>
     </div>
