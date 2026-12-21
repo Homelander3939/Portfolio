@@ -12,7 +12,7 @@
 ## Blog
 
 - [All articles](https://homelander3939.github.io/Portfolio/blog/)
-- [The Role of the Servant Leader in the Age of AI](https://homelander3939.github.io/Portfolio/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo and Robert Greenleaf to modern AI-augmented teams — why servant leadership matters more as execution gets automated.
+- [The Role of the Servant Leader in the Age of AI](https://homelander3939.github.io/Portfolio/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
 
 ## Projects
 
