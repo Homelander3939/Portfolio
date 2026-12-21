@@ -33,10 +33,12 @@ function reset() {
 }
 async function request(path,data,method=data?'POST':'GET') {
   const headers = {}
+  const currentSession=session
   if (session) headers.Authorization = 'Bearer '+session
   if (data) headers['Content-Type'] = 'application/json'
   const response = await fetch(new URL(path,apiRoot),{method,headers,credentials:'omit',
     body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(120000)})
+  if (currentSession && session!==currentSession) throw Error('Session ended.')
   if (response.status===204) return
   if (response.ok && response.headers.get('content-type')?.startsWith('image/')) return response.blob()
   const result = await response.json()
@@ -151,6 +153,20 @@ function hasChanges() { return writing || copyEdits.size>0 }
 addEventListener('beforeunload',event=>{
   if (hasChanges()) { event.preventDefault(); event.returnValue=true }
 })
+const permission=$('#new-key [name=scope]')
+function updateGuide() {
+  const actions=permission.value==='analytics:read'
+    ? 'Call portfolio_read_analytics with an inclusive UTC date range. Report page views, distinct browser IDs for the entire period, the leading articles and referral sources. Do not sum daily unique counts.'
+    : 'Use portfolio_list_posts to check slugs and covers. Read existing work with portfolio_get_post before editing. Write both English and Georgian editions with title, description, alt text and Markdown body, plus tags and a cover. Save with portfolio_save_draft. Check both editions with portfolio_preview_draft. '+
+      (permission.value==='blog:publish'?'Obtain my approval for the exact preview before calling portfolio_publish_post with confirmed set to true.':'Send me the draft slug for review. Leave publishing to me.')
+  $('#agent-instructions').textContent='Use the Portfolio MCP server from this checkout via node tools/blog-mcp.mjs. Use PORTFOLIO_API_URL='+apiRoot.href+' and the secret PORTFOLIO_API_TOKEN from your environment. Stop if the secret is missing. '+actions
+}
+permission.onchange=updateGuide
+updateGuide()
+$('#copy-guide').onclick=async()=>{
+  try { await navigator.clipboard.writeText($('#agent-instructions').textContent);adminStatus.textContent='Agent instructions copied without credentials.' }
+  catch { adminStatus.textContent='Select the instructions and copy them manually.' }
+}
 const sections = {overview:'Dashboard',analytics:'Analytics',articles:'Articles',writer:'Article editor','site-copy':'Site copy','agent-tools':'API keys & guide'}
 async function showSection(name) {
   if (active==='agent-tools' && name!==active) clearToken()
@@ -158,7 +174,8 @@ async function showSection(name) {
   adminStatus.textContent = ''
   $('#crumb').textContent=sections[name]
   for (const btn of dashboard.querySelectorAll('[data-section]')) pressed(btn,btn.dataset.section===name)
-  pressed($('#new'),name==='writer')
+  pressed($('#new'),name==='writer'&&!source)
+  if(name==='writer'&&source)pressed($('[data-section=articles]'),true)
   for (const id of Object.keys(sections)) {
     if(id!=='analytics') $('#'+id).hidden = id!==name && !(id==='overview'&&name==='analytics')
   }

@@ -175,7 +175,7 @@ const server = createServer(async(req,res)=>{
         saving.add(slug)
         try {
           if (owner && 'revision' in input) {
-            const existing = (await drafts(await publishedPosts(repo))).find(entry=>entry.slug===slug)
+            const existing = (await drafts(input.revision===null?await publishedPosts(repo):[])).find(entry=>entry.slug===slug)
             if ((existing?.saved??null)!==input.revision) throw Error('The draft has changed. Reload it to see the latest edits.')
             delete input.revision
           }

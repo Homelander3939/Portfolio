@@ -11,7 +11,7 @@ if (api.protocol !== 'https:' || api.username || api.password || api.search || a
 const apiBase = api.href.replace(/\/*$/,'/')
 const posts = loadPosts(root)
 const localizedPosts = lang => posts.filter(post=>post[lang])
-const version = file => createHash('sha256').update(readFileSync(root + 'assets/' + file)).digest('hex').slice(0,10)
+const version = file => createHash('sha256').update(readFileSync(root + 'assets/' + file,'utf8').replaceAll('\r\n','\n')).digest('hex').slice(0,10)
 const cssVersion = version('site.css')
 const jsVersion = version('site.js')
 function write(path, body) {

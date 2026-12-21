@@ -1,10 +1,20 @@
 # Portfolio blog editor
 
-The hosted [portfolio admin](https://homelander3939.github.io/Portfolio/admin/) signs in with the owner’s email. It includes the article editor, selected bilingual site copy, visitor statistics, and a guide for creating scoped agent keys. The hosted editor and local editor have separate drafts. Published articles are shared through `main`.
+The hosted [portfolio admin](https://homelander3939.github.io/Portfolio/admin/) signs in with the owner’s email. It includes the article editor, the bilingual site copy catalogue, visitor statistics, and a guide for creating scoped agent keys. The hosted editor and local editor have separate drafts. Published articles are shared through `main`.
 
 The Oracle service listens on loopback and uses a separate SQLite database, draft folder and GitHub deploy key. Its TLS proxy configuration is in [ops/portfolio-api.nginx.conf](ops/portfolio-api.nginx.conf). Configure `PORTFOLIO_PASSWORD_HASH` and `PORTFOLIO_VISITOR_SALT` as private service environment variables. Allow a new production frontend with `PORTFOLIO_ORIGINS` and set `SITE_URL` to the canonical site when you cut over. Update the static build and API together so page paths match.
 
-The traffic report counts browser page views and first-party browser IDs by UTC date, along with paths, referral domains and devices. It respects Do Not Track and Global Privacy Control. Counts start when collection is enabled and depend on browser storage and JavaScript. The database stores derived identifiers for up to 366 days. Unique visitor counts across dates can’t be added together to calculate period uniques.
+The traffic report counts browser page views and first-party browser IDs by UTC date, along with paths, article views, page languages, referral domains, browser families and devices. It respects Do Not Track and Global Privacy Control. Counts start when collection is enabled and depend on browser storage and JavaScript. The database stores derived identifiers for up to 366 days. Unique visitor counts across dates can’t be added together to calculate period uniques.
+
+## Hosted workspace
+
+**Dashboard** combines traffic with the latest published stories and unpublished drafts. **Analytics** includes the full date range, hourly detail for a single UTC day, a downloadable daily CSV and article counts across both languages. Views from the same browser on the same page within six seconds count once.
+
+**Articles** lets you search by title, tag or slug, filter by language or status, and order by edits or views. Preview the active language while writing. Save the draft before publishing. If the draft changes elsewhere, the hosted editor requires a fresh review.
+
+**Site copy** reads the bilingual catalogue in `site-copy.json`. Use the section list or search both languages, then review the before and after text before publishing. Edits remain in this tab until published or discarded. Links and text can change. Structural IDs, case study routes and the number of projects, jobs and credentials stay in version control. Blog article bodies have their own editor. Publishing site copy builds public HTML, structured data, feeds and plain-text profiles. Regenerate PDF and share artwork separately with `npm run build` and check their layout before committing them.
+
+**API keys & guide** generates instructions for the selected permission without including any secret. Give each agent a separate token and revoke it when no longer needed.
 
 ## Publishing from this computer
 

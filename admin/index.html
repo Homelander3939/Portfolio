@@ -139,6 +139,11 @@
           <button id="copy-token" type="button">Copy API token</button>
         </div>
         <div id="keys"></div>
+        <section class="card stack">
+          <div class="row"><h2>Instructions for your agent</h2><button type="button" id="copy-guide">Copy instructions</button></div>
+          <p id="agent-instructions"></p>
+          <small>Changes with the permission selected above. The token is never included.</small>
+        </section>
         <details class="card" open>
           <summary>Connect an MCP client</summary>
           <ol>
@@ -160,7 +165,7 @@
               <li><code>POST draft</code> saves a draft. Include a slug, series (<code>Agile</code>, <code>AI</code> or <code>Product</code>), tags, and at least one of <code>en</code> or <code>ka</code>. Each language contains <code>title</code>, <code>description</code>, <code>alt</code> and a Markdown <code>body</code>. Choose <code>image.project</code> or upload <code>image.base64</code>.</li>
               <li><code>GET preview?slug=example&amp;lang=en</code> returns the draft for review.</li>
               <li><code>POST publish</code> takes <code>{"slug":"example","confirmed":true}</code> and pushes the post to <code>main</code>.</li>
-              <li><code>GET analytics?from=2026-12-01&amp;to=2026-12-31</code> returns daily totals, unique browsers, pages, referral domains and devices.</li>
+              <li><code>GET analytics?from=2026-12-01&amp;to=2026-12-31</code> returns daily and hourly views, distinct browser counts, top pages, article traffic, referrals, devices, browser families and languages. Both dates are inclusive in UTC.</li>
             </ul>
           </div>
         </details>

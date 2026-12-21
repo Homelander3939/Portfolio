@@ -6,6 +6,7 @@ const loadArticles=async()=>articles=await request('articles')
 function clearArticles() {
   articles=null
   writing=false
+  $('#new').lastChild.textContent='New article'
   selected={}
   form.reset()
   $('#library').replaceChildren()
@@ -144,6 +145,7 @@ async function updateCover() {
 }
 form.oninput=event=>{
   writing=true
+  $('#new').lastChild.textContent='Resume edit'
   notice.textContent='Unsaved changes · Save a draft before publishing.'
   $('#publish').disabled=true
   if(event.target===fields.file||event.target===fields.project){
@@ -166,6 +168,7 @@ async function fill(post={},mode,initial){
     updateEdition(edition)
   }
   writing=false
+  $('#new').lastChild.textContent='New article'
   changeLang(initial||(post.ka&&!post.en?'ka':'en'))
   $('#article-title').textContent=mode==='published'?'Edit article':mode==='draft'?'Edit draft':'New article'
   notice.textContent=mode==='published'?'Published · Save your changes as a draft to review them.':mode==='draft'?'Saved draft · Only visible to you and authorized agents.':'Write in English, Georgian or both. Leave an unused language blank.'
@@ -206,6 +209,7 @@ form.onsubmit=event=>{
   runEditor(async()=>{
     notice.textContent='Saving…'
     const input={revision:source==='draft'?selected.saved:null,slug:fields.slug.value,series:fields.series.value,tags:fields.tags.value.split(',').map(tag=>tag.trim().replace(/^#/,'')).filter(Boolean)}
+    if(source==='published'&&!writing)throw Error('Change the article before saving a new draft.')
     if(!source && libraryRows(await loadArticles()).some(row=>row.slug===input.slug))throw Error('This slug is already in use. Open that article or choose a new slug.')
     if(source==='published')input.publishedVersion=selected.updated
     for(const [key,edition] of Object.entries(editions)){
