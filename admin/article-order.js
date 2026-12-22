@@ -9,7 +9,7 @@ let orderSnapshot, orderSlugs, useNewest, orderBusy = false
 
 function drawArticleOrder(focusSlug, direction) {
   const articlesBySlug = new Map(orderSnapshot.articles.map(article=>[article.slug,article]))
-  const counts = {en:0,ka:0}
+  const counts = Object.fromEntries(Object.keys(portfolioAdmin.locales).map(code=>[code,0]))
   let focusNext
   orderItems.replaceChildren()
   orderSlugs.forEach((slug,index)=>{
@@ -95,7 +95,7 @@ orderForm.onsubmit = async event=>{
     const result=await request('article-order',{order:useNewest?null:orderSlugs,revision:orderSnapshot.revision})
     orderDialog.close()
     adminStatus.textContent=result.commit
-      ? 'Order saved. Production is deploying both homepages and blog pages.'
+      ? 'Order saved. Production is deploying the homepages and blog pages.'
       : 'This order is already saved.'
   } catch(error) {
     if (session) orderStatus.textContent=error.message

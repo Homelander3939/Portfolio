@@ -8,18 +8,18 @@ The traffic report counts browser page views and first-party browser IDs by UTC 
 
 ## Hosted workspace
 
-**Dashboard** combines traffic with the latest published stories and unpublished drafts. **Analytics** includes the full date range, hourly detail for a single UTC day, a downloadable daily CSV and article counts across both languages. Views from the same browser on the same page within six seconds count once.
+**Dashboard** combines traffic with the latest published stories and unpublished drafts. **Analytics** includes the full date range, hourly detail for a single UTC day, a downloadable daily CSV and article counts across all languages. Views from the same browser on the same page within six seconds count once.
 
 **Articles** lets you search by title, tag or slug, filter by language or status, and order by edits or views. Preview the active language while writing. Save the draft before publishing. If the draft changes elsewhere, the hosted editor requires a fresh review.
 
-**Site copy** reads the bilingual catalogue in `site-copy.json`. Use the section list or search both languages, then review the before and after text before publishing. Edits remain in this tab until published or discarded. Links and text can change. Structural IDs, case study routes and the number of projects, jobs and credentials stay in version control. Blog article bodies have their own editor. Publishing site copy builds public HTML, structured data, feeds and plain-text profiles. Regenerate PDF and share artwork separately with `npm run build` and check their layout before committing them.
+**Site copy** reads the English, Georgian and Ukrainian catalogue in `site-copy.json`. Use the section list or search all languages, then review the before and after text before publishing. Edits remain in this tab until published or discarded. Links and text can change. Structural IDs, case study routes and the number of projects, jobs and credentials stay in version control. Blog article bodies have their own editor. Publishing site copy builds public HTML, structured data, feeds and plain-text profiles. Regenerate PDF and share artwork separately with `npm run build` and check their layout before committing them.
 
 **API keys & guide** generates instructions for the selected permission without including any secret. Give each agent a separate token and revoke it when no longer needed.
 
 ## Publishing from this computer
 
 1. Double-click **Open Blog Editor.cmd** in the Portfolio folder or run `npm run blog:admin`. On a fresh checkout run `npm ci` first.
-2. Create a new article or open a published article for editing. Choose a stable URL slug and a section. Add an English version, a Georgian version, or both.
+2. Create a new article or open a published article for editing. Choose a stable URL slug and a section. Add any combination of English (`en`), Georgian (`ka`) and Ukrainian (`uk`).
 3. Write a short search description, relevant topic tags and alternative text for the cover in each language. Upload a JPG, PNG or WebP under 8 MB or choose an existing portfolio image. Use Markdown paragraphs, links, lists and `##` headings. To link to a portfolio page from an article, use a relative site reference like `[SmartBookly]({{site}}work/smartbookly/)`.
 4. Save a local draft and preview it. **Publish saved draft** pushes the article, cover and regenerated pages to `main` using the existing GitHub credentials. Oracle automatically deploys the production commit, and GitHub Actions refreshes the preview.
 
@@ -48,4 +48,4 @@ Each publish updates the latest three posts shown on each homepage, the blog ind
 
 The production host is [ananiadevsurashvili.com](https://ananiadevsurashvili.com/). The [GitHub Pages preview](https://homelander3939.github.io/Portfolio/) uses production canonical URLs and is tagged `noindex`. Its admin URL opens the production editor. Use `https://ananiadevsurashvili.com/portfolio-api/` for new integrations. The original API address remains available for existing agents.
 
-Oracle’s `portfolio-site-sync.timer` checks `main` and atomically switches to the newest verified public snapshot. The deployed commit is available at [portfolio-revision.txt](https://ananiadevsurashvili.com/portfolio-revision.txt). Production DNS covers the apex and `www`, with redirect handling in the portfolio nginx site. The production [sitemap](https://ananiadevsurashvili.com/sitemap.xml) includes English and Georgian alternates. The [crawler policy](https://ananiadevsurashvili.com/robots.txt) leaves public pages available to search and AI crawlers. The [LLM index](https://ananiadevsurashvili.com/llms.txt) points to canonical pages and the expanded bilingual text.
+Oracle’s `portfolio-site-sync.timer` checks `main` and atomically switches to the newest verified public snapshot. The deployed commit is available at [portfolio-revision.txt](https://ananiadevsurashvili.com/portfolio-revision.txt). Cloudflare serves the edge certificate for the apex and `www` and uses Full (strict) TLS to validate Oracle’s Let’s Encrypt certificate. The production [sitemap](https://ananiadevsurashvili.com/sitemap.xml) includes English, Georgian and Ukrainian alternates. The [crawler policy](https://ananiadevsurashvili.com/robots.txt) makes public pages available to search and AI crawlers. The [LLM index](https://ananiadevsurashvili.com/llms.txt) points to canonical pages and the expanded multilingual text.

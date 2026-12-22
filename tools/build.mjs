@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { base, profile } from './content.mjs'
+import { localePath, locales } from './locales.mjs'
 import { blogRoute, escapeHtml, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown } from './blog-content.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -22,10 +23,8 @@ function write(path, body) {
   writeFileSync(root + path, body.replace(/^[ \t]+$/gm,'').trim() + '\n')
 }
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
-const route = (lang, project) => (lang === 'ka' ? 'ka/' : '') + (project ? 'work/' + project.slug + '/' : '')
+const route = (lang, project) => localePath(lang) + (project ? 'work/' + project.slug + '/' : '')
 const cvFile = lang => `Anania-Devsurashvili-CV-${lang.toUpperCase()}.pdf`
-const other = lang => lang === 'ka' ? 'en' : 'ka'
-const locale = lang => lang === 'ka' ? 'ka_GE' : 'en_US'
 const absolute = (lang, project) => base + route(lang, project)
 
 const icons = {
@@ -114,7 +113,7 @@ function schema(p, project, title, description, image, blog) {
     name:p.consulting[key].title,description:p.consulting[key].description
   }))
   return JSON.stringify({'@context':'https://schema.org','@graph':[
-    {'@type':'WebSite','@id':base+'#website',url:base,name:'Anania Devsurashvili',inLanguage:['en','ka']}, webpage, person, navigation, ...services
+    {'@type':'WebSite','@id':base+'#website',url:base,name:'Anania Devsurashvili',inLanguage:languages}, webpage, person, navigation, ...services
   ]},null,2).replaceAll('<','\\u003c')
 }
 
@@ -136,8 +135,8 @@ function page(p, project, body, blog) {
   const equivalent = l=>blog ? blogRoute(l,post && post[l]?post.slug:undefined) : route(l,project)
   const defaultLanguage = equivalents.includes('en')?'en':equivalents[0]
   const nav = [
-    ['home',p.labels.home], ['about',p.labels.about],
-    ['journey',p.labels.experience], ['projects',p.labels.projects]
+    ['home',p.labels.home], ['projects',p.labels.projects],
+    ['about',p.labels.about], ['journey',p.labels.experience]
   ]
   return `<!doctype html>
 <html lang="${lang}">
@@ -162,8 +161,8 @@ function page(p, project, body, blog) {
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
-  <meta property="og:locale" content="${locale(lang)}">
-  ${equivalents.includes(other(lang))?`<meta property="og:locale:alternate" content="${locale(other(lang))}">`:''}
+  <meta property="og:locale" content="${locales[lang].region}">
+  ${equivalents.filter(code=>code!==lang).map(code=>`<meta property="og:locale:alternate" content="${locales[code].region}">`).join('\n  ')}
   <meta property="og:image" content="${image}">
   <meta property="og:image:type" content="${image.endsWith('.webp')?'image/webp':'image/jpeg'}">
   ${!image.endsWith('.webp')?'<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">':''}
@@ -177,7 +176,7 @@ function page(p, project, body, blog) {
   <meta name="twitter:image" content="${image}">
   <meta name="twitter:image:alt" content="${escape(alt)}">
   <link rel="icon" href="${prefix}assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="${prefix}assets/fonts/${t('space-grotesk','noto-sans-georgian')}.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${prefix}assets/fonts/${t('space-grotesk','noto-sans-georgian','geist')}.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">
   <script type="application/ld+json">${schema(p,project,title,description,image,blog)}</script>
@@ -194,8 +193,8 @@ function page(p, project, body, blog) {
         <a href="#contact">${escape(p.labels.contact)}</a>
       </nav>
       <div class="tools">
-        <div class="lang" role="group" aria-label="${escape(p.labels.language)}">${languages.map(l=>l===lang?`<span aria-current="true" title="${l==='ka'?'ქართული':'English'}">${l.toUpperCase()}</span>`:`<a href="${prefix}${equivalent(l)}" lang="${l}" hreflang="${l}" title="${l==='ka'?'ქართული':'English'}" aria-label="${l==='ka'?'KA — ქართული':'EN — English'}">${l.toUpperCase()}</a>`).join('')}</div>
-        <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="${t('Light mode','ღია რეჟიმი')}" data-light="${t('Switch to light mode','ღია რეჟიმზე გადასვლა')}" data-dark="${t('Switch to dark mode','მუქ რეჟიმზე გადასვლა')}" hidden>${icon('sun')}${icon('moon')}</button>
+        <div class="lang" role="group" aria-label="${escape(p.labels.language)}">${languages.map(l=>l===lang?`<span aria-current="true" title="${locales[l].name}">${l.toUpperCase()}</span>`:`<a href="${prefix}${equivalent(l)}" lang="${l}" hreflang="${l}" title="${locales[l].name}" aria-label="${l.toUpperCase()} — ${locales[l].name}">${l.toUpperCase()}</a>`).join('')}</div>
+        <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="${t('Light mode','ღია რეჟიმი','Світла тема')}" data-light="${t('Switch to light mode','ღია რეჟიმზე გადასვლა','Увімкнути світлу тему')}" data-dark="${t('Switch to dark mode','მუქ რეჟიმზე გადასვლა','Увімкнути темну тему')}" hidden>${icon('sun')}${icon('moon')}</button>
         <button class="menu" aria-label="${escape(p.labels.menu)}" aria-expanded="false" aria-controls="nav" hidden>${icon('menu')}${icon('close')}</button>
       </div>
     </div>
@@ -212,7 +211,7 @@ function page(p, project, body, blog) {
         <div class="reach">
           <a class="contact-linkedin" href="${escape(p.linkedInMessage)}" target="_blank" rel="noopener">${icon('linkedIn')}<strong>${escape(p.labels.messageLinkedIn)}</strong>${icon('upRight')}</a>
           <div class="contact-email">
-            <a class="email" href="mailto:${p.email}">${p.email}</a>
+            <!--email_off--><a class="email" href="mailto:${escape(p.email)}">${escape(p.email)}</a><!--/email_off-->
             <button class="button" hidden data-copied="${escape(p.labels.copied)}" data-selected="${escape(p.labels.selected)}" data-copy="${p.email}">${icon('copy')}<span aria-live="polite">${escape(p.labels.copyEmail)}</span></button>
           </div>
           <a class="contact-profile" href="${escape(p.linkedIn)}" target="_blank" rel="noopener">${escape(p.labels.profileLink)} ${icon('upRight')}</a>
@@ -276,12 +275,6 @@ function home(p,prefix) {
         ${artwork(p,prefix)}
       </div>
     </section>
-    ${about(p)}
-    <section id="journey" class="section wrap">
-      <div class="section-top">${heading(p.labels.workExperience)}${cvLink(p,prefix)}</div>
-      <div class="timeline">${jobs.slice(0,4).map(job).join('\n      ')}</div>
-      <details><summary>${escape(p.labels.earlierRoles)}</summary>${jobs.slice(4).map(job).join('')}</details>
-    </section>
     <section id="projects" class="section wrap" aria-labelledby="work-title">
       <div class="section-top">
         <div id="work-title">${heading(p.labels.projects)}</div>
@@ -302,6 +295,12 @@ function home(p,prefix) {
           </div>
         </article>`).join('\n        ')}
       </div>
+    </section>
+    ${about(p)}
+    <section id="journey" class="section wrap">
+      <div class="section-top">${heading(p.labels.workExperience)}${cvLink(p,prefix)}</div>
+      <div class="timeline">${jobs.slice(0,4).map(job).join('\n      ')}</div>
+      <details><summary>${escape(p.labels.earlierRoles)}</summary>${jobs.slice(4).map(job).join('')}</details>
     </section>
     ${latestPosts(p,prefix)}
   `
@@ -496,7 +495,7 @@ const profiles = languages.map(profile)
 const urls = []
 for (const p of profiles) {
   // Keep previously shared links useful while retiring their case studies.
-  for (const [slug, anchor] of [['betsson','betsson'],['anania-tv','projects']]) {
+  for (const [slug, anchor] of p.lang==='uk'?[]:[['betsson','betsson'],['anania-tv','projects']]) {
     const home = absolute(p.lang)
     write(route(p.lang)+'work/'+slug+'/index.html', `<!doctype html>
 <html lang="${p.lang}"><head>
@@ -537,8 +536,9 @@ write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map(url=>{
   const entry = posts.find(post=>languages.some(lang=>url===base+blogRoute(lang,post.slug)))
-  const path = url.slice(base.length).replace(/^ka\//,'')
-  const alternatives = [['en',base+path],['ka',base+'ka/'+path]].filter(([,href])=>sitemapUrls.has(href))
+  const local = url.slice(base.length)
+  const path = local.replace(/^[a-z]{2}\//,'')
+  const alternatives = languages.map(lang=>[lang,base+localePath(lang)+path]).filter(([,href])=>sitemapUrls.has(href))
   const hrefLang = [...alternatives,['x-default',alternatives[0][1]]]
   return `  <url><loc>${escapeHtml(url)}</loc>${entry?`<lastmod>${entry.updated}</lastmod>`:''}${hrefLang.map(([lang,href])=>
     `<xhtml:link rel="alternate" hreflang="${lang}" href="${escapeHtml(href)}" />`).join('')}</url>`
@@ -550,7 +550,7 @@ Disallow: /admin/
 Disallow: /portfolio-api/
 
 Sitemap: ${base}sitemap.xml`)
-write('admin/config.js','globalThis.portfolioAdmin = '+JSON.stringify({api:apiBase,site:base})+';')
+write('admin/config.js','globalThis.portfolioAdmin = '+JSON.stringify({api:apiBase,site:base,locales})+';')
 
 
 const sections = (p,full) => `# ${p.name}
@@ -616,5 +616,6 @@ write('llms.txt',sections(profiles[0],false)+`
 ## More
 
 - [ქართული ვერსია — ანანია დევსურაშვილი](${absolute('ka')})
-- [Full profile in English and Georgian](${base}llms-full.txt)`)
+- [Українська версія — Ананія Девсурашвілі](${absolute('uk')})
+- [Full profile in English, Georgian and Ukrainian](${base}llms-full.txt)`)
 write('llms-full.txt', profiles.map(p=>sections(p,true)).join('\n'))

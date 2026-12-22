@@ -13,6 +13,6 @@ export const email = 'ananiadevsurashvili@gmail.com'
 const copy = loadCopy()
 export function profile(lang) {
   const fields = copy[lang]
-  const t = (en, ka) => lang === 'ka' ? ka : en
+  const t = (en, ka, uk) => ({en,ka,uk})[lang]
   return { ...fields, lang, t, name:fields.first+' '+fields.last, summary:fields.intro+' '+fields.summaryNote }
 }

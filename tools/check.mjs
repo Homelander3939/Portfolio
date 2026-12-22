@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { base, profile } from './content.mjs'
-import { blogRoute, loadBlogOrder, loadPosts, orderBlogPosts } from './blog-content.mjs'
+import { articleLanguages, blogRoute, loadBlogOrder, loadPosts, orderBlogPosts } from './blog-content.mjs'
+import { languages, localePath } from './locales.mjs'
 
 const root = new URL('../', import.meta.url)
 const pages = [...readFileSync(new URL('sitemap.xml',root),'utf8').matchAll(/<loc>(.+?)<\/loc>/g)].map(m=>m[1])
@@ -15,7 +16,7 @@ const toFile = url => {
 }
 const blogPosts=loadPosts(fileURLToPath(root))
 const displayOrder=orderBlogPosts(blogPosts,loadBlogOrder(fileURLToPath(root)))
-assert.equal(new Set(pages).size,2*(profile('en').projects.length+2)+blogPosts.reduce((total,post)=>total+Number(Boolean(post.en))+Number(Boolean(post.ka)),0))
+assert.equal(new Set(pages).size,languages.length*(profile('en').projects.length+2)+blogPosts.reduce((total,post)=>total+articleLanguages(post).length,0))
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--disable-gpu']})
 const errors=[]
 try {
@@ -36,8 +37,8 @@ try {
     const page=await context.newPage()
     page.on('pageerror',e=>errors.push(String(e)))
     for(const url of pages) {
-      const lang=url.startsWith(base+'ka/')?'ka':'en'
-      const isHome=url===base || url===base+'ka/'
+      const lang=languages.find(code=>code!=='en'&&url.startsWith(base+localePath(code)))||'en'
+      const isHome=url===base+localePath(lang)
       const post=blogPosts.find(post=>url===base+blogRoute(lang,post.slug))
       const isBlog=url===base+blogRoute(lang)
       await page.goto(url)
@@ -58,7 +59,7 @@ try {
         assert.equal(await link.getAttribute('target'),'_blank',url)
         assert.match(await link.getAttribute('rel'),/\bnoopener\b/,url)
       }
-      assert.equal(data.alternate.length,post && !(post.en && post.ka)?2:3)
+      assert.equal(data.alternate.length,(post?articleLanguages(post).length:languages.length)+1)
       assert(data.alternate.every(link=>pages.includes(link)))
       assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':post?'BlogPosting':isBlog?'CollectionPage':'Article'))
       if(post) {
@@ -68,14 +69,16 @@ try {
       if(isHome){
         const copy=profile(lang)
         const mainSections=await page.locator('main > section').evaluateAll(sections=>sections.map(section=>section.id))
-        assert.deepEqual(mainSections,['home','about','journey','projects',...(displayOrder.some(post=>post[lang])?['latest']:[])])
+        assert.deepEqual(mainSections,['home','projects','about','journey',...(displayOrder.some(post=>post[lang])?['latest']:[])])
         assert.deepEqual(await page.locator('#nav a[href^="#"]').evaluateAll(links=>links.map(link=>link.hash)),
-          ['#home','#about','#journey','#projects','#contact'])
+          ['#home','#projects','#about','#journey','#contact'])
         assert.equal(await page.locator('#teaching-title').innerText(),copy.jobs.find(job=>job.id==='alte').role)
         assert.equal(await page.locator('#about .degree-list li').count(),copy.education.length)
         assert.equal(await page.locator('#about .credential-list li').count(),copy.credentials.length)
         assert.deepEqual(await page.locator('#skills-title + dl dd').allTextContents(),[...copy.skills.map(skill=>skill.detail),copy.languages])
         assert.deepEqual(await page.locator('#consulting h4').allTextContents(),[copy.consulting.ai.title,copy.consulting.management.title])
+        assert.deepEqual(await page.locator('.consulting-services section').evaluateAll(services=>services.map(service=>service.querySelectorAll('li').length)),[5,5])
+        assert.deepEqual(await page.locator('.lang > *').allTextContents(),['EN','KA','UK'])
         assert.equal(await page.locator('#consulting a').getAttribute('href'),'#contact')
         assert.equal(await page.locator('.lead .primary').getAttribute('href'),'#consulting')
         assert.equal(data.cards,6)
@@ -140,12 +143,15 @@ try {
         const light=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
         for(const v of light.violations) errors.push({url,theme:'light',rule:v.id,nodes:v.nodes.map(n=>n.target)})
         if(isHome && lang==='en'){
-          await page.locator('.lang a').click()
+          await page.locator('.lang a[lang="ka"]').click()
           await page.waitForURL(base+'ka/')
           assert.equal(await theme.getAttribute('aria-checked'),'true')
           await page.reload()
           assert.equal(await theme.getAttribute('aria-checked'),'true')
-          await page.locator('.lang a').click()
+          await page.locator('.lang a[lang="uk"]').click()
+          await page.waitForURL(base+'uk/')
+          assert.equal(await theme.getAttribute('aria-checked'),'true')
+          await page.locator('.lang a[lang="en"]').click()
           await page.waitForURL(base)
           assert.equal(await theme.getAttribute('aria-checked'),'true')
         }

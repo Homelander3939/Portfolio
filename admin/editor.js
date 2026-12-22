@@ -135,7 +135,7 @@ $('#delete-from-editor').onclick=()=>{
   confirmDeletion({
     ...post,
     status:source==='published'?'Published':'Draft',
-    title:(selected[lang]||selected.en||selected.ka).title,
+    title:(selected[lang]||Object.keys(portfolioAdmin.locales).map(code=>selected[code]).find(Boolean))?.title||selected.slug,
     titles:{},
     updated:selected.updated
   })
@@ -187,13 +187,13 @@ function updateEdition(edition) {
   const {body,title,description,alt}=values(edition)
   const words=body?body.split(/\s+/).length:0
   edition.querySelector('.reading').textContent=`${words} words · ${Math.ceil(words/210)} min read · ${description.length}/220 description characters`
-  edition.querySelector('.snippet small').textContent=site+(edition.lang==='ka'?'ka/':'')+'blog/'+(fields.slug.value||'…')+'/'
+  edition.querySelector('.snippet small').textContent=site+portfolioAdmin.locales[edition.lang].prefix+'blog/'+(fields.slug.value||'…')+'/'
   edition.querySelector('.snippet strong').textContent=title||'Article title'
   edition.querySelector('.snippet p').textContent=description||'Your search description will appear here.'
   const problems=[title.length<3&&'title (3+ characters)',description.length<20&&'description (20+)',alt.length<4&&'image description (4+)',body.length<60&&'body (60+)'].filter(Boolean)
   edition.querySelector('.checks').textContent=problems.length?'Still needed for this language — '+problems.join(', '):'✓ Title, description, image text and body meet the length requirements.'
 }
-for(const code of ['en','ka']){
+for(const code of Object.keys(portfolioAdmin.locales)){
   const edition=$('#edition').content.firstElementChild.cloneNode(true)
   edition.lang=code
   const body=edition.querySelector('[data-field=body]')
@@ -246,9 +246,9 @@ async function fill(post={},mode,initial){
   }
   writing=false
   $('#new').lastChild.textContent='New article'
-  changeLang(initial||(post.ka&&!post.en?'ka':'en'))
+  changeLang(initial||Object.keys(editions).find(code=>post[code])||'en')
   $('#article-title').textContent=mode==='published'?'Edit article':mode==='draft'?'Edit draft':'New article'
-  notice.textContent=mode==='published'?'Published · Save your changes as a draft to review them.':mode==='draft'?'Saved draft · Only visible to you and authorized agents.':'Write in English, Georgian or both. Leave an unused language blank.'
+  notice.textContent=mode==='published'?'Published · Save your changes as a draft to review them.':mode==='draft'?'Saved draft · Only visible to you and authorized agents.':'Write in English, Georgian, Ukrainian or any combination. Leave unused languages blank.'
   $('#publish').disabled=busy||mode!=='draft'
   $('#delete-from-editor').hidden=!mode
   await updateCover()
@@ -294,7 +294,7 @@ form.onsubmit=event=>{
       const record=values(edition)
       if(Object.values(record).some(Boolean))input[key]=record
     }
-    if(!input.en&&!input.ka)throw Error('Add at least one language.')
+    if(!Object.keys(editions).some(code=>input[code]))throw Error('Add at least one language.')
     const file=fields.file.files[0]
     if(file?.size>8388608)throw Error('Use an image up to 8 MB.')
     if(file)input.image={base64:await new Promise((resolve,reject)=>{

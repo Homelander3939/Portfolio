@@ -1,7 +1,6 @@
 // Progressive enhancements. All navigation, language links and work are in the HTML.
 const nav = document.querySelector('#nav')
 const menu = document.querySelector('.menu')
-const language = document.documentElement.lang
 const themeSwitch = document.querySelector('.theme-switch')
 const browserThemeColor = document.querySelector('meta[name="theme-color"]')
 function applyTheme(light) {
@@ -51,7 +50,6 @@ if (location.protocol === 'file:') {
     if (link.protocol === 'file:' && link.pathname.endsWith('/')) link.pathname += 'index.html'
   }
 }
-const ka = language === 'ka'
 const mobile = matchMedia('(max-width: 850px)')
 function showMenu(open) {
   menu.setAttribute('aria-expanded', String(open))
@@ -129,11 +127,14 @@ if (filters) {
     queued = true
   }, {passive:true})
   highlight()
-  const switcher = document.querySelector('.lang a')
-  switcher.addEventListener('click', () => {
-    const section = document.querySelector('#contact').getBoundingClientRect().top < innerHeight / 2 ? '#contact' : nav.querySelector('[aria-current]').hash
-    switcher.hash = section === '#home' ? '' : section
-  })
+  for (const switcher of document.querySelectorAll('.lang a')) {
+    switcher.addEventListener('click', () => {
+      const current = nav.querySelector('[aria-current]').hash
+      const hash = location.hash
+      const onConsulting = current === '#about' && /^#consulting(?:-ai|-management)?$/.test(hash)
+      switcher.hash = current === '#home' ? '' : onConsulting ? hash : current
+    })
+  }
 }
 
 const copy = document.querySelector('[data-copy]')

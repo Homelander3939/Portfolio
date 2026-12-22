@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { base, email } from './content.mjs'
 import { blogOrderSchema, languages, renderMarkdown, slugField } from './blog-content.mjs'
+import { localePath } from './locales.mjs'
 import { articleSummary, dataDir, deleteDraft, deletePublishedArticle, DraftError, draftImage, drafts, getDraft, imageChoices, previewDraft, publishBlogOrder, publishCopy, publishDraft, publishedBlogOrder, publishedCopy, publishedPosts, root, saveDraft, urlsFor } from './blog-editor.mjs'
 import { digest, newToken, verifyPassword } from './portfolio-auth.mjs'
 import { traffic } from './portfolio-traffic.mjs'
@@ -194,7 +195,7 @@ const server = createServer(async(req,res)=>{
       }
       if (owner && route==='/render' && method==='POST') {
         const {body,lang} = z.object({body:z.string().max(50000),lang:z.enum(languages)}).parse(await unpack(req))
-        return send(200,{html:renderMarkdown(body.replaceAll('{{site}}',base+(lang==='ka'?'ka/':'')))})
+        return send(200,{html:renderMarkdown(body.replaceAll('{{site}}',base+localePath(lang)))})
       }
       if (route==='/draft' && (method==='POST'||method==='PATCH')) {
         const input = await unpack(req,12_400_000)

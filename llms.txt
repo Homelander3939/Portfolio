@@ -38,14 +38,18 @@ I help teams make decisions sooner and get software out the door. When a release
 
 I work with companies on defined projects, from a focused assessment to hands-on implementation with their teams.
 
-- [AI transformation and automation](https://ananiadevsurashvili.com/#consulting-ai) — Identify where AI can save time or improve a service, then test it on real work.
-  - Workflow assessment and use-case prioritization
-  - AI assistants, agents and workflow automation pilots
-  - Human review, success measures and team training
-- [Management transformation and Agile delivery](https://ananiadevsurashvili.com/#consulting-management) — Help leaders organize how technology work is prioritized, staffed and delivered.
-  - Agile department design and operating model review
-  - IT project management office (PMO) assessment and restructuring
-  - Team coaching, delivery metrics and Jira reporting
+- [AI transformation and automation](https://ananiadevsurashvili.com/#consulting-ai) — Find a workflow worth improving, test an AI solution with the people who do the work, and measure what changes.
+  - Audit repetitive work and prioritize AI use cases by value, effort and risk.
+  - Prototype assistants and agents for tasks such as finding records, drafting content or assigning follow-ups.
+  - Connect tools across the workflow, from booking and CRM to multilingual publishing.
+  - Define review checkpoints for accuracy, translations and decisions that need human approval.
+  - Compare the pilot with the current process, document how it works and train the team that will run it.
+- [Management transformation and Agile delivery](https://ananiadevsurashvili.com/#consulting-management) — Clarify who makes decisions, how teams plan and coordinate work, and where delivery gets stuck.
+  - Review how Agile departments are organized and clarify team responsibilities and decision rights.
+  - Assess or restructure the IT project management office (PMO), including intake, prioritization and reporting.
+  - Coach Scrum and Kanban teams on planning, retrospectives and handling dependencies across teams.
+  - Configure Jira workflows and dashboards to make cycle time, work in progress and bottlenecks visible.
+  - Help leaders turn findings into a phased change plan and agree how to measure progress.
 
 
 ## Projects
@@ -65,4 +69,5 @@ I work with companies on defined projects, from a focused assessment to hands-on
 ## More
 
 - [ქართული ვერსია — ანანია დევსურაშვილი](https://ananiadevsurashvili.com/ka/)
-- [Full profile in English and Georgian](https://ananiadevsurashvili.com/llms-full.txt)
+- [Українська версія — Ананія Девсурашвілі](https://ananiadevsurashvili.com/uk/)
+- [Full profile in English, Georgian and Ukrainian](https://ananiadevsurashvili.com/llms-full.txt)

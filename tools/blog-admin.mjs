@@ -3,7 +3,7 @@ import { execFile } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { mkdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { imageField, slugField } from './blog-content.mjs'
+import { articleTitle, imageField, slugField } from './blog-content.mjs'
 import { base } from './content.mjs'
 import { draftImage, drafts, getDraft, imageChoices, inbox, previewDraft, publishDraft, publishedPosts, root, saveDraft, urlsFor } from './blog-editor.mjs'
 
@@ -14,7 +14,8 @@ const key = randomBytes(24).toString('hex')
 const routes = new Map([
   ['/', ['tools/editor/index.html','text/html; charset=utf-8']],
   ['/editor.css',['tools/editor/editor.css','text/css; charset=utf-8']],
-  ['/editor.js',['tools/editor/editor.js','text/javascript; charset=utf-8']]
+  ['/editor.js',['tools/editor/editor.js','text/javascript; charset=utf-8']],
+  ['/locales.mjs',['tools/locales.mjs','text/javascript; charset=utf-8']]
 ])
 
 function cookieValid(req) {
@@ -59,7 +60,7 @@ const server = createServer(async (req,res)=>{
     }
     if (req.method==='GET' && url.pathname==='/api/state') return send(200,{
       drafts:await drafts(),published:(await publishedPosts()).map(post=>({
-        slug:post.slug,title:(post.en||post.ka).title,urls:urlsFor(post)
+        slug:post.slug,title:articleTitle(post),urls:urlsFor(post)
       })),imageChoices,inbox,base
     })
     if (req.method==='GET' && url.pathname==='/api/post') {

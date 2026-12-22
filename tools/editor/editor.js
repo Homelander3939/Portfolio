@@ -1,3 +1,5 @@
+import { locales } from './locales.mjs'
+
 const form = document.querySelector('#editor')
 const fields = form.elements
 const notice = document.querySelector('#notice')
@@ -8,9 +10,9 @@ let publishedVersion
 let savedSlug
 let dirty = false
 
-for (const [lang,label] of [['en','English'],['ka','Georgian · ქართული']]) {
+for (const [lang,{name}] of Object.entries(locales)) {
   const edition = document.querySelector('#edition').content.firstElementChild.cloneNode(true)
-  edition.querySelector('summary').textContent = label
+  edition.querySelector('summary').textContent = name
   edition.open = lang==='en'
   edition.querySelector('.body-input').lang = lang
   editions[lang] = [...edition.querySelectorAll('[data-field]')]
@@ -150,8 +152,7 @@ async function showPreview(lang) {
   preview.scrollIntoView()
 }
 
-document.querySelector('#preview-en').onclick = ()=>run(()=>showPreview('en'))
-document.querySelector('#preview-ka').onclick = ()=>run(()=>showPreview('ka'))
+for(const lang of Object.keys(locales)) document.querySelector('#preview-'+lang).onclick = ()=>run(()=>showPreview(lang))
 document.querySelector('#publish').onclick = ()=>run(async()=>{
   if (!savedSlug || dirty) throw Error('Save the draft before publishing.')
   if (!confirm('Publish “'+savedSlug+'” to production?')) return

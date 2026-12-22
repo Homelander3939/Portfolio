@@ -2,14 +2,15 @@ import { chromium } from 'playwright'
 import { fileURLToPath } from 'node:url'
 import { base, profile } from './content.mjs'
 import { escapeHtml } from './blog-content.mjs'
+import { languages as siteLanguages, localePath } from './locales.mjs'
 
 const out = fileURLToPath(new URL('../assets/', import.meta.url))
 const browser = await chromium.launch({args:['--disable-gpu'],channel:process.env.BROWSER_CHANNEL || 'chrome'})
 try {
   const page = await browser.newPage({viewport:{width:1200,height:630},reducedMotion:'reduce'})
-  for (const lang of ['en','ka']) {
+  for (const lang of siteLanguages) {
     const p = profile(lang)
-    await page.goto(new URL(lang === 'ka' ? '../ka/index.html' : '../index.html', import.meta.url).href)
+    await page.goto(new URL('../'+localePath(lang)+'index.html', import.meta.url).href)
     await page.addStyleTag({content:`
       :root{--wrap:1060px}
       .mast,.section,footer,.hero .actions,.hero .social,.hero .local,.hero .status{display:none}
@@ -23,7 +24,7 @@ try {
     await page.evaluate(()=>document.fonts.ready)
     await page.screenshot({path:out+'share-'+lang+'.jpg',quality:92})
     for (const project of p.projects) {
-      await page.goto(new URL(`../${lang==='ka'?'ka/':''}work/${project.slug}/index.html`,import.meta.url).href)
+      await page.goto(new URL(`../${localePath(lang)}work/${project.slug}/index.html`,import.meta.url).href)
       await page.addStyleTag({content:`
         .mast,footer,.back,.story,.walkthrough,.next,.study-head .button,.preview-links{display:none}
         .study{padding:0;width:1100px}
@@ -50,29 +51,29 @@ try {
 } finally {await browser.close()}
 
 function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,trainingList,intro,jobs,education,projects,languages,skills}) {
-  const home = base+(lang==='ka'?'ka/':'')
+  const home = base+localePath(lang)
   const plain = escapeHtml
   const position = job => `<div class="position-cv"><div><strong>${plain(job.company)}</strong> · ${plain(job.role)}</div><time>${plain(job.date)}</time></div><p>${plain(job.text)}</p>`
   return `<article>
     <header>
       <h1>${plain(name)}</h1>
       <p class="cv-roles">${plain(role)} · ${plain(coach)} · ${plain(interest)}</p>
-      <p>${plain(city)} · ${t('Remote, European hours','დისტანციურად, ევროპის დროით')}</p>
-      <p><a href="mailto:${plain(email)}">${plain(email)}</a> &nbsp; / &nbsp; <a href="${plain(linkedIn)}" target="_blank" rel="noopener">LinkedIn</a> &nbsp; / &nbsp; <a href="${home}">${t('Portfolio','პორტფოლიო')}</a></p>
+      <p>${plain(city)} · ${t('Remote, European hours','დისტანციურად, ევროპის დროით','Віддалено, за європейським часом')}</p>
+      <p><a href="mailto:${plain(email)}">${plain(email)}</a> &nbsp; / &nbsp; <a href="${plain(linkedIn)}" target="_blank" rel="noopener">LinkedIn</a> &nbsp; / &nbsp; <a href="${home}">${t('Portfolio','პორტფოლიო','Портфоліо')}</a></p>
     </header>
-    <p class="cv-summary">${plain(intro)} ${t('I help product and engineering teams spot delivery bottlenecks and improve how they plan and release software.','პროდუქტისა და საინჟინრო გუნდებს ვეხმარები დაბრკოლებების აღმოჩენასა და პროგრამული უზრუნველყოფის დაგეგმვისა და გამოშვების გაუმჯობესებაში.')}</p>
-    <h2>${t('Work experience','სამუშაო გამოცდილება')}</h2>
+    <p class="cv-summary">${plain(intro)} ${t('I help product and engineering teams spot delivery bottlenecks and improve how they plan and release software.','პროდუქტისა და საინჟინრო გუნდებს ვეხმარები დაბრკოლებების აღმოჩენასა და პროგრამული უზრუნველყოფის დაგეგმვისა და გამოშვების გაუმჯობესებაში.','Допомагаю продуктовим та інженерним командам виявляти затримки й покращувати планування та випуск програмного забезпечення.')}</p>
+    <h2>${t('Work experience','სამუშაო გამოცდილება','Досвід роботи')}</h2>
     ${jobs.slice(0,3).map(position).join('')}
-    <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები')}</strong> · ${jobs.slice(3).map(job=>plain(job.company+' ('+job.role+', '+(job.date.match(/\d{4}/g)||[job.date]).join('–')+')')).join(' · ')}</p>
-    <h2>${t('Education','განათლება')}</h2>
+    <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები','Попередні посади')}</strong> · ${jobs.slice(3).map(job=>plain(job.company+' ('+job.role+', '+(job.date.match(/\d{4}/g)||[job.date]).join('–')+')')).join(' · ')}</p>
+    <h2>${t('Education','განათლება','Освіта')}</h2>
     ${education.map(([degree,school,date])=>`<div class="cv-degree"><div><strong>${plain(degree)}</strong><br>${plain(school)}</div><time>${plain(date)}</time></div>`).join('')}
-    <h2>${t('Certifications and training','სერტიფიკატები და კურსები')}</h2>
+    <h2>${t('Certifications and training','სერტიფიკატები და კურსები','Сертифікації й навчання')}</h2>
     ${credentials.map(([short,label,issuer])=>`<p><strong>${plain(short)}</strong> · ${plain(label)} · ${plain(issuer)}</p>`).join('')}
-    <p><strong>${t('Additional training','დამატებითი კურსები')}</strong> · ${plain(trainingList)}</p>
-    <h2>${t('Skills and languages','უნარები და ენები')}</h2>
+    <p><strong>${t('Additional training','დამატებითი კურსები','Додаткові курси')}</strong> · ${plain(trainingList)}</p>
+    <h2>${t('Skills and languages','უნარები და ენები','Навички й мови')}</h2>
     ${skills.map(({title,detail})=>`<p><strong>${plain(title)}</strong> · ${plain(detail)}</p>`).join('')}
-    <p><strong>${t('Languages','ენები')}</strong> · ${plain(languages)}</p>
-    <h2>${t('Completed projects','შესრულებული პროექტები')}</h2>
+    <p><strong>${t('Languages','ენები','Мови')}</strong> · ${plain(languages)}</p>
+    <h2>${t('Completed projects','შესრულებული პროექტები','Завершені проєкти')}</h2>
     <p class="cv-projects">${projects.map(project=>`<a href="${home}work/${project.slug}/">${plain(project.name)}</a>`).join(' · ')}</p>
   </article>`
 }

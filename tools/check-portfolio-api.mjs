@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { chromium } from 'playwright'
 import { base, email } from './content.mjs'
+import { languages, localePath, locales } from './locales.mjs'
 import { hashPassword } from './portfolio-auth.mjs'
 
 const root = fileURLToPath(new URL('../',import.meta.url))
@@ -84,7 +85,7 @@ try {
   await request('copy',{token,body:{copy:{...copy,en:{...copy.en,intro:'Conflicting change'}},expected:copy,confirmed:true},expected:400})
 
   // The API fixture uses a private bare repository. Exercise an empty Git tree
-  // and the first bilingual publication with the same scope used by MCP.
+  // and the first publication in all languages with the same scope used by MCP.
   assert.equal((await exec('git',['-C',repo,'remote','get-url','origin'])).stdout.trim().replaceAll('\\','/'),remote.replaceAll('\\','/'))
   for (const entry of (await request('articles',{token})).published) {
     await request('article',{token,method:'DELETE',body:{
@@ -96,9 +97,11 @@ try {
   const example={
     slug:'start-with-the-booking',series:'Product',tags:['Test'],image:{project:'smartbookly'},
     en:{title:'A booking test',description:'A test of first publication on an empty site.',
-      alt:'Calendar view',body:'An article for the publishing test. This paragraph checks the bilingual blog.'},
+      alt:'Calendar view',body:'An article for the publishing test. This paragraph checks the multilingual blog.'},
     ka:{title:'ჯავშნის ტესტი',description:'ცარიელ ბლოგში პირველი სტატიის გამოქვეყნების ტესტი.',
-      alt:'კალენდარი',body:'ეს ჩანაწერი ამოწმებს პირველი სტატიის გამოქვეყნებას ბლოგის ორივე ენობრივ ვერსიაში.'}
+      alt:'კალენდარი',body:'ეს ჩანაწერი ამოწმებს პირველი სტატიის გამოქვეყნებას ბლოგის სამივე ენობრივ ვერსიაში.'},
+    uk:{title:'Тест бронювання',description:'Перевірка першої публікації на порожньому сайті.',
+      alt:'Календар бронювань',body:'Цей матеріал перевіряє першу публікацію українською мовою в блозі портфоліо.'}
   }
   const mimeType='image/jpeg'
   const coverBytes=await readFile(join(repo,'assets/blog/start-with-the-booking.jpg'))
@@ -118,6 +121,7 @@ try {
   const merged=await request('draft',{token:draft.token,method:'PATCH',body:patch})
   assert.equal(merged.image,firstDraft.image)
   assert.deepEqual(merged.ka,example.ka)
+  assert.deepEqual(merged.uk,example.uk)
   assert.deepEqual(merged.en,{...example.en,...patch.en})
   const changed=await request('publish',{token:publisher.token,body:{slug:example.slug,revision:merged.saved,confirmed:true}})
   assert.equal(changed.action,'updated')
@@ -136,7 +140,8 @@ try {
   await request('draft',{token:draft.token,body:{...example,slug:'bad-image',image:{
     base64:jpegDataUri,mimeType:'image/png'
   }},expected:400})
-  for (const [prefix,lang] of [['','en'],['ka/','ka']]) {
+  for (const lang of languages) {
+    const prefix=localePath(lang)
     for (const path of ['index.html','blog/index.html','blog/feed.xml','blog/'+example.slug+'/index.html']) {
       assert((await output(prefix+path)).includes(example[lang].title),prefix+path)
     }
@@ -163,7 +168,7 @@ try {
   })
   await page.route(new URL('admin/**',base).href,route=>{
     const path=new URL(route.request().url()).pathname.split('/admin/')[1]||'index.html'
-    if(path==='config.js') return route.fulfill({contentType:'text/javascript',body:'globalThis.portfolioAdmin='+JSON.stringify({api:'https://api.example.test/',site:base})})
+    if(path==='config.js') return route.fulfill({contentType:'text/javascript',body:'globalThis.portfolioAdmin='+JSON.stringify({api:'https://api.example.test/',site:base,locales})})
     return route.fulfill({path:join(repo,'admin',path)})
   })
   await page.route('https://api.example.test/**',async route=>{
@@ -211,12 +216,12 @@ try {
   await orderDialog.getByRole('button',{name:'Move A booking test up'}).click()
   await orderDialog.getByRole('button',{name:'Publish order'}).click()
   await orderDialog.waitFor({state:'hidden',timeout:15000})
-  await page.getByText('Order saved. Production is deploying both homepages and blog pages.',{exact:true}).waitFor({timeout:15000})
+  await page.getByText('Order saved. Production is deploying the homepages and blog pages.',{exact:true}).waitFor({timeout:15000})
   const custom=await request('article-order',{token})
   assert.equal(custom.custom,true)
   assert.deepEqual(custom.articles.map(article=>article.slug),[example.slug,'where-work-waits'])
   await request('article-order',{token,body:{order:null,revision:orderBefore.revision},expected:400})
-  for (const file of ['index.html','ka/index.html','blog/index.html','ka/blog/index.html']) {
+  for (const file of languages.flatMap(lang=>['index.html','blog/index.html'].map(path=>localePath(lang)+path))) {
     const html=await output(file)
     assert(html.indexOf('/'+example.slug+'/')>=0)
     assert(html.indexOf('/'+example.slug+'/')<html.indexOf('/where-work-waits/'),file)
@@ -224,7 +229,7 @@ try {
   // New articles stay below the arranged ones. Language filtering happens
   // before the homepage limit so each locale shows its own first three.
   for(const slug of ['additional-article','english-only']){
-    const {ka,...english}=example
+    const {ka,uk,...english}=example
     await request('draft',{token:publisher.token,body:{...(slug==='english-only'?english:example),slug,en:{...example.en,title:slug}}})
     await request('publish',{token:publisher.token,body:{slug,confirmed:true}})
   }
@@ -237,7 +242,7 @@ try {
   await orderDialog.getByRole('button',{name:'Use newest first'}).click()
   await orderDialog.getByRole('button',{name:'Publish order'}).click()
   await orderDialog.waitFor({state:'hidden',timeout:15000})
-  await page.getByText('Order saved. Production is deploying both homepages and blog pages.',{exact:true}).waitFor({timeout:15000})
+  await page.getByText('Order saved. Production is deploying the homepages and blog pages.',{exact:true}).waitFor({timeout:15000})
   assert.equal((await request('article-order',{token})).custom,false)
   await page.locator('#query').fill('booking')
   assert.equal(await page.locator('#library .post-name').count(),1)
@@ -247,6 +252,10 @@ try {
   await click('ქართული')
   await click('Preview')
   await page.locator('#preview article[lang=ka]').waitFor()
+  await click('Close preview')
+  await click('Українська')
+  await click('Preview')
+  await page.locator('#preview article[lang=uk]').waitFor()
   await click('Close preview')
   await click('English')
   await page.locator('[lang=en].edition [data-field=title]').fill('The revised article from the test')
@@ -260,7 +269,7 @@ try {
   assert.match(await output('blog/start-with-the-booking/index.html'),/The revised article from the test/)
   const slug='start-with-the-booking'
   const post=await request('article?source=published&slug='+slug,{token})
-  const revised={slug,series:post.series,tags:post.tags,en:{...post.en,title:'Private edits'},ka:post.ka}
+  const revised={slug,series:post.series,tags:post.tags,en:{...post.en,title:'Private edits'},ka:post.ka,uk:post.uk}
   const saved=await request('draft',{token,body:revised})
   const deletePrivate={slug,source:'draft',revision:saved.saved,confirmed:true}
   await request('article',{token:draft.token,method:'DELETE',body:deletePrivate,expected:403})
@@ -292,11 +301,11 @@ try {
   const remaining=await request('articles',{token})
   assert(!remaining.published.some(article=>article.slug===slug))
   assert(!remaining.drafts.some(article=>article.slug===slug))
-  for(const file of ['blog-content/'+slug+'.json','blog/'+slug+'/index.html','ka/blog/'+slug+'/index.html']) {
+  for(const file of ['blog-content/'+slug+'.json',...languages.map(lang=>localePath(lang)+'blog/'+slug+'/index.html')]) {
     await assert.rejects(output(file))
   }
-  for(const file of ['index.html','ka/index.html','sitemap.xml','llms.txt','llms-full.txt','blog/feed.xml','ka/blog/feed.xml',
-    'blog/index.html','ka/blog/index.html','blog/where-work-waits/index.html']) {
+  for(const file of ['sitemap.xml','llms.txt','llms-full.txt',
+    ...languages.flatMap(lang=>['index.html','blog/feed.xml','blog/index.html','blog/where-work-waits/index.html'].map(path=>localePath(lang)+path))]) {
     assert(!(await output(file)).includes('/'+slug+'/'),file+' still links to the deleted article')
   }
   await click('Site copy')
@@ -312,10 +321,12 @@ try {
   assert.match(await output('work/technewslist/index.html'),/A project text update from the browser/)
   await click('Consulting')
   await page.locator('textarea[name="en.consulting.ai.deliverables.0"]').fill('Review one real workflow')
-  await click('Review changes (1)')
+  await page.locator('textarea[name="uk.consulting.ai.deliverables.0"]').fill('Оцінити один робочий процес')
+  await click('Review changes (2)')
   await click('Publish site copy')
   await page.locator('#changes').waitFor({state:'hidden',timeout:15000})
   assert.match(await output('index.html'),/Review one real workflow/)
+  assert.match(await output('uk/index.html'),/Оцінити один робочий процес/)
   assert.match(await output('llms-full.txt'),/Review one real workflow/)
   await click('API keys & guide')
   await page.getByRole('button',{name:'Generate token'}).waitFor()

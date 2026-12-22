@@ -1,7 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/server'
 import { serveStdio } from '@modelcontextprotocol/server/stdio'
 import { z } from 'zod'
-import { draftPatch, editorFields, slugField } from './blog-content.mjs'
+import { articleTitle, draftPatch, editorFields, languages, slugField } from './blog-content.mjs'
 import { productionSite } from './content.mjs'
 import { deleteDraft, drafts, getDraft, imageChoices, inbox, previewDraft, publishDraft, publishedPosts, saveDraft, urlsFor } from './blog-editor.mjs'
 
@@ -35,7 +35,7 @@ serveStdio(()=>{
   const readOnly = {readOnlyHint:true}
   register('portfolio_list_posts','List published articles, private drafts and reusable cover choices. Local mode also returns the image inbox.',
     z.object({}),async()=>remoteToken?request('articles'):({
-      published:(await publishedPosts()).map(post=>({slug:post.slug,title:(post.en||post.ka).title,urls:urlsFor(post)})),
+      published:(await publishedPosts()).map(post=>({slug:post.slug,title:articleTitle(post),urls:urlsFor(post)})),
       drafts:await drafts(),coverChoices:imageChoices,imageInbox:inbox
     }),readOnly)
   register('portfolio_get_post','Read a private draft or a published article to prepare an edit.',
@@ -56,7 +56,7 @@ serveStdio(()=>{
     ({slug,revision})=>remoteToken?request('draft',{slug,revision},undefined,'DELETE'):deleteDraft(slug,revision),
     {destructiveHint:true})
   register('portfolio_preview_draft','Render the saved draft for review before publishing.',
-    z.object({slug:slugField,lang:z.enum(['en','ka'])}),({slug,lang})=>remoteToken?request('preview',{slug,lang}):previewDraft(slug,lang),readOnly)
+    z.object({slug:slugField,lang:z.enum(languages)}),({slug,lang})=>remoteToken?request('preview',{slug,lang}):previewDraft(slug,lang),readOnly)
   register('portfolio_publish_post','Publish the saved draft to main and trigger production deployment. Get the owner’s approval of the article and image. Pass the revision returned by portfolio_preview_draft so a later edit cannot be published by mistake. A pushed commit still needs its production deployment to finish.',
     z.object({slug:slugField,confirmed:z.literal(true),revision:z.iso.datetime().optional()}),
     input=>remoteToken?request('publish',null,input):publishDraft(input.slug,undefined,input.revision),

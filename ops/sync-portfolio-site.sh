@@ -17,9 +17,16 @@ fi
 build=$(mktemp -d "$releases/.build.XXXXXXXX")
 link="$site/.current.$$"
 trap 'rm -rf -- "$build"; rm -f -- "$link"' EXIT
-git -C "$repo" archive "$commit" index.html robots.txt sitemap.xml llms.txt llms-full.txt admin assets blog ka work | tar -x -C "$build"
+paths=(index.html robots.txt sitemap.xml llms.txt llms-full.txt admin assets blog ka work)
+if git -C "$repo" cat-file -e "$commit:uk/index.html"; then
+    paths+=(uk)
+fi
+git -C "$repo" archive "$commit" "${paths[@]}" | tar -x -C "$build"
 grep -Fq '<link rel="canonical" href="https://ananiadevsurashvili.com/">' "$build/index.html"
 grep -Fq '<link rel="canonical" href="https://ananiadevsurashvili.com/ka/">' "$build/ka/index.html"
+if [[ -d "$build/uk" ]]; then
+    grep -Fq '<link rel="canonical" href="https://ananiadevsurashvili.com/uk/">' "$build/uk/index.html"
+fi
 grep -Fxq 'Sitemap: https://ananiadevsurashvili.com/sitemap.xml' "$build/robots.txt"
 grep -Fq '"api":"https://ananiadevsurashvili.com/portfolio-api/"' "$build/admin/config.js"
 printf '%s\n' "$commit" > "$build/portfolio-revision.txt"

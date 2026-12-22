@@ -65,7 +65,7 @@ button.danger-solid:hover{background:#ffc0bb;color:#231313}
 #copy-fields section{overflow-wrap:anywhere}
 #copy-fields .card h2{padding-bottom:12px;border-bottom:1px solid var(--line)}
 .copy-row{display:flex;gap:var(--gap)}
-.copy-row label{flex:1;display:flex;flex-direction:column}
+.copy-row label{flex:1;min-width:0;display:flex;flex-direction:column}
 .copy-row textarea{flex:auto;field-sizing:content;min-height:46px}
 .changed{border-color:var(--hot)}
 #find-copy{width:min(100%,365px)}

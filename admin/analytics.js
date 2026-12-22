@@ -193,9 +193,9 @@ async function renderTraffic() {
   stats.append(metric('Page views',data.views,comparison('views'),'eye',0),metric('Unique visitors',data.visitors,comparison('visitors'),'visitors',1))
   if(deep){
     stats.append(metric('Views per visitor',data.visitors?+(data.views/data.visitors).toFixed(2):0,'Across this period','layers',2),
-      metric('Article views',data.articles.reduce((sum,row)=>sum+row.views,0),'Both languages','book',3))
+      metric('Article views',data.articles.reduce((sum,row)=>sum+row.views,0),'All languages','book',3))
   } else {
-    stats.append(metric('Published articles',state.published.length,state.published.filter(p=>p.titles.en&&p.titles.ka).length+' in both languages','book',2),
+    stats.append(metric('Published articles',state.published.length,state.published.filter(p=>Object.keys(portfolioAdmin.locales).every(code=>p.titles[code])).length+' in all languages','book',2),
       metric('Drafts',state.drafts.length,state.drafts.length?'Awaiting review':'All caught up','write',3))
   }
   const charts=el('div',undefined,'charts')

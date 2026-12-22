@@ -6,7 +6,7 @@ const view = z.object({
   referrer:z.string().max(253).regex(/^[a-z0-9.-]*$/i).default('')
 }).strict()
 const isoDay = value=>value.toISOString().slice(0,10)
-const viewPath = /^\/(?:ka\/)?(?:(?:blog|work)\/(?:[a-z0-9-]+\/)?)?$/
+const viewPath = /^\/(?:(?:ka|uk)\/)?(?:(?:blog|work)\/(?:[a-z0-9-]+\/)?)?$/
 
 export function traffic(db,salt,site) {
   db.exec(`CREATE TABLE IF NOT EXISTS views (
@@ -73,8 +73,9 @@ export function traffic(db,salt,site) {
         }),
         pages:breakdown('path'), sources:breakdown('referrer'), devices:breakdown('device'),
         browsers:breakdown('browser'),
-        languages:breakdown("CASE WHEN path LIKE '/ka/%' THEN 'Georgian' ELSE 'English' END"),
-        articles:breakdown("replace(path,'/ka/blog/','/blog/')","AND (path LIKE '/blog/_%/' OR path LIKE '/ka/blog/_%/')",1000)}
+        languages:breakdown("CASE WHEN path LIKE '/ka/%' THEN 'Georgian' WHEN path LIKE '/uk/%' THEN 'Ukrainian' ELSE 'English' END"),
+        articles:breakdown("CASE WHEN path LIKE '/__/blog/%' THEN substr(path,4) ELSE path END",
+          "AND (path LIKE '/blog/_%/' OR path LIKE '/__/blog/_%/')",1000)}
     },
     retain() {
       db.prepare('DELETE FROM views WHERE occurred<?').run(Math.floor(Date.now()/1000)-366*86400)

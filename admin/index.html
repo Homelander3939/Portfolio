@@ -9,13 +9,13 @@
 
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="dashboard.css?v=2">
-  <link rel="stylesheet" href="editor.css?v=4">
-  <script defer src="config.js"></script>
+  <link rel="stylesheet" href="editor.css?v=5">
+  <script defer src="config.js?v=2"></script>
   <script defer src="dashboard.js?v=4"></script>
-  <script defer src="analytics.js?v=2"></script>
-  <script defer src="editor.js?v=4"></script>
-  <script defer src="article-order.js?v=2"></script>
-  <script defer src="copy.js?v=4"></script>
+  <script defer src="analytics.js?v=3"></script>
+  <script defer src="editor.js?v=5"></script>
+  <script defer src="article-order.js?v=3"></script>
+  <script defer src="copy.js?v=5"></script>
 </head>
 <body>
   <main>
@@ -77,7 +77,7 @@
             <div class="row filters">
               <div id="states" class="segmented"></div>
               <div class="actions"><input type="search" id="query" aria-label="Find articles" placeholder="Search title, slug or tag">
-                <select id="edition-filter" aria-label="Language"><option value="">All languages</option><option value="en">English</option><option value="ka">ქართული</option></select>
+                <select id="edition-filter" aria-label="Language"><option value="">All languages</option><option value="en">English</option><option value="ka" lang="ka">ქართული</option><option value="uk" lang="uk">Українська</option></select>
                 <select id="sort" aria-label="Sort articles"><option value="recent">Recently edited</option><option value="views">Most viewed</option><option value="name">Title A–Z</option></select>
               </div>
             </div>
@@ -93,7 +93,7 @@
               <p id="notice" role="status"></p>
               <div class="editor-grid">
                 <div class="card">
-                  <div class="row"><div id="languages" class="segmented"><button type="button" data-lang="en">English</button><button type="button" data-lang="ka">ქართული</button></div>
+                  <div class="row"><div id="languages" class="segmented"><button type="button" data-lang="en">English</button><button type="button" data-lang="ka" lang="ka">ქართული</button><button type="button" data-lang="uk" lang="uk">Українська</button></div>
                     <button type="button" id="preview-btn" data-icon="eye">Preview</button></div>
                   <div id="editions"></div>
                 </div>
@@ -119,7 +119,7 @@
           </section>
           <section id="site-copy" hidden>
             <header class="row"><h1>Site copy</h1><div class="actions"><button id="undo-all">Discard edits</button><button id="review" class="primary">Review changes</button></div></header>
-            <div class="row filters"><input type="search" id="find-copy" aria-label="Find site text" placeholder="Find a phrase or field…"><div class="segmented" id="copy-lang"><button data-locales="both">Both</button><button data-locales="en">English</button><button data-locales="ka">ქართული</button></div></div>
+            <div class="row filters"><input type="search" id="find-copy" aria-label="Find site text" placeholder="Find a phrase or field…"><div class="segmented" id="copy-lang"><button data-locales="all">All languages</button><button data-locales="en">English</button><button data-locales="ka" lang="ka">ქართული</button><button data-locales="uk" lang="uk">Українська</button></div></div>
             <div class="copy-grid"><nav id="groups" aria-label="Copy sections"></nav><div id="copy-fields"></div></div>
             <dialog id="changes"><form id="copy-editor"><header class="row"><h2>Review changes</h2><button id="cancel-copy" type="button">Back</button></header><div id="diff"></div><p role="status" id="publish-status"></p><button class="primary">Publish site copy</button></form></dialog>
           </section>
@@ -165,7 +165,7 @@
               <li><code>GET articles</code> lists drafts, live posts and available covers.</li>
               <li><code>GET article?slug=example&amp;source=published</code> reads an existing article.</li>
               <li><code>POST draft</code> saves a complete draft. Set <code>mode</code> to <code>create</code> or <code>update</code> to check whether the slug exists. Choose <code>image.project</code> or send raw base64 or an image Data URI in <code>image.base64</code>. Omit <code>image</code> on edits to keep the cover.</li>
-              <li><code>PATCH draft</code> changes just the fields you send. For example, include the slug and <code>ka.title</code> to update a Georgian headline. Use the draft’s <code>saved</code> value as <code>revision</code> to check for concurrent edits.</li>
+              <li>Article languages use <code>en</code>, <code>ka</code> and <code>uk</code>. Each published edition has its own URL. For a partial edit, send the slug and the fields to change, such as <code>uk.title</code>, with <code>PATCH draft</code>. Pass the draft’s <code>saved</code> value as <code>revision</code> to check for concurrent edits.</li>
               <li><code>DELETE draft?slug=example</code> removes a private draft. Add its <code>revision</code> to protect newer edits. The published article stays online.</li>
               <li><code>GET preview?slug=example&amp;lang=en</code> returns the draft for review.</li>
               <li><code>POST publish</code> takes the slug, <code>confirmed: true</code> and the preview revision. A successful push reports <code>action: created</code> or <code>action: updated</code>.</li>
@@ -182,7 +182,7 @@
   <dialog id="article-order" aria-labelledby="article-order-title" aria-describedby="article-order-help">
     <form id="article-order-form" class="stack">
       <h2 id="article-order-title">Public article order</h2>
-      <p id="article-order-help">This order applies to both blog pages. Each homepage shows the first three articles available in its language.</p>
+      <p id="article-order-help">This order applies to every blog page. Each homepage shows the first three articles available in its language.</p>
       <p id="article-order-mode"></p>
       <ol id="article-order-items"></ol>
       <p id="article-order-status" role="status"></p>

@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import sharp from 'sharp'
 import { base, profile } from './content.mjs'
-import { blogOrderFile, blogOrderSchema, blogRoute, draftInput, draftPatch, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown, slugField, translation } from './blog-content.mjs'
+import { articleLanguages, articleTitle, blogOrderFile, blogOrderSchema, blogRoute, draftInput, draftPatch, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown, slugField, translation } from './blog-content.mjs'
+import { localePath, locales } from './locales.mjs'
 import { copySchema } from './site-copy.mjs'
 
 const exec = promisify(execFile)
@@ -42,10 +43,12 @@ const draftPath = slug => join(draftDir,slugField.parse(slug)+'.json')
 const readJson = async file => JSON.parse(await readFile(file,'utf8'))
 const contents = post => ({
   slug:post.slug,tags:post.tags,series:post.series,
-  ...(post.en?{en:post.en}:{}),...(post.ka?{ka:post.ka}:{})
+  ...Object.fromEntries(articleLanguages(post).map(lang=>[lang,post[lang]]))
 })
-export const urlsFor = post => Object.fromEntries(languages.filter(lang=>post[lang])
+export const urlsFor = post => Object.fromEntries(articleLanguages(post)
   .map(lang=>[lang,base+blogRoute(lang,post.slug)]))
+const blogPages = languages.flatMap(lang=>[localePath(lang)+'index.html',blogRoute(lang).slice(0,-1)])
+const blogOutputs = [...blogPages,'sitemap.xml','llms.txt','llms-full.txt']
 
 async function remoteHead(repo) {
   try {
@@ -98,7 +101,7 @@ export async function publishBlogOrder({order,revision},repo=root) {
     const updated = order??[]
     if (text(updated)===text(current)) return {status:'already-published'}
     await writeFile(join(worktree,blogOrderFile),text(updated))
-    const commit = await push([blogOrderFile,'index.html','ka/index.html','blog/index.html','ka/blog/index.html'],
+    const commit = await push([blogOrderFile,...blogOutputs],
       'Update public blog order')
     return {status:'pushed',commit}
   })
@@ -126,7 +129,7 @@ function matchesPublished(draft,post) {
 }
 
 export function articleSummary(post) {
-  return {slug:post.slug,title:(post.en||post.ka)?.title??post.slug,series:post.series,tags:post.tags,
+  return {slug:post.slug,title:articleTitle(post),series:post.series,tags:post.tags,
     titles:Object.fromEntries(languages.filter(lang=>post[lang]).map(lang=>[lang,post[lang].title])),
     image:post.image,hasUpload:post.hasUpload,updated:post.updated,published:post.published}
 }
@@ -164,7 +167,7 @@ export async function deletePublishedArticle({slug,revision,draftRevision}, repo
       for (const lang of languages.filter(code=>post[code])) {
         await rm(join(worktree,blogRoute(lang,post.slug),'index.html'),{force:true})
       }
-      const stage = [content,'blog','ka/blog','index.html','ka/index.html','sitemap.xml','llms.txt','llms-full.txt']
+      const stage = [content,...blogOutputs]
       const order = loadBlogOrder(worktree)
       if (order.includes(slug)) {
         await writeFile(join(worktree,blogOrderFile),text(order.filter(item=>item!==slug)))
@@ -245,12 +248,12 @@ export async function saveDraft(input, repo = root, {merge=false} = {}) {
       const before = previous?.[lang] ?? published?.[lang]
       if (values[lang]) {
         const result = translation.safeParse({...before,...values[lang]})
-        if (!result.success) throw Error('Include a complete '+(lang==='ka'?'Georgian':'English')+' edition when adding a language. '+result.error.issues[0].message)
+        if (!result.success) throw Error('Include a complete '+locales[lang].label+' edition when adding a language. '+result.error.issues[0].message)
         values[lang] = result.data
       } else if (before) values[lang] = before
     }
   }
-  if (!values.en && !values.ka) throw Error('Add at least one language.')
+  if (!articleLanguages(values).length) throw Error('Add at least one language.')
   let coverData = previous?.coverData
   let image = previous?.image || published?.image
   if (values.image) {
@@ -274,12 +277,12 @@ export async function saveDraft(input, repo = root, {merge=false} = {}) {
 }
 
 export async function previewDraft(slug, lang) {
-  if (!languages.includes(lang)) throw Error('Choose English or Georgian.')
+  if (!languages.includes(lang)) throw Error('Choose English, Georgian or Ukrainian.')
   const draft = await readJson(draftPath(slug))
   const article = draft[lang]
   if (!article) throw Error('Save that language to preview it.')
   return {title:article.title,description:article.description,alt:article.alt,
-    body:renderMarkdown(article.body.replaceAll('{{site}}',base+(lang==='ka'?'ka/':''))),
+    body:renderMarkdown(article.body.replaceAll('{{site}}',base+localePath(lang))),
     image:draft.image,hasUpload:Boolean(draft.coverData),revision:draft.saved}
 }
 
@@ -340,7 +343,7 @@ async function withPublish(repo,action) {
 export async function publishDraft(slug, repo = root, revision) {
   const draft = await readJson(draftPath(slug))
   if (revision && revision!==draft.saved) throw Error('The draft changed. Reload and review it before publishing.')
-  if (!draft.en && !draft.ka) throw Error('Add an article in at least one language.')
+  if (!articleLanguages(draft).length) throw Error('Add an article in at least one language.')
   if (!draft.image) throw Error('Add a cover image and localized alternative text.')
   return withPublish(repo,async(worktree,push)=>{
     const current = loadPosts(worktree).find(post=>post.slug===slug)
@@ -360,7 +363,7 @@ export async function publishDraft(slug, repo = root, revision) {
     const postFile = join(worktree,'blog-content',slug+'.json')
     await mkdir(dirname(postFile),{recursive:true})
     await writeFile(postFile,text(post))
-    const stage = ['blog-content/'+slug+'.json','blog','ka/blog','index.html','ka/index.html','sitemap.xml','llms.txt','llms-full.txt']
+    const stage = ['blog-content/'+slug+'.json',...blogOutputs]
     if (draft.coverData) stage.push(post.image)
     const commit = await push(stage,'Publish blog article: '+slug)
     // The saved draft may have been edited during the Git push.
@@ -386,7 +389,7 @@ export async function publishCopy({copy,expected}, repo=root) {
     if (text(value)===text(current)) return {status:'already-published'}
     if (text(previous)!==text(current)) throw Error('Someone updated the site text. Reload and review their changes.')
     await writeFile(join(worktree,'site-copy.json'),text(value))
-    const stage = ['site-copy.json','index.html','work','ka','blog','llms.txt','llms-full.txt']
-    return {status:'pushed',commit:await push(stage,'Update bilingual portfolio copy')}
+    const stage = ['site-copy.json','index.html','work','ka','uk','blog','llms.txt','llms-full.txt']
+    return {status:'pushed',commit:await push(stage,'Update portfolio site copy')}
   })
 }

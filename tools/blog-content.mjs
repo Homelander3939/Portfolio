@@ -2,8 +2,9 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import MarkdownIt from 'markdown-it'
 import { z } from 'zod'
+import { languages, localePath } from './locales.mjs'
 
-export const languages = ['en', 'ka']
+export { languages }
 export const slugField = z.string().max(72).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
   .refine(slug => !['feed', 'index'].includes(slug), 'This slug is reserved.')
 export const blogOrderFile = 'blog-order.json'
@@ -31,9 +32,10 @@ export const fields = {
   slug: slugField,
   tags,
   series: z.enum(['Agile', 'AI', 'Product']),
-  en: translation.optional(),
-  ka: translation.optional()
+  ...Object.fromEntries(languages.map(lang=>[lang,translation.optional()]))
 }
+export const articleLanguages = post => languages.filter(lang=>post[lang])
+export const articleTitle = post => post[articleLanguages(post)[0]]?.title ?? post.slug
 export const imageField = z.string().regex(/^assets\/(?:blog\/[a-z0-9-]+\.jpg|[a-z0-9-]+\.webp)$/)
 const draftOptions = {
   publishedVersion: z.iso.datetime().optional(),
@@ -56,14 +58,13 @@ export const draftPatch = z.strictObject({
   ...draftOptions,
   series: fields.series.optional(),
   tags: tags.optional(),
-  en: translation.partial().strict().optional(),
-  ka: translation.partial().strict().optional()
-}).refine(input=>input.image || input.series || input.tags || Object.keys(input.en||{}).length ||
-  Object.keys(input.ka||{}).length,'Include a field to update.')
+  ...Object.fromEntries(languages.map(lang=>[lang,translation.partial().strict().optional()]))
+}).refine(input=>input.image || input.series || input.tags ||
+  languages.some(lang=>Object.keys(input[lang]??{}).length),'Include a field to update.')
 const postSchema = z.object({
   ...fields, image: imageField,
   published: z.iso.datetime(), updated: z.iso.datetime()
-}).strict().refine(post=>post.en || post.ka,'Add an English or Georgian article.')
+}).strict().refine(post=>articleLanguages(post).length,'Add an article in at least one language.')
 
 export const escapeHtml = value => String(value).replaceAll('&','&amp;')
   .replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
@@ -89,4 +90,4 @@ export function loadPosts(root) {
   }).sort((a,b)=>b.published.localeCompare(a.published)||a.slug.localeCompare(b.slug))
 }
 
-export const blogRoute = (lang,slug) => (lang==='ka'?'ka/':'')+'blog/'+(slug?slug+'/':'')
+export const blogRoute = (lang,slug) => localePath(lang)+'blog/'+(slug?slug+'/':'')

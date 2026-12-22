@@ -1,4 +1,4 @@
-let baseline, copyLocale='both', group='Homepage', catalogue=[]
+let baseline, copyLocale='all', group='Homepage', catalogue=[]
 const copyEdits=new Map()
 const readField=(obj,path)=>path.split('.').reduce((v,k)=>v[k],obj)
 const groups=['Homepage','Navigation','About','Teaching','Education','Certifications','Consulting','Experience','Projects','Blog','Contact','Search & sharing','Accessibility']
@@ -81,7 +81,7 @@ function drawCopy(){
     nav.append(btn)
   }
   const blocks=new Map()
-  const locales=copyLocale==='both'?['en','ka']:[copyLocale]
+  const locales=copyLocale==='all'?Object.keys(portfolioAdmin.locales):[copyLocale]
   const value=path=>copyEdits.get(path)??readField(baseline,path)
   for(const field of catalogue) {
     const {id,heading,section,label}=field
@@ -130,7 +130,7 @@ async function openCopy(){
 $('#find-copy').oninput=drawCopy
 for(const btn of document.querySelectorAll('[data-locales]'))btn.onclick=()=>{copyLocale=btn.dataset.locales;drawCopy()}
 $('#undo-all').onclick=()=>{
-  if(!confirm('Discard all unpublished site edits in both languages?'))return
+  if(!confirm('Discard all unpublished site edits?'))return
   copyEdits.clear()
   drawCopy()
 }

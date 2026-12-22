@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html robots.txt sitemap.xml llms.txt llms-full.txt _site/
-          cp -R assets blog ka work _site/
+          cp -R assets blog ka uk work _site/
           mkdir _site/admin
           cat > _site/admin/index.html <<'HTML'
           <!doctype html>
