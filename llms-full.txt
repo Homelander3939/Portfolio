@@ -73,8 +73,52 @@ I work with companies on defined projects, from a focused assessment to hands-on
 ## Blog
 
 - [All articles](https://ananiadevsurashvili.com/blog/)
+- [Crypto Expo Dubai 2023: From an Academic Grant to Web3 Products and Georgia's First Blockchain Textbook](https://ananiadevsurashvili.com/blog/crypto-expo-dubai-2023-web3-academic-grant/): Attending Crypto Expo Dubai 2023 through an Alte University research grant: cutting through Web3 hype, interviewing and talking with builders, and turning industry insights into a Georgian-language textbook.
 - [Successful R&I in Europe 2025 in Düsseldorf: Takeaways from Europe's Research & Startup Ecosystem](https://ananiadevsurashvili.com/blog/successful-ri-in-europe-2025-dusseldorf/): Two days in Düsseldorf at the 12th Horizon Europe brokerage event: Cluster 4 digital and industrial tech pitches, bilateral meetings, and bridging academic grants with startup speed.
 - [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
+
+## Crypto Expo Dubai 2023: From an Academic Grant to Web3 Products and Georgia's First Blockchain Textbook
+
+- [Crypto Expo Dubai 2023: From an Academic Grant to Web3 Products and Georgia's First Blockchain Textbook](https://ananiadevsurashvili.com/blog/crypto-expo-dubai-2023-web3-academic-grant/)
+
+> Attending Crypto Expo Dubai 2023 through an Alte University research grant: cutting through Web3 hype, interviewing and talking with builders, and turning industry insights into a Georgian-language textbook.
+
+On September 20–21, 2023, I attended **Crypto Expo Dubai 2023** (HQMENA's 5th edition) at Festival Arena. For me, this wasn't just another tech trip — it was part of a research project funded through **Alte University's** internal academic grant competition.
+
+## Why Writing a Textbook Required Being on the Ground
+
+At Alte University's IT Faculty, I teach **Crypto & Blockchain** and **Smart Contracts**. Right from the start, one gap stood out clearly: there was virtually no structured, up-to-date Georgian-language textbook helping students move from Web2 fundamentals into Web3 and blockchain without getting lost in fragmented online posts.
+
+That's why I applied for and won the university grant to write **the first Georgian-language textbook** on blockchain, cryptocurrencies, and smart contracts. In a space that shifts every few months, relying purely on older theory doesn't cut it. Going to Dubai was about seeing the live market up close and testing what actually works in production.
+
+## Two Days on the Expo Floor: Signal Over Noise
+
+Across two packed days, I walked dozens of booths and panels covering exchanges, payment rails, custody and security providers, DeFi infrastructure, and liquidity platforms. I also recorded an on-site interview and spent hours speaking directly with founders, engineers, and product teams.
+
+![Crypto Expo Dubai 2023 — on-site interview at Festival Arena](assets/blog/media/crypto-expo-dubai-2023-web3-academic-grant/50f8187557004ca19db6f368d97d1031.jpg)
+
+When you ask concrete technical and product questions face to face, a few things stand out fast:
+
+- **Real utility vs. hype:** Two minutes of questioning around architecture, audits, and real user adoption quickly separates teams solving actual problems from projects running purely on marketing.
+- **Security and UX as the real bottlenecks:** Almost every serious builder pointed to the same hurdles — smart contract security, regulatory clarity, and removing the UX friction that still keeps everyday users away from Web3 products.
+- **Global perspective and contacts:** Meeting builders and educators across MENA and Europe gave me both solid contacts and real-world case studies you simply don't find in static whitepapers.
+
+## From Notes to a Finished Book
+
+Everything I gathered in Dubai fed straight into the structure and examples of the book. Back in Tbilisi, I turned those materials into clear, student-friendly chapters, and in **July 2024**, I completed and submitted the full textbook — *Fundamentals of Blockchain and Cryptocurrencies* (*„ბლოკჩეინისა და კრიპტოვალუტის საფუძვლები“*).
+
+Looking back, Crypto Expo Dubai 2023 was the best kind of trip: academic work meeting a live industry, deepening my own technical perspective, and ending with a tangible resource that stays with students.
+
+## Event Highlights Video
+
+You can get a feel for the scale and pace of the expo floor in the organisers' official highlights reel:
+
+![Crypto Expo Dubai 2023 — Day 1 Highlights](https://www.youtube.com/watch?v=BzGUQr4J5cE "video")
+
+We also captured a short clip from my on-site red-carpet interview at the expo:
+
+![My on-site interview at Crypto Expo Dubai 2023](assets/blog/media/crypto-expo-dubai-2023-web3-academic-grant/ebb694e2bf1a4ed48e6dcb066748d6a2.mp4 "video")
+
 
 ## Successful R&I in Europe 2025 in Düsseldorf: Takeaways from Europe's Research & Startup Ecosystem
 
@@ -250,8 +294,52 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 ## ბლოგი
 
 - [ყველა სტატია](https://ananiadevsurashvili.com/ka/blog/)
+- [Crypto Expo Dubai 2023: აკადემიური გრანტიდან Web3 პროდუქტებამდე და პირველ ქართულენოვან სახელმძღვანელომდე](https://ananiadevsurashvili.com/ka/blog/crypto-expo-dubai-2023-web3-academic-grant/): როგორ მოვხვდი ალტე უნივერსიტეტის გრანტით Crypto Expo Dubai 2023-ზე, რა ვნახე რეალურად Web3 ეკოსისტემაში და როგორ იქცა ეს გამოცდილება პირველ ქართულენოვან ბლოკჩეინ სახელმძღვანელოდ.
 - [Successful R&I in Europe 2025 დიუსელდორფში: რა წამოვიღე ევროპული კვლევითი და სტარტაპ ეკოსისტემიდან](https://ananiadevsurashvili.com/ka/blog/successful-ri-in-europe-2025-dusseldorf/): ორი დღე დიუსელდორფში Horizon Europe-ის მე-12 ბროქერიჯ ივენთზე: ციფრული და ინდუსტრიული ტექნოლოგიების პიტჩები, საერთაშორისო კონტაქტები და რა განსხვავებაა ევროპულ გრანტებსა და სტარტაპულ ტემპს შორის.
 - [მსახური ლიდერის როლი ხელოვნური ინტელექტის ეპოქაში](https://ananiadevsurashvili.com/ka/blog/servant-leader-in-the-age-of-ai/): ჰერმან ჰესეს ლეოდან თანამედროვე AI გუნდებამდე — რატომ ხდება სკრამ მასტერის, როგორც მსახური ლიდერის როლი გადამწყვეტი რყევების, გაურკვევლობისა და არაავტომატიზებადი ადამიანური ფაქტორის ეპოქაში.
+
+## Crypto Expo Dubai 2023: აკადემიური გრანტიდან Web3 პროდუქტებამდე და პირველ ქართულენოვან სახელმძღვანელომდე
+
+- [Crypto Expo Dubai 2023: აკადემიური გრანტიდან Web3 პროდუქტებამდე და პირველ ქართულენოვან სახელმძღვანელომდე](https://ananiadevsurashvili.com/ka/blog/crypto-expo-dubai-2023-web3-academic-grant/)
+
+> როგორ მოვხვდი ალტე უნივერსიტეტის გრანტით Crypto Expo Dubai 2023-ზე, რა ვნახე რეალურად Web3 ეკოსისტემაში და როგორ იქცა ეს გამოცდილება პირველ ქართულენოვან ბლოკჩეინ სახელმძღვანელოდ.
+
+2023 წლის 20-21 სექტემბერს დუბაიში, Festival Arena-ზე დავესწარი **Crypto Expo Dubai 2023**-ს (HQMENA-ს მე-5 გამოშვება). ჩემთვის ეს უბრალოდ მორიგი ტექ-ივენთი არ ყოფილა — ვიზიტი **ალტე უნივერსიტეტის** შიდა აკადემიურ საგრანტო კონკურსში მოგებული პროექტის ნაწილი იყო.
+
+## რატომ დამჭირდა დუბაი წიგნის დასაწერად
+
+ალტე უნივერსიტეტის IT ფაკულტეტზე ვასწავლი საგნებს **კრიპტო და ბლოკჩეინი** და **ჭკვიანი კონტრაქტები**. სწავლების პირველივე სემესტრში გამოჩნდა მთავარი პრობლემა: ქართულ ენაზე პრაქტიკულად არ არსებობდა გამართული, პრაქტიკული სახელმძღვანელო, რომლითაც სტუდენტები Web2-დან Web3-ზე გადასვლას მარტივ ენაზე და სისტემურად გაივლიდნენ.
+
+ზუსტად ამიტომ მოვიგე საუნივერსიტეტო გრანტი — მიზანი იყო **პირველი ქართულენოვანი სახელმძღვანელოს** შექმნა. მაგრამ ბლოკჩეინსა და Web3-ში მხოლოდ თეორიული წიგნებიდან წერა არ მუშაობს, იმიტომ რომ ეს ინდუსტრია ყოველ რამდენიმე თვეში იცვლება. მჭირდებოდა ცოცხალი ბაზრის ნახვა, რეალურ გუნდებთან გასაუბრება და იმის დაჭერა, რა მუშაობს დღეს პრაქტიკაში.
+
+## ორი დღე ექსპოზე: ჰაიპსა და რეალურ პროდუქტებს შორის
+
+დუბაის ექსპოზე ათობით სტენდი და პანელი შემოვიარე — კრიპტო ბირჟები, გადახდის სოლუშენები, custody და უსაფრთხოების პროვაიდერები, DeFi პროტოკოლები და ლიკვიდობის პლატფორმები. ადგილზევე ჩავწერე ინტერვიუც და ბევრ დამფუძნებელთან თუ ტექ-ლიდთან მქონდა პირდაპირი საუბარი.
+
+![Crypto Expo Dubai 2023 — ინტერვიუ და სტენდები Festival Arena-ზე](assets/blog/media/crypto-expo-dubai-2023-web3-academic-grant/50f8187557004ca19db6f368d97d1031.jpg)
+
+ასეთ დროს ძალიან სწრაფად ხვდები, რა ხდება რეალურად ბაზარზე:
+
+- **ჰაიპი vs. რეალური სოლუშენი:** როცა სტენდთან მიდიხარ და კონკრეტულ ტექნიკურ კითხვებს სვამ არქიტექტურაზე, აუდიტზე და იუზერის გამოცდილებაზე, ორ წუთში ჩანს, ვინ აკეთებს რეალურ პროდუქტს და ვინ ყიდის უბრალოდ ლამაზ პრეზენტაციას.
+- **უსაფრთხოება და UX როგორც მთავარი ბლოკერი:** პრაქტიკულად ყველა სერიოზული გუნდი ერთსა და იმავეზე საუბრობდა — ტექნოლოგია უკვე არსებობს, მაგრამ მასობრივი გამოყენებისთვის მთავარი გამოწვევა სმარტ კონტრაქტების უსაფრთხოება, რეგულაციების სიცხადე და მომხმარებლისთვის მარტივი ინტერფეისია.
+- **საერთაშორისო კონტაქტები:** შევიძინე ბევრი საინტერესო კონტაქტი ინდუსტრიის სხვადასხვა რგოლიდან — როგორც პროდუქტის, ისე განათლებისა და ბიზნესის მიმართულებით.
+
+## შედეგი: დასრულებული ქართულენოვანი სახელმძღვანელო
+
+დუბაიდან ჩამოტანილი ქეისები, მასალები და პრაქტიკული დაკვირვებები პირდაპირ წავიდა წიგნის თავებში. დაბრუნების შემდეგ სისტემურად დავალაგე სტრუქტურა, ჩავრთე დამხმარე რესურსიც და **2024 წლის ივლისში** სრულად დავასრულე და ჩავაბარე სახელმძღვანელო — *„ბლოკჩეინისა და კრიპტოვალუტის საფუძვლები“*.
+
+საბოლოო ჯამში, Crypto Expo Dubai 2023 ჩემთვის იყო ზუსტად ის შემთხვევა, როცა აკადემიური გრანტი, ცოცხალი ტექ-ინდუსტრია და პრაქტიკული შედეგი ერთ ხაზზე დალაგდა — და მთავარი, ეს ცოდნა უბრალოდ ნოუთებში არ დარჩა, კონკრეტულ წიგნად იქცა სტუდენტებისთვის.
+
+## კონფერენციის ვიდეო ჰაილაითები
+
+ივენთის მასშტაბი და ატმოსფერო კარგად ჩანს ორგანიზატორის ოფიციალურ ჰაილაით ვიდეოში:
+
+![Crypto Expo Dubai 2023 — პირველი დღის ჰაილაითები](https://www.youtube.com/watch?v=BzGUQr4J5cE "video")
+
+იქვე, წითელ ხალიჩაზე, ჩემი მოკლე ონ-საიტ ინტერვიუც ჩავწერეთ:
+
+![ჩემი ინტერვიუ Crypto Expo Dubai 2023-ზე](assets/blog/media/crypto-expo-dubai-2023-web3-academic-grant/ebb694e2bf1a4ed48e6dcb066748d6a2.mp4 "video")
+
 
 ## Successful R&I in Europe 2025 დიუსელდორფში: რა წამოვიღე ევროპული კვლევითი და სტარტაპ ეკოსისტემიდან
 
