@@ -483,7 +483,7 @@ function blogPage(p,prefix,post) {
         </div>
       </header>
       <img class="article-cover" src="${prefix+post.image}" alt="${escapeHtml(entry.alt)}" fetchpriority="high">
-      <div class="article-copy">${renderMarkdown(entry.body.replaceAll('{{site}}',prefix+route(p.lang)))}
+      <div class="article-copy">${renderMarkdown(entry.body.replaceAll('{{site}}',prefix+route(p.lang)),{assetBase:prefix})}
         ${post.tags.length?`<ul class="post-tags" aria-label="${escape(p.labels.topics)}">${post.tags.map(tag=>`<li>#${escapeHtml(tag)}</li>`).join('')}</ul>`:''}
       </div>
     </article>

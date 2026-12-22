@@ -12,6 +12,8 @@ The traffic report counts browser page views and first-party browser IDs by UTC 
 
 **Articles** lets you search by title, tag or slug, filter by language or status, and order by edits or views. Preview the active language while writing. Save the draft before publishing. If the draft changes elsewhere, the hosted editor requires a fresh review.
 
+Use **Add image** or **Add video** at the cursor in the article body. Images support JPEG, PNG and WebP up to 8 MB. Videos support MP4 and WebM uploads up to 24 MB, direct HTTPS video links, and YouTube or Vimeo embeds. The cover has its own controls. Add a description for images and a title for videos in each language where they appear.
+
 **Site copy** reads the English, Georgian and Ukrainian catalogue in `site-copy.json`. Use the section list or search all languages, then review the before and after text before publishing. Edits remain in this tab until published or discarded. Links and text can change. Structural IDs, case study routes and the number of projects, jobs and credentials stay in version control. Blog article bodies have their own editor. Publishing site copy builds public HTML, structured data, feeds and plain-text profiles. Regenerate PDF and share artwork separately with `npm run build` and check their layout before committing them.
 
 **API keys & guide** generates instructions for the selected permission without including any secret. Give each agent a separate token and revoke it when no longer needed.
@@ -39,6 +41,7 @@ For text or metadata edits, use `portfolio_update_draft` with just the slug and 
 | --- | --- |
 | `POST /draft` | Save a complete draft. Omit `image` to keep the existing cover. `mode: "create"` rejects an existing slug with HTTP 409. `mode: "update"` requires an existing article or draft and returns HTTP 404 for an unknown slug. Omitting `mode` preserves the original create-or-replace behavior. |
 | `PATCH /draft` | Merge fields into an existing draft, or start a draft from a published article. For example, send `{"slug":"example","ka":{"title":"განახლებული სათაური"}}`. Include `revision` from the draft’s `saved` field to reject stale edits. Send an empty array to clear tags. |
+| `POST /media?slug=example` | Upload raw bytes with an image or video MIME type. Use the returned `path` in `![Description](path)` for images or `![Video title](path "video")` for videos. HTTPS links use the same syntax. |
 | `DELETE /draft?slug=example` | Delete the private draft with a `blog:draft` or `blog:publish` key. Include `revision` as a query parameter to require a match. A missing draft returns `status: "already-deleted"`. The MCP equivalent is `portfolio_delete_draft`, which asks for the saved revision and confirmation. The public article stays online. |
 | `POST /publish` | Publish a reviewed draft using `slug`, `confirmed: true` and the preview’s `revision`. A successful push returns `action: "created"` or `action: "updated"`. |
 

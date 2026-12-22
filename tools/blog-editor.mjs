@@ -1,13 +1,13 @@
 import { execFile } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
-import { mkdir, mkdtemp, open, readFile, readdir, realpath, rename, rm, rmdir, stat, symlink, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, open, readFile, readdir, realpath, rename, rm, rmdir, stat, symlink, writeFile } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
 import { basename, join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import sharp from 'sharp'
 import { base, profile } from './content.mjs'
-import { articleLanguages, articleTitle, blogOrderFile, blogOrderSchema, blogRoute, draftInput, draftPatch, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown, slugField, translation } from './blog-content.mjs'
+import { articleLanguages, articleMedia, articleTitle, blogOrderFile, blogOrderSchema, blogRoute, draftInput, draftPatch, languages, loadBlogOrder, loadPosts, mediaPath, orderBlogPosts, renderMarkdown, slugField, translation } from './blog-content.mjs'
 import { localePath, locales } from './locales.mjs'
 import { copySchema } from './site-copy.mjs'
 
@@ -21,8 +21,10 @@ export const dataDir = process.env.PORTFOLIO_EDITOR_DATA ||
   join(process.env.LOCALAPPDATA || homedir(),'PortfolioEditor')
 export const inbox = join(dataDir,'images')
 const draftDir = join(dataDir,'drafts')
+const mediaDir = join(dataDir,'article-media')
 const text = value => JSON.stringify(value,null,2)+'\n'
 const limit = 8 * 1024 * 1024
+export const mediaLimit = 24 * 1024 * 1024
 const remote = 'origin'
 const branch = 'main'
 const mainRef = remote+'/'+branch
@@ -151,6 +153,7 @@ export async function deleteDraft(slug, revision) {
   if (!draft) return {status:'already-deleted'}
   if (revision!==undefined && draft.saved!==revision) throw Error('The draft changed. Refresh Articles and review it before deleting.')
   await rm(draftPath(slug))
+  await Promise.allSettled([...articleMedia(draft)].map(path=>discardDraftMedia(slug,path)))
   return {status:'deleted'}
 }
 
@@ -219,6 +222,53 @@ async function normalizeCover(image) {
     .jpeg({quality:83,mozjpeg:true}).toBuffer()).toString('base64')
 }
 
+function privateMediaPath(path) {
+  const match = mediaPath.exec(path)
+  if (!match) throw new DraftError('Invalid article media path.',400)
+  return join(mediaDir,slugField.parse(match[1]),match[2])
+}
+
+async function discardDraftMedia(slug,path) {
+  if (mediaPath.exec(path)?.[1]===slug) await rm(privateMediaPath(path),{force:true})
+}
+
+export async function saveArticleMedia(slug,type,bytes) {
+  slugField.parse(slug)
+  let extension
+  if (['image/jpeg','image/png','image/webp'].includes(type)) {
+    if (bytes.length>limit) throw new DraftError('Images can be up to 8 MB.',413)
+    const image = sharp(bytes,{limitInputPixels:30_000_000,failOn:'error'})
+    const info = await image.metadata()
+    if (type!=='image/'+info.format || (info.pages??1)>1) throw Error('Choose a still JPEG, PNG or WebP.')
+    bytes = await image.rotate().resize({width:1600,height:1800,fit:'inside',withoutEnlargement:true})
+      .flatten({background:'#fafafa'}).jpeg({quality:85,mozjpeg:true}).toBuffer()
+    extension = 'jpg'
+  } else if (type==='video/mp4' && bytes.length>16 && bytes.toString('ascii',4,8)==='ftyp') {
+    extension = 'mp4'
+  } else if (type==='video/webm' && bytes.length>16 && bytes.readUInt32BE(0)===0x1a45dfa3 &&
+      bytes.subarray(4,128).includes('webm')) {
+    extension = 'webm'
+  } else throw new DraftError('Choose a JPEG, PNG, WebP, MP4 or WebM file.',415)
+  if (bytes.length>mediaLimit) throw new DraftError('Videos can be up to 24 MB.',413)
+  const folder = join(mediaDir,slug)
+  await mkdir(folder,{recursive:true})
+  if ((await readdir(folder)).length>=20) throw new DraftError('This article has reached the limit of 20 pending uploads.',413)
+  const path = 'assets/blog/media/'+slug+'/'+randomUUID().replaceAll('-','')+'.'+extension
+  await writeFile(privateMediaPath(path),bytes,{flag:'wx'})
+  return {path}
+}
+
+export async function draftMedia(path) {
+  try {
+    const bytes = await readFile(privateMediaPath(path))
+    const type = path.endsWith('.jpg')?'image/jpeg':path.endsWith('.mp4')?'video/mp4':'video/webm'
+    return {bytes,type}
+  } catch (error) {
+    if (error.code==='ENOENT') throw new DraftError('Staged media not found.',404)
+    throw error
+  }
+}
+
 export async function saveDraft(input, repo = root, {merge=false} = {}) {
   const values = (merge?draftPatch:draftInput).parse(input)
   const path = draftPath(values.slug)
@@ -254,6 +304,14 @@ export async function saveDraft(input, repo = root, {merge=false} = {}) {
     }
   }
   if (!articleLanguages(values).length) throw Error('Add at least one language.')
+  const available = published ? articleMedia(published) : new Set()
+  for (const path of articleMedia(values)) {
+    if (available.has(path)) continue
+    if (mediaPath.exec(path)[1]!==values.slug) throw Error('Upload media for the current article slug.')
+    if (!(await stat(privateMediaPath(path)).catch(error=>{
+      if(error.code!=='ENOENT') throw error
+    }))?.isFile()) throw Error('An inline upload is missing. Upload it again or remove it from the article.')
+  }
   let coverData = previous?.coverData
   let image = previous?.image || published?.image
   if (values.image) {
@@ -282,7 +340,7 @@ export async function previewDraft(slug, lang) {
   const article = draft[lang]
   if (!article) throw Error('Save that language to preview it.')
   return {title:article.title,description:article.description,alt:article.alt,
-    body:renderMarkdown(article.body.replaceAll('{{site}}',base+localePath(lang))),
+    body:renderMarkdown(article.body.replaceAll('{{site}}',base+localePath(lang)),{assetBase:base}),
     image:draft.image,hasUpload:Boolean(draft.coverData),revision:draft.saved}
 }
 
@@ -354,6 +412,16 @@ export async function publishDraft(slug, repo = root, revision) {
     if (languages.some(lang=>current?.[lang] && !draft[lang])) throw Error('Keep every published language when updating an article.')
     const now = new Date().toISOString()
     const post = {...contents(draft),image:draft.image,published:current?.published || now,updated:now}
+    const assets = []
+    for (const path of articleMedia(post)) {
+      const destination = join(worktree,path)
+      try { if ((await stat(destination)).isFile()) continue }
+      catch (error) { if(error.code!=='ENOENT') throw error }
+      if (mediaPath.exec(path)[1]!==slug) throw Error('Upload media for the current article slug.')
+      await mkdir(dirname(destination),{recursive:true})
+      await copyFile(privateMediaPath(path),destination)
+      assets.push(path)
+    }
     if (draft.coverData && current?.image!==draft.image) {
       const cover = join(worktree,post.image)
       await mkdir(dirname(cover),{recursive:true})
@@ -363,9 +431,10 @@ export async function publishDraft(slug, repo = root, revision) {
     const postFile = join(worktree,'blog-content',slug+'.json')
     await mkdir(dirname(postFile),{recursive:true})
     await writeFile(postFile,text(post))
-    const stage = ['blog-content/'+slug+'.json',...blogOutputs]
+    const stage = ['blog-content/'+slug+'.json',...blogOutputs,...assets]
     if (draft.coverData) stage.push(post.image)
     const commit = await push(stage,'Publish blog article: '+slug)
+    await Promise.allSettled(assets.map(path=>discardDraftMedia(slug,path)))
     // The saved draft may have been edited during the Git push.
     const latest = await readJson(draftPath(slug))
     if (latest.saved===draft.saved) {

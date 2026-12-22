@@ -3,6 +3,10 @@ const editions={}
 let articles, filter='All', lang='en', writing=false, selected={}, source, busy=false
 let pendingDeletion, deleting=false
 const site=portfolioAdmin.site
+const previewDialog=$('#preview'), previewBody=$('#preview-body')
+const previewUrls=new Set()
+const mediaDialog=$('#insert-media'), mediaForm=$('#media-form'), mediaStatus=$('#media-status')
+let mediaTarget, uploadingMedia=false
 const loadArticles=async()=>articles=await request('articles')
 function clearArticles() {
   articles=null
@@ -15,8 +19,9 @@ function clearArticles() {
   pendingDeletion=undefined
   form.reset()
   $('#library').replaceChildren()
-  $('#preview').close()
-  $('#preview-body').replaceChildren()
+  previewDialog.close()
+  previewBody.replaceChildren()
+  mediaDialog.close()
   $('#cover').removeAttribute('src')
   notice.textContent=''
   for (const edition of Object.values(editions)) updateEdition(edition)
@@ -183,6 +188,81 @@ function changeLang(code){
 function values(edition) {
   return Object.fromEntries([...edition.querySelectorAll('[data-field]')].map(input=>[input.dataset.field,input.value.trim()]))
 }
+function updateMediaSource() {
+  const upload=mediaForm.elements.source.value==='upload'
+  const video=mediaTarget?.kind==='video'
+  $('#media-url').hidden=upload
+  $('#media-file').hidden=!upload
+  mediaForm.elements.url.required=!upload
+  mediaForm.elements.file.required=upload
+  $('#media-hint').textContent=upload
+    ? video?'MP4 or WebM · 24 MB per clip':'JPEG, PNG or WebP · 8 MB per image'
+    : video?'Use a YouTube, Vimeo or direct video URL.':'Use a direct HTTPS image URL.'
+}
+async function loadPreviewMedia(article,staged) {
+  for(const [path,nodes] of staged){
+    if(!article.isConnected)break
+    let url=new URL(path,site).href
+    try {
+      const blob=await request('media?path='+encodeURIComponent(path))
+      if(!article.isConnected)break
+      url=URL.createObjectURL(blob)
+      previewUrls.add(url)
+    } catch {}
+    if(article.isConnected)for(const node of nodes)node.src=url
+  }
+}
+function openMedia(kind,body) {
+  mediaTarget={kind,body,start:body.selectionStart,end:body.selectionEnd}
+  mediaForm.reset()
+  mediaStatus.textContent=''
+  $('#insert-media-title').textContent=kind==='video'?'Insert video':'Insert image'
+  $('#media-description-label').textContent=kind==='video'?'Video title':'Alternative text'
+  mediaForm.elements.file.accept=kind==='video'?'video/mp4,video/webm':'image/jpeg,image/png,image/webp'
+  updateMediaSource()
+  mediaDialog.showModal()
+}
+mediaForm.elements.source.onchange=updateMediaSource
+$('#cancel-media').onclick=()=>mediaDialog.close()
+mediaDialog.oncancel=event=>{if(uploadingMedia)event.preventDefault()}
+mediaForm.onsubmit=async event=>{
+  event.preventDefault()
+  if(!mediaTarget || uploadingMedia)return
+  const button=event.submitter, fieldsMedia=mediaForm.elements
+  const {kind,body,start,end}=mediaTarget
+  const video=kind==='video'
+  const upload=fieldsMedia.source.value==='upload'
+  const description=fieldsMedia.description.value.trim()
+  if(!description){mediaStatus.textContent='Add a description for this media.';return}
+  uploadingMedia=button.disabled=$('#cancel-media').disabled=true
+  mediaStatus.textContent=upload?'Uploading…':''
+  try{
+    let path
+    if(upload){
+      const slug=fields.slug.value.trim()
+      if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))throw Error('Set the article URL slug before uploading a file.')
+      const file=fieldsMedia.file.files[0]
+      const limit=video?24:8
+      if(file.size>limit*1024*1024)throw Error('Choose a file up to '+limit+' MB.')
+      const mime={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',mp4:'video/mp4',webm:'video/webm'}[file.name.split('.').at(-1).toLowerCase()]
+      if(!mime?.startsWith(video?'video/':'image/'))throw Error('Choose a supported '+kind+' file.')
+      const asset=await request('media?slug='+encodeURIComponent(slug),new Blob([file],{type:mime}))
+      path=asset.path
+    }else{
+      const url=new URL(fieldsMedia.url.value)
+      if(url.protocol!=='https:'||url.username||url.password)throw Error('Use a public HTTPS link.')
+      path=url.href
+    }
+    const text=description.replace(/[\\\[\]]/g,'\\$&')
+    const markdown='\n\n!['+text+'](<'+path+'>'+ (video?' "video"':'')+')\n\n'
+    if(body.value.length-end+start+markdown.length>body.maxLength)throw Error('This article has reached its text limit.')
+    body.setRangeText(markdown,start,end,'end')
+    body.dispatchEvent(new Event('input',{bubbles:true}))
+    mediaDialog.close()
+    body.focus()
+  }catch(error){mediaStatus.textContent=error.message}
+  finally{uploadingMedia=button.disabled=$('#cancel-media').disabled=false}
+}
 function updateEdition(edition) {
   const {body,title,description,alt}=values(edition)
   const words=body?body.split(/\s+/).length:0
@@ -206,6 +286,7 @@ for(const code of Object.keys(portfolioAdmin.locales)){
       body.dispatchEvent(new Event('input',{bubbles:true}))
     }))
   }
+  edition.querySelector('.format').append(action('Add image',()=>openMedia('image',body)),action('Add video',()=>openMedia('video',body)))
   editions[code]=edition
   $('#editions').append(edition)
   $('[data-lang='+code+']').onclick=()=>changeLang(code)
@@ -316,9 +397,12 @@ $('#preview-btn').onclick=()=>runEditor(async()=>{
   const data=await request('render',{body,lang})
   const article=el('article')
   article.lang=lang
-  article.append(el('h1',title),el('p',description))
+  article.append(el('h1',title||'Untitled article'))
+  if(description)article.append(el('p',description,'preview-deck'))
   if(!$('#cover').hidden){
     const image=$('#cover').cloneNode()
+    image.removeAttribute('id')
+    image.className='preview-cover'
     image.alt=alt
     if(selected.hasUpload||fields.file.files.length){
       if(fields.file.files.length)setBlob(image,fields.file.files[0])
@@ -326,16 +410,31 @@ $('#preview-btn').onclick=()=>runEditor(async()=>{
     }
     article.append(image)
   }
-  // The server uses the same HTML-disabled Markdown renderer as the static build.
-  const frame=el('iframe')
-  frame.title='Article body'
-  frame.setAttribute('sandbox','')
-  frame.srcdoc='<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><link rel="stylesheet" href="'+new URL('preview.css',location.href).href+'"><body>'+data.html+'</body></html>'
-  article.append(frame)
-  $('#preview-body').replaceChildren(article)
-  $('#preview').showModal()
+  // The server renders with raw HTML disabled and validates all media URLs.
+  const content=document.createElement('template')
+  content.innerHTML=data.html
+  const staged=new Map()
+  for(const node of content.content.querySelectorAll('[data-article-asset]')){
+    const path=node.dataset.articleAsset
+    node.removeAttribute('src')
+    if(!staged.has(path))staged.set(path,[])
+    staged.get(path).push(node)
+  }
+  const copy=el('div',undefined,'preview-copy')
+  copy.append(content.content)
+  article.append(copy)
+  $('#preview-language').textContent=portfolioAdmin.locales[lang].name
+  previewBody.replaceChildren(article)
+  previewDialog.showModal()
+  previewDialog.scrollTop=0
+  void loadPreviewMedia(article,staged)
 })
-$('#close-preview').onclick=()=>$('#preview').close()
+$('#close-preview').onclick=()=>previewDialog.close()
+previewDialog.onclose=()=>{
+  previewBody.replaceChildren()
+  for(const url of previewUrls)URL.revokeObjectURL(url)
+  previewUrls.clear()
+}
 $('#publish').onclick=()=>runEditor(async()=>{
   if(writing||source!=='draft'||!confirm('Publish “'+selected.slug+'” on the public site?'))return
   notice.textContent='Building and publishing…'

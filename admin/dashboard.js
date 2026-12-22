@@ -35,18 +35,19 @@ async function request(path,data,method=data?'POST':'GET') {
   const headers = {}
   const currentSession=session
   if (session) headers.Authorization = 'Bearer '+session
-  if (data) headers['Content-Type'] = 'application/json'
+  const binary = data instanceof Blob
+  if (data) headers['Content-Type'] = binary?data.type:'application/json'
   const response = await fetch(new URL(path,apiRoot),{method,headers,credentials:'omit',
-    body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(120000)})
+    body:binary?data:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(120000)})
   if (currentSession && session!==currentSession) throw Error('Session ended.')
   if (response.status===204) return
-  if (response.ok && response.headers.get('content-type')?.startsWith('image/')) return response.blob()
-  const result = await response.json()
+  if (response.ok && /^(image|video)\//.test(response.headers.get('content-type')||'')) return response.blob()
+  const result = await response.json().catch(()=>null)
   if (response.status===401 && path!=='login') {
     reset()
     loginStatus.textContent = 'Session expired. Sign in again.'
   }
-  if (!response.ok) throw Error(result.error||'Request failed.')
+  if (!response.ok) throw Error(result?.error||'Request failed (HTTP '+response.status+').')
   return result
 }
 globalThis.portfolioRequest = request

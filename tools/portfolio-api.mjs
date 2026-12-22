@@ -6,7 +6,7 @@ import { z } from 'zod'
 import { base, email } from './content.mjs'
 import { blogOrderSchema, languages, renderMarkdown, slugField } from './blog-content.mjs'
 import { localePath } from './locales.mjs'
-import { articleSummary, dataDir, deleteDraft, deletePublishedArticle, DraftError, draftImage, drafts, getDraft, imageChoices, previewDraft, publishBlogOrder, publishCopy, publishDraft, publishedBlogOrder, publishedCopy, publishedPosts, root, saveDraft, urlsFor } from './blog-editor.mjs'
+import { articleSummary, dataDir, deleteDraft, deletePublishedArticle, DraftError, draftImage, draftMedia, drafts, getDraft, imageChoices, mediaLimit, previewDraft, publishBlogOrder, publishCopy, publishDraft, publishedBlogOrder, publishedCopy, publishedPosts, root, saveArticleMedia, saveDraft, urlsFor } from './blog-editor.mjs'
 import { digest, newToken, verifyPassword } from './portfolio-auth.mjs'
 import { traffic } from './portfolio-traffic.mjs'
 
@@ -68,16 +68,18 @@ function limit(bucket,key,minutes,max) {
   return count.total<=max
 }
 
-async function unpack(req,bytes=1_000_000) {
+async function readBody(req,bytes) {
+  if (Number(req.headers['content-length'])>bytes) throw new DraftError('Request exceeds the upload limit.',413)
   const chunks = []
   let size = 0
   for await (const chunk of req) {
     size += chunk.length
-    if (size>bytes) throw Error('Request exceeds the upload limit.')
+    if (size>bytes) throw new DraftError('Request exceeds the upload limit.',413)
     chunks.push(chunk)
   }
-  return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+  return Buffer.concat(chunks)
 }
+const unpack = async (req,bytes=1_000_000) => JSON.parse((await readBody(req,bytes)).toString('utf8'))
 
 const server = createServer(async(req,res)=>{
   const url = new URL(req.url,'http://localhost')
@@ -90,8 +92,8 @@ const server = createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store')
   res.setHeader('X-Content-Type-Options','nosniff')
   res.setHeader('X-Robots-Tag','noindex, nofollow')
-  function send(status,value) {
-    if (Buffer.isBuffer(value)) res.writeHead(status,{'Content-Type':'image/jpeg'}).end(value)
+  function send(status,value,type='image/jpeg') {
+    if (Buffer.isBuffer(value)) res.writeHead(status,{'Content-Type':type}).end(value)
     else res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'}).end(value===undefined?undefined:JSON.stringify(value))
   }
   if (origin) {
@@ -195,7 +197,23 @@ const server = createServer(async(req,res)=>{
       }
       if (owner && route==='/render' && method==='POST') {
         const {body,lang} = z.object({body:z.string().max(50000),lang:z.enum(languages)}).parse(await unpack(req))
-        return send(200,{html:renderMarkdown(body.replaceAll('{{site}}',base+localePath(lang)))})
+        return send(200,{html:renderMarkdown(body.replaceAll('{{site}}',base+localePath(lang)),{assetBase:base,preview:true})})
+      }
+      if (route==='/media' && method==='POST') {
+        const slug = slugField.parse(url.searchParams.get('slug'))
+        const type = req.headers['content-type']||''
+        if (!['image/jpeg','image/png','image/webp','video/mp4','video/webm'].includes(type)) {
+          return send(415,{error:'Choose a JPEG, PNG, WebP, MP4 or WebM file.'})
+        }
+        const result = await updateArticle(slug,async()=>{
+          const bytes = await readBody(req,type.startsWith('image/')?8*1024*1024:mediaLimit)
+          return saveArticleMedia(slug,type,bytes)
+        })
+        return send(201,result)
+      }
+      if (route==='/media' && method==='GET') {
+        const {bytes,type} = await draftMedia(url.searchParams.get('path'))
+        return send(200,bytes,type)
       }
       if (route==='/draft' && (method==='POST'||method==='PATCH')) {
         const input = await unpack(req,12_400_000)

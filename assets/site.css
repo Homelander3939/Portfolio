@@ -518,6 +518,8 @@ footer{background:#101012;border-top:1px solid var(--line)}
 .article-copy a,.article-header a{color:#ff9c78;text-decoration:underline;text-underline-offset:.2em}
 .article-copy pre{max-width:100%;overflow:auto;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 .article-copy blockquote{margin-inline:0;padding-inline-start:1em;border-inline-start:2px solid var(--orange)}
+.article-copy .inline-image{display:block;max-width:100%;max-height:78dvh;object-fit:contain;border-radius:10px;margin-inline:auto}
+.article-copy .inline-video{display:block;width:100%;aspect-ratio:16/9;max-height:78dvh;background:#090a0b;border:0;border-radius:10px}
 .article-copy .post-tags{list-style:none;display:flex;flex-wrap:wrap;padding:0;gap:8px;margin-top:28px}
 .post-tags li{border:1px solid #444;border-radius:20px;padding:2px 10px;font-size:13px}
 .article-related{border-top:1px solid var(--line);padding-top:24px}

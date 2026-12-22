@@ -37,6 +37,7 @@ export const fields = {
 export const articleLanguages = post => languages.filter(lang=>post[lang])
 export const articleTitle = post => post[articleLanguages(post)[0]]?.title ?? post.slug
 export const imageField = z.string().regex(/^assets\/(?:blog\/[a-z0-9-]+\.jpg|[a-z0-9-]+\.webp)$/)
+export const mediaPath = /^assets\/blog\/media\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-f0-9]{32}\.(?:jpg|mp4|webm))$/
 const draftOptions = {
   publishedVersion: z.iso.datetime().optional(),
   revision: z.iso.datetime().nullable().optional(),
@@ -69,14 +70,58 @@ const postSchema = z.object({
 export const escapeHtml = value => String(value).replaceAll('&','&amp;')
   .replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const markdown = new MarkdownIt({html:false, linkify:false})
-// The article template provides the only H1. Images use the validated cover field.
-markdown.disable(['image','lheading'])
-export function renderMarkdown(body) {
-  const tokens = markdown.parse(body,{})
+// Inline media uses Markdown images. The optional "video" title selects a player.
+markdown.disable('lheading')
+function embedUrl(url) {
+  const host = url.hostname.replace(/^www\./,'')
+  if (['youtube.com','m.youtube.com','youtu.be','youtube-nocookie.com'].includes(host)) {
+    const id = url.pathname==='/watch' ? url.searchParams.get('v') : url.pathname.split('/').at(-1)
+    if (/^[A-Za-z0-9_-]{11}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/'+id
+  }
+  if (['vimeo.com','player.vimeo.com'].includes(host)) {
+    const id = url.pathname.split('/').filter(Boolean).at(-1)
+    if (/^\d+$/.test(id)) {
+      const hash = url.searchParams.get('h')
+      return 'https://player.vimeo.com/video/'+id+(/^[a-f0-9]+$/i.test(hash)?'?h='+hash:'')
+    }
+  }
+}
+markdown.renderer.rules.image = (tokens,index,options,env,self) => {
+  const token = tokens[index]
+  const source = token.attrGet('src')
+  const alt = self.renderInlineAsText(token.children,options,env).trim()
+  const video = token.attrGet('title')==='video'
+  const local = mediaPath.exec(source)
+  let url, src
+  if (local) {
+    if (video === source.endsWith('.jpg')) return escapeHtml(alt)
+    src = env.assetBase+source
+    env.files?.add(source)
+  } else {
+    try { url = new URL(source) } catch { return escapeHtml(alt) }
+    if (url.protocol!=='https:' || url.username || url.password) return escapeHtml(alt)
+    src = url.href
+  }
+  const marker = env.preview && local ? ` data-article-asset="${escapeHtml(source)}"` : ''
+  if (!video) return `<img class="inline-image" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"${marker}>`
+  const label = escapeHtml(alt || 'Article video')
+  const player = url && embedUrl(url)
+  if (player) return `<iframe class="inline-video" src="${escapeHtml(player)}" title="${label}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+  return `<video class="inline-video" src="${escapeHtml(src)}" aria-label="${label}" controls playsinline preload="none"${marker}><a href="${escapeHtml(src)}">${label}</a></video>`
+}
+export function renderMarkdown(body,{assetBase='',files,preview=false}={}) {
+  const env = {assetBase,files,preview}
+  const tokens = markdown.parse(body,env)
   for (const token of tokens) {
     if (token.tag === 'h1') token.tag = 'h2'
   }
-  return markdown.renderer.render(tokens,markdown.options,{})
+  return markdown.renderer.render(tokens,markdown.options,env)
+}
+
+export function articleMedia(post) {
+  const files = new Set()
+  for (const lang of articleLanguages(post)) renderMarkdown(post[lang].body,{files})
+  return files
 }
 
 export function loadPosts(root) {
@@ -86,6 +131,9 @@ export function loadPosts(root) {
     const post = postSchema.parse(JSON.parse(readFileSync(join(folder,name),'utf8')))
     if (name !== post.slug+'.json') throw Error('Article filename does not match its slug: '+name)
     if (!existsSync(join(root,post.image))) throw Error('Cover image missing for '+post.slug)
+    for (const asset of articleMedia(post)) {
+      if (!existsSync(join(root,asset))) throw Error('Inline media missing for '+post.slug)
+    }
     return post
   }).sort((a,b)=>b.published.localeCompare(a.published)||a.slug.localeCompare(b.slug))
 }

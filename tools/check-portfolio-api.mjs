@@ -259,14 +259,84 @@ try {
   await click('Close preview')
   await click('English')
   await page.locator('[lang=en].edition [data-field=title]').fill('The revised article from the test')
+  const englishBody=page.locator('[lang=en].edition [data-field=body]')
+  await englishBody.press('Control+End')
+  const media=page.locator('#insert-media')
+  async function insertMedia(kind,{description,url,file}){
+    await click('Add '+kind)
+    if(file){
+      await media.locator('[name=source]').selectOption('upload')
+      await media.locator('[name=file]').setInputFiles(file)
+    }else await media.locator('[name=url]').fill(url)
+    await media.locator('[name=description]').fill(description)
+    await media.getByRole('button',{name:'Insert into article'}).click()
+    await media.waitFor({state:'hidden',timeout:15000}).catch(async error=>{
+      throw Error(await media.locator('#media-status').textContent(),{cause:error})
+    })
+  }
+  const clip=await page.evaluate(async()=>{
+    const canvas=document.createElement('canvas')
+    canvas.width=96
+    canvas.height=54
+    const paint=canvas.getContext('2d')
+    const stream=canvas.captureStream(15)
+    const recorder=new MediaRecorder(stream,{mimeType:'video/webm'})
+    const chunks=[]
+    const done=new Promise(resolve=>recorder.onstop=resolve)
+    recorder.ondataavailable=event=>chunks.push(event.data)
+    recorder.start()
+    for(const color of ['#ff905c','#191c21','#65d7c5']){
+      paint.fillStyle=color
+      paint.fillRect(0,0,96,54)
+      await new Promise(resolve=>setTimeout(resolve,100))
+    }
+    recorder.stop()
+    await done
+    stream.getTracks().forEach(track=>track.stop())
+    return Array.from(new Uint8Array(await new Blob(chunks).arrayBuffer()))
+  })
+  await insertMedia('image',{description:'Uploaded calendar',file:{name:'calendar.jpg',mimeType:'image/jpeg',buffer:coverBytes}})
+  await insertMedia('image',{description:'Linked project screenshot',url:base+'assets/smartbookly.webp'})
+  await insertMedia('video',{description:'Uploaded clip',file:{name:'clip.webm',mimeType:'video/webm',buffer:Buffer.from(clip)}})
+  await insertMedia('video',{description:'Linked video',url:'https://youtu.be/dQw4w9WgXcQ'})
+  const staged=[...(await englishBody.inputValue()).matchAll(/assets\/blog\/media\/[^>]+/g)].map(match=>match[0])
+  assert.equal(staged.length,2)
+  for(const path of staged){
+    await assert.rejects(output(path))
+    await request('media?path='+encodeURIComponent(path),{expected:401})
+  }
   await click('Save draft')
   await page.getByText(/Draft saved/).waitFor()
+  await page.setViewportSize({width:390,height:740})
+  await click('Preview')
+  const preview=page.locator('#preview')
+  await preview.getByRole('img',{name:'Uploaded calendar'}).waitFor()
+  await page.waitForFunction(()=>document.querySelector('#preview img[alt="Uploaded calendar"]')?.src.startsWith('blob:'))
+  await page.waitForFunction(()=>document.querySelector('#preview video')?.src.startsWith('blob:'))
+  assert.equal(await preview.locator('iframe').count(),1)
+  assert.match(await preview.locator('iframe').getAttribute('src'),/^https:\/\/www\.youtube-nocookie\.com\/embed\//)
+  assert.equal(await preview.locator('.preview-copy').evaluate(node=>getComputedStyle(node).color),'rgb(231, 234, 240)')
+  await preview.evaluate(node=>node.scrollTop=node.scrollHeight)
+  assert(await preview.getByRole('button',{name:'Close preview'}).evaluate(button=>{
+    const bounds=button.getBoundingClientRect()
+    const pane=button.closest('dialog').getBoundingClientRect()
+    return bounds.top>=pane.top&&bounds.bottom<=pane.bottom
+  }))
+  await click('Close preview')
+  await page.setViewportSize({width:1440,height:980})
   await page.waitForFunction(()=>!document.querySelector('#publish').disabled)
   await request('publish',{token,body:{slug:'start-with-the-booking',revision:'2000-01-01T00:00:00.000Z',confirmed:true},expected:400})
   page.on('dialog',dialog=>dialog.accept())
   await click('Publish')
   await page.getByText(/Production is deploying/).waitFor({timeout:15000}).catch(async e=>{console.log(await page.locator('#notice').textContent());throw e})
   assert.match(await output('blog/start-with-the-booking/index.html'),/The revised article from the test/)
+  const publishedMedia=await output('blog/start-with-the-booking/index.html')
+  assert.match(publishedMedia,/alt="Linked project screenshot"/)
+  assert.match(publishedMedia,/<video class="inline-video"/)
+  for(const path of staged){
+    assert(publishedMedia.includes('../../'+path))
+    await exec('git',['--git-dir',remote,'cat-file','-e','main:'+path])
+  }
   const slug='start-with-the-booking'
   const post=await request('article?source=published&slug='+slug,{token})
   const revised={slug,series:post.series,tags:post.tags,en:{...post.en,title:'Private edits'},ka:post.ka,uk:post.uk}
