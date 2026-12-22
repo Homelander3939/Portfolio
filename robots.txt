@@ -1,5 +1,6 @@
-# This policy is effective when served at the host root.
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /portfolio-api/
 
-Sitemap: https://homelander3939.github.io/Portfolio/sitemap.xml
+Sitemap: https://ananiadevsurashvili.com/sitemap.xml

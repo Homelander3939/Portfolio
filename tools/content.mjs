@@ -2,7 +2,8 @@ import { loadCopy } from './site-copy.mjs'
 
 // One source of copy for the site, CVs, structured data and plain-text profiles.
 // Set SITE_URL when building for a custom domain. Preserve subdirectories on Pages.
-const location = new URL(process.env.SITE_URL || 'https://homelander3939.github.io/Portfolio/')
+export const productionSite = 'https://ananiadevsurashvili.com/'
+const location = new URL(process.env.SITE_URL || productionSite)
 if (location.protocol !== 'https:' || location.search || location.hash || location.username || location.password) {
   throw Error('SITE_URL must be an HTTPS site URL without credentials, query or fragment')
 }

@@ -154,11 +154,11 @@ document.querySelector('#preview-en').onclick = ()=>run(()=>showPreview('en'))
 document.querySelector('#preview-ka').onclick = ()=>run(()=>showPreview('ka'))
 document.querySelector('#publish').onclick = ()=>run(async()=>{
   if (!savedSlug || dirty) throw Error('Save the draft before publishing.')
-  if (!confirm('Publish “'+savedSlug+'” on GitHub Pages?')) return
+  if (!confirm('Publish “'+savedSlug+'” to production?')) return
   message('Building and pushing the saved article…')
   const result = await api('publish',{slug:savedSlug,confirmed:true})
   await refresh()
-  message(result.commit ? 'Pushed '+result.commit.slice(0,7)+'. GitHub Pages is deploying the article.' : 'This revision has already been pushed.')
+  message(result.commit ? 'Pushed '+result.commit.slice(0,7)+'. Production is deploying the article.' : 'This revision has already been pushed.')
   for (const [lang,url] of Object.entries(result.urls)) {
     const link = document.createElement('a')
     link.href = url

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a new portfolio production release
+
+[Timer]
+OnBootSec=20s
+OnUnitInactiveSec=30s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

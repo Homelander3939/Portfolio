@@ -6,7 +6,8 @@ import { base, profile } from './content.mjs'
 import { blogRoute, escapeHtml, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown } from './blog-content.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const api = new URL(process.env.PORTFOLIO_API_URL || 'https://api.sportsbriefly.com/portfolio-api/')
+const preview = process.env.PORTFOLIO_PREVIEW === '1'
+const api = new URL(process.env.PORTFOLIO_API_URL || 'portfolio-api/', base)
 if (api.protocol !== 'https:' || api.username || api.password || api.search || api.hash) throw Error('PORTFOLIO_API_URL must be a clean HTTPS URL')
 const apiBase = api.href.replace(/\/*$/,'/')
 const posts = loadPosts(root)
@@ -142,9 +143,9 @@ function page(p, project, body, blog) {
   <meta name="description" content="${escape(description)}">
   <meta name="author" content="${escape(name)}">
   <meta name="theme-color" content="#0b0b0c">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="portfolio-api" content="${apiBase}">
-  <meta name="portfolio-root" content="${base}">
+  <meta name="robots" content="${preview?'noindex, follow':'index, follow, max-image-preview:large, max-snippet:-1'}">
+  ${preview?'':`<meta name="portfolio-api" content="${apiBase}">
+  <meta name="portfolio-root" content="${base}">`}
   <link rel="canonical" href="${url}">
   ${[...equivalents,'x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${base+equivalent(l==='x-default'?defaultLanguage:l)}">`).join('\n  ')}
   <link rel="alternate" type="application/rss+xml" title="${escape(p.labels.rss)}" href="${prefix}${blogRoute(lang)}feed.xml">
@@ -488,16 +489,22 @@ for (const p of profiles) {
   </item>`).join('\n')}
 </channel></rss>`)
 }
+const sitemapUrls = new Set(urls)
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map(url=>{
   const entry = posts.find(post=>languages.some(lang=>url===base+blogRoute(lang,post.slug)))
-  return `  <url><loc>${url}</loc>${entry?`<lastmod>${entry.updated}</lastmod>`:''}</url>`
+  const path = url.slice(base.length).replace(/^ka\//,'')
+  const alternatives = [['en',base+path],['ka',base+'ka/'+path]].filter(([,href])=>sitemapUrls.has(href))
+  const hrefLang = [...alternatives,['x-default',alternatives[0][1]]]
+  return `  <url><loc>${escapeHtml(url)}</loc>${entry?`<lastmod>${entry.updated}</lastmod>`:''}${hrefLang.map(([lang,href])=>
+    `<xhtml:link rel="alternate" hreflang="${lang}" href="${escapeHtml(href)}" />`).join('')}</url>`
 }).join('\n')}
 </urlset>`)
-write('robots.txt',`# This policy is effective when served at the host root.
-User-agent: *
+write('robots.txt',`User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /portfolio-api/
 
 Sitemap: ${base}sitemap.xml`)
 write('admin/config.js','globalThis.portfolioAdmin = '+JSON.stringify({api:apiBase,site:base})+';')
@@ -532,6 +539,15 @@ ${p.jobs.map(j=>`- ${j.company} — ${j.role} (${j.date}). ${j.text}`).join('\n'
 ${p.education.map(row=>'- '+row.join(', ')).join('\n')}
 ${p.credentials.map(row=>'- '+row.join(', ')).join('\n')}
 - ${p.languages}
+${localizedPosts(p.lang).map(post=>`
+## ${post[p.lang].title}
+
+- [${post[p.lang].title}](${base+blogRoute(p.lang,post.slug)})
+
+> ${post[p.lang].description}
+
+${post[p.lang].body.replaceAll('{{site}}',absolute(p.lang))}
+`).join('\n')}
 `:''}`
 write('llms.txt',sections(profiles[0],false)+`
 ## More

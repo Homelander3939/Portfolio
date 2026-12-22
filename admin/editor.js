@@ -116,7 +116,7 @@ function confirmDeletion(post) {
   }
   const label = published?'Delete article':'Delete draft'
   const effect = published
-    ? 'All published languages and any saved draft will be removed when GitHub Pages deploys the update.'
+    ? 'All published languages and any saved draft will be removed when the production site deploys the update.'
     : 'The private draft will be deleted. Any published version will stay online.'
   const unsaved = writing && selected.slug===post.slug
     ? ' Unsaved edits in this editor will also be discarded.'
@@ -151,7 +151,7 @@ $('#delete-form').onsubmit=async event=>{
     const result=await request('article',target,'DELETE')
     $('#delete-article').close()
     if (selected.slug===target.slug && (target.source==='published'||source==='draft')) await fill()
-    const message=result.commit?'Article deleted. GitHub Pages is deploying the update.':
+    const message=result.commit?'Article deleted. The production site is deploying the update.':
       target.source==='draft'?'Draft deleted.':'Article already removed.'
     const feedback=message+(result.draftCleanupFailed?' The private draft is still in the library.':'')
     try {
@@ -342,7 +342,7 @@ $('#publish').onclick=()=>runEditor(async()=>{
   const result=await request('publish',{slug:selected.slug,confirmed:true,revision:selected.saved})
   source='published'
   selected=await request('article?slug='+selected.slug+'&source=published')
-  notice.textContent=result.commit?'Pushed '+result.commit.slice(0,7)+'. Pages is deploying.':'Already published.'
+  notice.textContent=result.commit?'Pushed '+result.commit.slice(0,7)+'. Production is deploying.':'Already published.'
   for(const [key,url] of Object.entries(result.urls)){
     const link=el('a',' Open '+key.toUpperCase()+' ↗')
     link.href=url

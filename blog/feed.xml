@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
   <title>Anania Devsurashvili · Blog</title>
-  <link>https://homelander3939.github.io/Portfolio/blog/</link>
+  <link>https://ananiadevsurashvili.com/blog/</link>
   <description>Articles about Agile, AI and software.</description>
   <language>en</language>
   <item>
     <title>The Role of the Servant Leader in the Age of AI</title>
-    <link>https://homelander3939.github.io/Portfolio/blog/servant-leader-in-the-age-of-ai/</link>
-    <guid>https://homelander3939.github.io/Portfolio/blog/servant-leader-in-the-age-of-ai/</guid>
+    <link>https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/</link>
+    <guid>https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/</guid>
     <pubDate>Mon, 21 Dec 2026 18:00:50 GMT</pubDate>
     <description>From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.</description>
     <category>Servant Leadership</category><category>AI</category><category>Agile coaching</category>

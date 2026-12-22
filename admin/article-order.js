@@ -95,7 +95,7 @@ orderForm.onsubmit = async event=>{
     const result=await request('article-order',{order:useNewest?null:orderSlugs,revision:orderSnapshot.revision})
     orderDialog.close()
     adminStatus.textContent=result.commit
-      ? 'Order saved. GitHub Pages is deploying both homepages and blog pages.'
+      ? 'Order saved. Production is deploying both homepages and blog pages.'
       : 'This order is already saved.'
   } catch(error) {
     if (session) orderStatus.textContent=error.message

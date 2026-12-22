@@ -2,26 +2,26 @@
 
 > I’ve worked in IT for 8 years, including 6 years leading and coaching software teams. I’ve helped a team of interns deliver two internal platforms. I also build business software and automate publishing workflows.
 
-- [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://homelander3939.github.io/Portfolio/)
-- [CV (PDF)](https://homelander3939.github.io/Portfolio/assets/Anania-Devsurashvili-CV-EN.pdf)
+- [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://ananiadevsurashvili.com/)
+- [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-EN.pdf)
 - Open to full-time & contract work · Tbilisi, Georgia
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/)
-- [University teaching](https://homelander3939.github.io/Portfolio/#impact) — I’ve been a professor in Alte University’s Faculty of Information Technology for more than three years. I teach IT project management and artificial intelligence. I use both in my own work, from helping software teams plan releases to building AI tools for newsrooms.
+- [University teaching](https://ananiadevsurashvili.com/#impact) — I’ve been a professor in Alte University’s Faculty of Information Technology for more than three years. I teach IT project management and artificial intelligence. I use both in my own work, from helping software teams plan releases to building AI tools for newsrooms.
 - ananiadevsurashvili@gmail.com
 
 ## Blog
 
-- [All articles](https://homelander3939.github.io/Portfolio/blog/)
-- [The Role of the Servant Leader in the Age of AI](https://homelander3939.github.io/Portfolio/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
+- [All articles](https://ananiadevsurashvili.com/blog/)
+- [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
 
 ## Projects
 
-- [TechNewsList](https://homelander3939.github.io/Portfolio/work/technewslist/): An AI-assisted newsroom with editorial checks across five languages. Founder & AI product manager. I defined separate checks for research, drafting, translation and distribution. I set rules for when an AI agent should pause for review and when it can continue to the next step. TechNewsList publishes in five languages. I can check which edition or translation needs attention and review reader traffic separately from automated visits. https://technewslist.com/en
-- [SmartBookly](https://homelander3939.github.io/Portfolio/work/smartbookly/): A booking calendar, CRM and AI assistant for small teams. Founder & lead developer. I built SmartBookly around the appointment. I connected bookings, customer records, tasks and team chat, then added an assistant that can find a record or create a task from a request. A team can take an online booking, schedule a follow-up and review activity in the same workspace. The assistant is available in chat, by phone and through Telegram. https://smartbookly.com/
-- [Devso Labs](https://homelander3939.github.io/Portfolio/work/devsolabs/): A project estimator and AI advisor for planning software builds. Creator & product designer. I created Devso Labs so visitors can start with a business problem, choose a type of product and try different combinations of features. I included an AI advisor for people who need help defining the first version. Visitors can see how features and timing change the estimate. They can bring that shortlist to the first conversation and discuss the trade-offs with a developer. https://devsolabs.com/
-- [HRHubly](https://homelander3939.github.io/Portfolio/work/hrhubly/): Custom hiring tests, automated scoring and candidate tracking. Founder & lead developer. I built a test editor for timed assessments with text, images and multiple-choice questions. I connected test assignments and results to the candidate pipeline. Recruiters can assign assessments in bulk, compare scores and export reports for hiring managers. The hiring team makes the final decision. https://www.hrhubly.com/
-- [SportsBriefly](https://homelander3939.github.io/Portfolio/work/sportsbriefly/): Daily sports coverage across articles, social posts and video. Founder & AI product manager. I designed the daily workflow around separate article, social and video steps. Each has its own checks, so I can tell what was drafted, what was sent and what actually went live. Readers can scan scores, fixtures and the day’s main stories in a short briefing. I can investigate an incomplete video or post without resending the whole edition. https://sportsbriefly.com/en
-- [Front Line](https://homelander3939.github.io/Portfolio/work/front-line/): A map-based strategy game with persistent progress and adaptive graphics. Game design & development. I worked on the link between the map, headquarters, treasury and commander progression. The game adjusts visual effects to the device and saves each commander’s progress. Players can open a link, start a fictional campaign on a real map and return to their saved decisions in another session. The leaderboard gives them a way to compare progress. https://liberation-campaign.lovable.app/
+- [TechNewsList](https://ananiadevsurashvili.com/work/technewslist/): An AI-assisted newsroom with editorial checks across five languages. Founder & AI product manager. I defined separate checks for research, drafting, translation and distribution. I set rules for when an AI agent should pause for review and when it can continue to the next step. TechNewsList publishes in five languages. I can check which edition or translation needs attention and review reader traffic separately from automated visits. https://technewslist.com/en
+- [SmartBookly](https://ananiadevsurashvili.com/work/smartbookly/): A booking calendar, CRM and AI assistant for small teams. Founder & lead developer. I built SmartBookly around the appointment. I connected bookings, customer records, tasks and team chat, then added an assistant that can find a record or create a task from a request. A team can take an online booking, schedule a follow-up and review activity in the same workspace. The assistant is available in chat, by phone and through Telegram. https://smartbookly.com/
+- [Devso Labs](https://ananiadevsurashvili.com/work/devsolabs/): A project estimator and AI advisor for planning software builds. Creator & product designer. I created Devso Labs so visitors can start with a business problem, choose a type of product and try different combinations of features. I included an AI advisor for people who need help defining the first version. Visitors can see how features and timing change the estimate. They can bring that shortlist to the first conversation and discuss the trade-offs with a developer. https://devsolabs.com/
+- [HRHubly](https://ananiadevsurashvili.com/work/hrhubly/): Custom hiring tests, automated scoring and candidate tracking. Founder & lead developer. I built a test editor for timed assessments with text, images and multiple-choice questions. I connected test assignments and results to the candidate pipeline. Recruiters can assign assessments in bulk, compare scores and export reports for hiring managers. The hiring team makes the final decision. https://www.hrhubly.com/
+- [SportsBriefly](https://ananiadevsurashvili.com/work/sportsbriefly/): Daily sports coverage across articles, social posts and video. Founder & AI product manager. I designed the daily workflow around separate article, social and video steps. Each has its own checks, so I can tell what was drafted, what was sent and what actually went live. Readers can scan scores, fixtures and the day’s main stories in a short briefing. I can investigate an incomplete video or post without resending the whole edition. https://sportsbriefly.com/en
+- [Front Line](https://ananiadevsurashvili.com/work/front-line/): A map-based strategy game with persistent progress and adaptive graphics. Game design & development. I worked on the link between the map, headquarters, treasury and commander progression. The game adjusts visual effects to the device and saves each commander’s progress. Players can open a link, start a fictional campaign on a real map and return to their saved decisions in another session. The leaderboard gives them a way to compare progress. https://liberation-campaign.lovable.app/
 
 ## Work experience
 
@@ -44,30 +44,91 @@
 - PAL I, Professional Agile Leadership I, Scrum.org
 - Georgian (native), English (professional), Russian (basic)
 
+## The Role of the Servant Leader in the Age of AI
+
+- [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/)
+
+> From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
+
+In Hermann Hesse’s 1932 novella *The Journey to the East*, the central figure is an unlikely one: Leo. Throughout the expedition he works as the group’s servant — carrying bags, handling everyday chores, and quietly holding the travelers together with his calm human presence. Everything works until Leo suddenly disappears. Without him, trust erodes, the group falls apart, and the journey collapses. Years later, the narrator finds Leo again and discovers that the servant was in fact the titular head and guiding spirit of the Order that sponsored the expedition all along.
+
+That story inspired Robert K. Greenleaf, former Director of Management Research at AT&T, to write his 1970 essay *The Servant as Leader* and introduce the concept of **Servant Leadership**.
+
+Today, with AI changing how we build products almost every month, a fifty-year-old philosophy might sound outdated at first glance. In reality, the opposite is happening: in an environment defined by constant turbulence, rapid shifts, and deep uncertainty, the role of the Scrum Master as a servant leader moves straight to the one frontier technology cannot automate — the human layer.
+
+## What servant leadership actually means (and why it is not passive)
+
+Greenleaf’s definition is direct, yet often misunderstood: *“The servant-leader is servant first. It begins with the natural feeling that one wants to serve, to serve first. Then conscious choice brings one to aspire to lead.”* His “best test” has nothing to do with authority or titles: **Do those served grow as persons? Do they become wiser, freer, and more autonomous?**
+
+In management research, Dirk van Dierendonck (*Journal of Management*, 2011) synthesized decades of empirical work into six core servant-leader behaviors: empowering and developing people, humility, authenticity, interpersonal acceptance, providing direction, and stewardship.
+
+One misconception still shows up in Agile teams: people hear “servant” and picture a passive facilitator who schedules meetings, tidies up Jira boards, and avoids hard conversations. That is exactly why Ken Schwaber and Jeff Sutherland updated the **2020 Scrum Guide** to describe Scrum Masters as **“true leaders who serve the Scrum Team and the larger organization.”** If a Scrum Master’s job were only updating boards and collecting status updates, AI agents could replace it tomorrow. Real servant leadership operates on an entirely different level.
+
+## The real boundary: what can be automated and what cannot
+
+Let’s be honest: developers and technical teams were already doing automatable work pretty well manually. Writing standard code, drafting routine documentation, breaking down tickets, summarizing sprint metrics — that mechanical layer is simply getting faster and cheaper with AI.
+
+What actually brings a team and a product to life is not automatable. **Emotions, feelings, trust, genuine human relationships, and real creativity** are the least replaceable elements in any organization. No model can sense when a team is quietly burning out, pick up on unspoken friction between two teammates, or generate the genuine human energy that keeps people backing each other up on a hard week.
+
+As Harvard Business School professor Rembrand Koning emphasized in 2025, AI does not make the final call — human judgment and context remain decisive. Greenleaf also warned back in 1970 that the person at the top of a rigid pyramid has no colleagues, only subordinates, cutting them off from ground truth. In the AI era, that trap becomes even sharper: when human connection fades, polished AI-generated reports can easily mask real organizational fractures.
+
+## Navigating constant turbulence and uncertainty
+
+Teams today are not operating on calm, predictable ground. We are working inside nonstop volatility: tools shift every month, priorities pivot mid-quarter, and people naturally carry quiet uncertainty about their roles and stability. At the same time, heavy individual work with AI tools makes it dangerously easy for teammates to retreat behind screens and prompts, shrinking real human interaction.
+
+In that kind of storm, old-school command-and-control leadership breaks down — no manager can honestly predict what the landscape will look like twelve months out. What teams actually need is someone who helps them **navigate ambiguity**: not with false certainty, but with steadiness, clarity, and a culture where nobody is left to figure it out alone.
+
+That is where Hesse’s Leo matters most: when the terrain shakes and the map is incomplete, the team needs a leader who holds the group together from the inside.
+
+## How a servant leader must work in the AI era: five practical pillars
+
+From hands-on experience as a Scrum Master, Agile coach, and AI product builder, servant leadership today rests on five non-automatable pillars:
+
+1. **Real relationships and genuine team building:** Team building is not a checkbox corporate event. It is building real space where people know each other as humans, not just avatars on a Jira board. When genuine camaraderie and trust exist, a team can absorb volatility together instead of fracturing under pressure.
+2. **Authentic networking and organizational bridges:** A servant leader connects engineers, Product Owners, designers, and stakeholders through real human relationships — not just formal ceremonies. The toughest blockers that sit stuck in official workflows for weeks often get solved in one honest five-minute conversation between two people who actually trust each other.
+3. **Emotional intelligence and psychological safety:** Amid constant change, people need a safe environment to test AI tools openly, admit when something fails, and speak up before burnout hits. Servant leaders read the emotional temperature of the room and act long before a metric flags a problem.
+4. **Protecting creativity and human autonomy:** The quiet danger of AI adoption is letting teams default to machine outputs and dull their own critical, creative instincts. Servant leaders protect space for original thinking, experimentation, and personal growth — using technology to amplify human craft rather than replace it.
+5. **Removing systemic blockers and practicing foresight:** Writing code three times faster with AI agents changes very little if work still waits a week on unclear priorities or cross-team dependencies. Greenleaf called a failure of foresight an ethical failure. A Scrum Master watches the whole delivery flow, clarifies the rules of the game, and clears the organizational friction no algorithm can fix.
+
+## The takeaway
+
+Tools have always evolved, from the printing press to AI agents, and automatable work will only get faster and cheaper. Everything that depends on being human — emotion, trust, genuine relationships, real networking, creativity, and standing beside each other through turbulence — becomes more valuable by the day.
+
+In the age of AI, the mission of the Scrum Master and servant leader is not to compete with automation. It is to be the team’s modern Leo — keeping orientation in uncertainty, connecting people in meaningful ways, and building a culture where AI serves the team, not the other way around.
+
+## References
+
+- Hermann Hesse, *The Journey to the East* (*Die Morgenlandfahrt*), 1932.
+- Robert K. Greenleaf, *The Servant as Leader*, 1970.
+- Dirk van Dierendonck, “Servant Leadership: A Review and Synthesis,” *Journal of Management*, 37(4), 1228–1261, 2011.
+- Ken Schwaber & Jeff Sutherland, *The Scrum Guide*, 2020.
+- Rembrand M. Koning (Harvard Business School, Institute for Business in Global Society), “AI won’t make the call: Why human judgment still drives innovation,” 2025.
+
+
 # ანანია დევსურაშვილი
 
 > IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში. სტაჟიორების გუნდს ორი შიდა პლატფორმის შექმნაში დავეხმარე. ასევე ვქმნი ბიზნესპროგრამებს და ვმუშაობ საგამომცემლო პროცესების ავტომატიზაციაზე.
 
-- [ანანია დევსურაშვილი | Scrum Master და Agile ქოუჩი](https://homelander3939.github.io/Portfolio/ka/)
-- [CV (PDF)](https://homelander3939.github.io/Portfolio/assets/Anania-Devsurashvili-CV-KA.pdf)
+- [ანანია დევსურაშვილი | Scrum Master და Agile ქოუჩი](https://ananiadevsurashvili.com/ka/)
+- [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-KA.pdf)
 - ღია ვარ დასაქმებისა და თანამშრომლობისთვის · თბილისი, საქართველო
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/)
-- [სწავლება უნივერსიტეტში](https://homelander3939.github.io/Portfolio/ka/#impact) — სამ წელზე მეტია, ალტე უნივერსიტეტის IT ფაკულტეტის პროფესორი ვარ. სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ორივე მიმართულებით თავადაც ვმუშაობ. დეველოპერების გუნდებს ახალი ვერსიების გამოშვების დაგეგმვაში ვეხმარები და რედაქციებისთვის AI ინსტრუმენტებს ვქმნი.
+- [სწავლება უნივერსიტეტში](https://ananiadevsurashvili.com/ka/#impact) — სამ წელზე მეტია, ალტე უნივერსიტეტის IT ფაკულტეტის პროფესორი ვარ. სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ორივე მიმართულებით თავადაც ვმუშაობ. დეველოპერების გუნდებს ახალი ვერსიების გამოშვების დაგეგმვაში ვეხმარები და რედაქციებისთვის AI ინსტრუმენტებს ვქმნი.
 - ananiadevsurashvili@gmail.com
 
 ## ბლოგი
 
-- [ყველა სტატია](https://homelander3939.github.io/Portfolio/ka/blog/)
-- [მსახური ლიდერის როლი ხელოვნური ინტელექტის ეპოქაში](https://homelander3939.github.io/Portfolio/ka/blog/servant-leader-in-the-age-of-ai/): ჰერმან ჰესეს ლეოდან თანამედროვე AI გუნდებამდე — რატომ ხდება სკრამ მასტერის, როგორც მსახური ლიდერის როლი გადამწყვეტი რყევების, გაურკვევლობისა და არაავტომატიზებადი ადამიანური ფაქტორის ეპოქაში.
+- [ყველა სტატია](https://ananiadevsurashvili.com/ka/blog/)
+- [მსახური ლიდერის როლი ხელოვნური ინტელექტის ეპოქაში](https://ananiadevsurashvili.com/ka/blog/servant-leader-in-the-age-of-ai/): ჰერმან ჰესეს ლეოდან თანამედროვე AI გუნდებამდე — რატომ ხდება სკრამ მასტერის, როგორც მსახური ლიდერის როლი გადამწყვეტი რყევების, გაურკვევლობისა და არაავტომატიზებადი ადამიანური ფაქტორის ეპოქაში.
 
 ## პროექტები
 
-- [TechNewsList](https://homelander3939.github.io/Portfolio/ka/work/technewslist/): AI-ზე დაფუძნებული რედაქცია და მასალების გადამოწმება ხუთ ენაზე. დამფუძნებელი და AI პროდუქტის მენეჯერი. კვლევის, ტექსტის მომზადების, თარგმნისა და გავრცელების ეტაპებისთვის ცალ-ცალკე განვსაზღვრე შემოწმების წესები. გავწერე, როდის უნდა დაელოდოს AI აგენტი ადამიანის შეფასებას და როდის შეუძლია მუშაობის გაგრძელება. TechNewsList ხუთ ენაზე ქვეყნდება. ვხედავ, რომელ გამოშვებას ან თარგმანს სჭირდება გადამოწმება. მკითხველების ვიზიტებს ბოტების აქტივობისგან ცალკე ვაანალიზებ. https://technewslist.com/en
-- [SmartBookly](https://homelander3939.github.io/Portfolio/ka/work/smartbookly/): ჯავშნების კალენდარი, CRM და AI ასისტენტი მცირე გუნდებისთვის. დამფუძნებელი და წამყვანი დეველოპერი. SmartBookly-ში ჯავშანს დავუკავშირე კლიენტის მონაცემები, დავალებები და გუნდის ჩატი. შემდეგ დავამატე ასისტენტი, რომელიც მოთხოვნის მიხედვით პოულობს ჩანაწერს ან ქმნის დავალებას. გუნდს ერთ სივრცეში შეუძლია ონლაინ ჯავშნის მიღება, მომდევნო ვიზიტის დაგეგმვა და აქტივობის ნახვა. ასისტენტთან დაკავშირება შესაძლებელია ჩატით, ტელეფონით და Telegram-ით. https://smartbookly.com/
-- [Devso Labs](https://homelander3939.github.io/Portfolio/ka/work/devsolabs/): პროექტის ხარჯების კალკულატორი და AI მრჩეველი. ავტორი და პროდუქტის დიზაინერი. Devso Labs-ში მომხმარებელს შეუძლია აღწეროს ამოცანა, აირჩიოს პროდუქტის ტიპი და სცადოს ფუნქციების სხვადასხვა კომბინაცია. დავამატე AI მრჩეველი, რომელიც პირველი ვერსიის დაგეგმვაში ეხმარება. მომხმარებელი ხედავს, როგორ იცვლება სავარაუდო ფასი ფუნქციებისა და ვადების მიხედვით. პირველივე შეხვედრაზე შეუძლია დეველოპერთან კონკრეტული ვარიანტები განიხილოს. https://devsolabs.com/
-- [HRHubly](https://homelander3939.github.io/Portfolio/ka/work/hrhubly/): კანდიდატების შერჩევა, ტესტების შექმნა და ავტომატური შეფასება. დამფუძნებელი და წამყვანი დეველოპერი. შევქმენი დროში შეზღუდული ტესტების რედაქტორი ტექსტური, სურათიანი და არჩევითპასუხიანი კითხვებისთვის. ტესტების გაგზავნა და შედეგები კანდიდატის პროფილს დავუკავშირე. რეკრუტერებს შეუძლიათ ტესტების ერთდროულად გაგზავნა, ქულების შედარება და ანგარიშების ექსპორტი. საბოლოო გადაწყვეტილებას შერჩევის გუნდი იღებს. https://www.hrhubly.com/
-- [SportsBriefly](https://homelander3939.github.io/Portfolio/ka/work/sportsbriefly/): ყოველდღიური სპორტული ამბები სტატიების, პოსტებისა და ვიდეოების სახით. დამფუძნებელი და AI პროდუქტის მენეჯერი. სტატიების, სოციალური პოსტებისა და ვიდეოების მომზადება ერთმანეთისგან გავმიჯნე. თითოეულ ეტაპზე ცალკე ვამოწმებ, რა მომზადდა, რა გაიგზავნა და რა გამოქვეყნდა. მკითხველი მოკლე მიმოხილვაში ნახულობს ანგარიშებს, განრიგსა და დღის მთავარ ამბებს. შემიძლია ცალკე შევამოწმო შეფერხებული ვიდეო ან პოსტი მთელი გამოშვების ხელახლა გაგზავნის გარეშე. https://sportsbriefly.com/en
-- [Front Line](https://homelander3939.github.io/Portfolio/ka/work/front-line/): სტრატეგიული თამაში პროგრესის შენახვითა და ადაპტიური გრაფიკით. თამაშის დიზაინი და პროგრამირება. ვიმუშავე რუკის, შტაბის, ბიუჯეტისა და მეთაურის განვითარების სისტემების ერთმანეთთან დაკავშირებაზე. თამაში გრაფიკულ ეფექტებს მოწყობილობის შესაძლებლობებს არგებს და თითოეული მეთაურის პროგრესს ინახავს. მოთამაშეს შეუძლია ბმულიდან გახსნას თამაში, რეალურ რუკაზე დაიწყოს გამოგონილი კამპანია და მოგვიანებით შენახული ადგილიდან გააგრძელოს. შედეგების შედარება რეიტინგის ცხრილშიც შეუძლია. https://liberation-campaign.lovable.app/
+- [TechNewsList](https://ananiadevsurashvili.com/ka/work/technewslist/): AI-ზე დაფუძნებული რედაქცია და მასალების გადამოწმება ხუთ ენაზე. დამფუძნებელი და AI პროდუქტის მენეჯერი. კვლევის, ტექსტის მომზადების, თარგმნისა და გავრცელების ეტაპებისთვის ცალ-ცალკე განვსაზღვრე შემოწმების წესები. გავწერე, როდის უნდა დაელოდოს AI აგენტი ადამიანის შეფასებას და როდის შეუძლია მუშაობის გაგრძელება. TechNewsList ხუთ ენაზე ქვეყნდება. ვხედავ, რომელ გამოშვებას ან თარგმანს სჭირდება გადამოწმება. მკითხველების ვიზიტებს ბოტების აქტივობისგან ცალკე ვაანალიზებ. https://technewslist.com/en
+- [SmartBookly](https://ananiadevsurashvili.com/ka/work/smartbookly/): ჯავშნების კალენდარი, CRM და AI ასისტენტი მცირე გუნდებისთვის. დამფუძნებელი და წამყვანი დეველოპერი. SmartBookly-ში ჯავშანს დავუკავშირე კლიენტის მონაცემები, დავალებები და გუნდის ჩატი. შემდეგ დავამატე ასისტენტი, რომელიც მოთხოვნის მიხედვით პოულობს ჩანაწერს ან ქმნის დავალებას. გუნდს ერთ სივრცეში შეუძლია ონლაინ ჯავშნის მიღება, მომდევნო ვიზიტის დაგეგმვა და აქტივობის ნახვა. ასისტენტთან დაკავშირება შესაძლებელია ჩატით, ტელეფონით და Telegram-ით. https://smartbookly.com/
+- [Devso Labs](https://ananiadevsurashvili.com/ka/work/devsolabs/): პროექტის ხარჯების კალკულატორი და AI მრჩეველი. ავტორი და პროდუქტის დიზაინერი. Devso Labs-ში მომხმარებელს შეუძლია აღწეროს ამოცანა, აირჩიოს პროდუქტის ტიპი და სცადოს ფუნქციების სხვადასხვა კომბინაცია. დავამატე AI მრჩეველი, რომელიც პირველი ვერსიის დაგეგმვაში ეხმარება. მომხმარებელი ხედავს, როგორ იცვლება სავარაუდო ფასი ფუნქციებისა და ვადების მიხედვით. პირველივე შეხვედრაზე შეუძლია დეველოპერთან კონკრეტული ვარიანტები განიხილოს. https://devsolabs.com/
+- [HRHubly](https://ananiadevsurashvili.com/ka/work/hrhubly/): კანდიდატების შერჩევა, ტესტების შექმნა და ავტომატური შეფასება. დამფუძნებელი და წამყვანი დეველოპერი. შევქმენი დროში შეზღუდული ტესტების რედაქტორი ტექსტური, სურათიანი და არჩევითპასუხიანი კითხვებისთვის. ტესტების გაგზავნა და შედეგები კანდიდატის პროფილს დავუკავშირე. რეკრუტერებს შეუძლიათ ტესტების ერთდროულად გაგზავნა, ქულების შედარება და ანგარიშების ექსპორტი. საბოლოო გადაწყვეტილებას შერჩევის გუნდი იღებს. https://www.hrhubly.com/
+- [SportsBriefly](https://ananiadevsurashvili.com/ka/work/sportsbriefly/): ყოველდღიური სპორტული ამბები სტატიების, პოსტებისა და ვიდეოების სახით. დამფუძნებელი და AI პროდუქტის მენეჯერი. სტატიების, სოციალური პოსტებისა და ვიდეოების მომზადება ერთმანეთისგან გავმიჯნე. თითოეულ ეტაპზე ცალკე ვამოწმებ, რა მომზადდა, რა გაიგზავნა და რა გამოქვეყნდა. მკითხველი მოკლე მიმოხილვაში ნახულობს ანგარიშებს, განრიგსა და დღის მთავარ ამბებს. შემიძლია ცალკე შევამოწმო შეფერხებული ვიდეო ან პოსტი მთელი გამოშვების ხელახლა გაგზავნის გარეშე. https://sportsbriefly.com/en
+- [Front Line](https://ananiadevsurashvili.com/ka/work/front-line/): სტრატეგიული თამაში პროგრესის შენახვითა და ადაპტიური გრაფიკით. თამაშის დიზაინი და პროგრამირება. ვიმუშავე რუკის, შტაბის, ბიუჯეტისა და მეთაურის განვითარების სისტემების ერთმანეთთან დაკავშირებაზე. თამაში გრაფიკულ ეფექტებს მოწყობილობის შესაძლებლობებს არგებს და თითოეული მეთაურის პროგრესს ინახავს. მოთამაშეს შეუძლია ბმულიდან გახსნას თამაში, რეალურ რუკაზე დაიწყოს გამოგონილი კამპანია და მოგვიანებით შენახული ადგილიდან გააგრძელოს. შედეგების შედარება რეიტინგის ცხრილშიც შეუძლია. https://liberation-campaign.lovable.app/
 
 ## სამუშაო გამოცდილება
 
@@ -89,3 +150,65 @@
 - PSK I, Professional Scrum with Kanban I, Scrum.org
 - PAL I, Professional Agile Leadership I, Scrum.org
 - ქართული (მშობლიური), ინგლისური (სამუშაო დონე), რუსული (საბაზისო)
+
+## მსახური ლიდერის როლი ხელოვნური ინტელექტის ეპოქაში
+
+- [მსახური ლიდერის როლი ხელოვნური ინტელექტის ეპოქაში](https://ananiadevsurashvili.com/ka/blog/servant-leader-in-the-age-of-ai/)
+
+> ჰერმან ჰესეს ლეოდან თანამედროვე AI გუნდებამდე — რატომ ხდება სკრამ მასტერის, როგორც მსახური ლიდერის როლი გადამწყვეტი რყევების, გაურკვევლობისა და არაავტომატიზებადი ადამიანური ფაქტორის ეპოქაში.
+
+ჰერმან ჰესეს 1932 წლის მცირე რომანში „მოგზაურობა აღმოსავლეთში“ (*The Journey to the East*) ერთი უცნაური პერსონაჟი ჩანს — ლეო. მთელი ექსპედიციის განმავლობაში ის ჯგუფის მსახურია: ბარგს ატარებს, ყოველდღიურ წვრილმან საქმეებს აგვარებს და, რაც მთავარია, თავისი სიმშვიდით, ადამიანური ყოფნითა და განწყობით მთელ გუნდს ერთად კრავს. ყველაფერი მუშაობს მანამ, სანამ ლეო ერთ დღეს უბრალოდ არ გაუჩინარდება. მისი წასვლის შემდეგ ჯგუფი იშლება, ნდობა ქრება და მოგზაურობა ჩერდება. წლების შემდეგ მთხრობელი ლეოს ისევ პოულობს და აღმოაჩენს, რომ „მსახური“ სინამდვილეში მთელი იმ ორდენის ლიდერი და სულისჩამდგმელი ყოფილა, რომელმაც ეს ექსპედიცია წამოიწყო.
+
+სწორედ ამ ისტორიამ შთააგონა AT&T-ის მენეჯმენტის კვლევის ყოფილი დირექტორი, რობერტ გრინლიფი, რომ 1970 წელს დაეწერა თავისი კლასიკური ესე „მსახური, როგორც ლიდერი“ (*The Servant as Leader*) და ჩამოეყალიბებინა **Servant Leadership**-ის (მსახური ლიდერობის) კონცეფცია.
+
+დღეს, როცა ხელოვნური ინტელექტი ყოველ თვე ცვლის პროდუქტების შექმნის წესებს, ერთი შეხედვით შეიძლება გვეგონოს, რომ ნახევარი საუკუნის წინანდელი ფილოსოფია დროს ჩამორჩა. რეალურად კი პირიქით ხდება: მუდმივი რყევების, სწრაფი ცვალებადობისა და გაურკვევლობის ეპოქაში სკრამ მასტერის, როგორც მსახური ლიდერის როლი არა თუ არ კარგავს აზრს, არამედ იქ ინაცვლებს, სადაც ტექნოლოგია ყველაზე უძლურია — ადამიანურ ფაქტორში.
+
+## რას ნიშნავს მსახური ლიდერობა სინამდვილეში (და რატომ არ არის ის „გუნდის მდივანი“)
+
+გრინლიფის ფორმულა მარტივია, მაგრამ ხშირად არასწორად ესმით: *„მსახური ლიდერი პირველ რიგში მსახურია. ყველაფერი იწყება ბუნებრივი სურვილით, რომ სხვებს დაეხმარო; შემდეგ კი გაცნობიერებული არჩევანი გიბიძგებს ლიდერობისკენ.“* მისი მთავარი ტესტიც ლიდერის ტიტულზე კი არა, გუნდის ზრდაზე გადის: **იზრდებიან თუ არა ადამიანები შენ გვერდით? ხდებიან უფრო თავისუფლები, უფრო ბრძენები და უფრო დამოუკიდებლები?**
+
+აკადემიურ ლიტერატურაში ეს კონცეფცია ყველაზე მკაფიოდ დირკ ვან დირენდონკმა შეაჯამა (*Journal of Management*, 2011). მრავალწლიანი კვლევების საფუძველზე მან მსახური ლიდერობის 6 ძირითადი საყრდენი გამოყო: ადამიანების გაძლიერება და განვითარება, თავმდაბლობა, ავთენტურობა, სხვების მიღება, მკაფიო მიმართულების მიცემა და პასუხისმგებლიანი მეურვეობა (*stewardship*).
+
+Agile გუნდებთან მუშაობისას ერთ მცდარ წარმოდგენას ძალიან ხშირად ვაწყდები: სიტყვა „მსახური“ ბევრს პასიურობაში ერევა — თითქოს სკრამ მასტერი უბრალოდ შეხვედრებს ნიშნავს, ჯირას ბორდს ალაგებს და მწვავე საუბრებს გაურბის. სწორედ ამიტომ შეცვალეს კენ შვაბერმა და ჯეფ საზერლენდმა **2020 წლის Scrum Guide**-ში ფორმულირება და სკრამ მასტერს **„ნამდვილი ლიდერი, რომელიც ემსახურება გუნდს და ორგანიზაციას“** (*true leaders who serve*) უწოდეს.
+
+მარტივ ენაზე რომ ვთქვათ, თუ სკრამ მასტერის საქმე მარტო კალენდრის მართვა და სტატუსების შეგროვება იყო, ამას AI აგენტები უკვე დღეს აკეთებენ. ნამდვილი მსახური ლიდერობა სულ სხვა სიბრტყეზეა.
+
+## მთავარი ზღვარი: რა არის ავტომატიზებადი და რა — არა
+
+მოდი რეალისტურად შევხედოთ: ავტომატიზებად საქმეს დეველოპერები და ტექნიკური გუნდები მანუალურადაც კარგად აკეთებდნენ. კოდის წერა, სტანდარტული დოკუმენტაცია, თასქების დაშლა, სპრინტის რეპორტები — ეს ყველაფერი ტექნიკური და მექანიკური ფენაა. AI-მ უბრალოდ ეს ფენა რამდენჯერმე ააჩქარა და გააიაფა.
+
+მაგრამ ის, რაც პროდუქტსა და გუნდს რეალურად აცოცხლებს, არ არის ავტომატიზებადი. **ემოციები, გრძნობები, ნდობა, ადამიანური ურთიერთობები და კრეატიულობა** — ეს ზუსტად ის სფეროებია, რომლებიც ყველაზე ნაკლებად ექვემდებარება ჩანაცვლებას. ვერც ერთი ალგორითმი ვერ იგრძნობს, როდის დაიღალა გუნდი ფსიქოლოგიურად, როდის გაჩნდა უთქმელი დაძაბულობა ორ კოლეგას შორის, ან რა მუხტი სჭირდება ადამიანებს იმისთვის, რომ რთულ დღეს ერთმანეთს მხარში დაუდგნენ.
+
+როგორც ჰარვარდის ბიზნესის სკოლის (HBS) პროფესორი რემბრანდ კონინგი აღნიშნავს (2025), AI საბოლოო გადაწყვეტილებას ვერ იღებს — გადამწყვეტი მაინც ადამიანური განსჯა (*human judgment*) და კონტექსტია. ამასთანავე, გრინლიფი ჯერ კიდევ 1970 წელს გვაფრთხილებდა, რომ მკაცრი იერარქიის წვერზე მდგომ ადამიანს კოლეგები არ ჰყავს — მხოლოდ დაქვემდებარებულები, ამიტომ მასთან რეალური სიმართლე არ აღწევს. AI ეპოქაში ეს ხაფანგი კიდევ უფრო საშიშია: თუ გუნდში ცოცხალი ადამიანური კავშირი გაწყდა, AI-ით გაპრიალებული რეპორტების მიღმა რეალურ პრობლემებს ვეღარავინ დაინახავს.
+
+## ნავიგაცია მუდმივი რყევებისა და გაურკვევლობის გარემოში
+
+დღეს ჩვენ არ ვმუშაობთ სტაბილურ, წინასწარ გაწერილ გარემოში. ეს არის მუდმივი ცვალებადობის, ტექნოლოგიური რყევებისა და გაურკვევლობის მოცემულობა: ხელსაწყოები ყოველ თვე იცვლება, ბაზრის მოთხოვნები შუა კვარტალში ტრიალდება, ადამიანებს კი ბუნებრივად უჩნდებათ კითხვები საკუთარ როლზე, მომავალსა და სტაბილურობაზე. ამას ემატება ისიც, რომ AI ინსტრუმენტებთან ინდივიდუალური მუშაობა ადამიანებს ნელ-ნელა ეკრანებს მიღმა კეტავს და ცოცხალ კომუნიკაციას ამცირებს.
+
+ზუსტად ასეთ ქარტეხილებში კარგავს ძალას ძველი, დირექტიული მენეჯმენტი — რადგან ვერც ერთი უფროსი ვეღარ იტყვის დარწმუნებით, რა იქნება ზუსტად ერთ წელიწადში. ასეთ გარემოში გუნდს სჭირდება ადამიანი, რომელიც ამ გაურკვევლობაში **ნავიგაციაში** დაეხმარება: არა ყალბი დაპირებებით, არამედ სიმშვიდით, სიცხადით და იმ გარემოს შექმნით, სადაც ადამიანები მარტო არ რჩებიან.
+
+აქ იკვეთება ჰესეს ლეოს ნამდვილი არსი: როცა გზა ბუნდოვანია და გარშემო ყველაფერი ირყევა, გუნდს სჭირდება ლიდერი, რომელიც სისტემას შიგნიდან ამაგრებს.
+
+## როგორ უნდა იმუშაოს მსახური ლიდერმა AI ეპოქაში: 5 პრაქტიკული საყრდენი
+
+პრაქტიკაში, როგორც სკრამ მასტერის, Agile ქოუჩის და AI პროდუქტების შემქმნელის გადმოსახედიდან, მსახური ლიდერის მუშაობა დღეს ხუთ არაავტომატიზებად მიმართულებაზე უნდა დადგეს:
+
+1. **ნამდვილი ურთიერთობებისა და თიმ ბილდინგის შექმნა:** თიმ ბილდინგი არ არის ფორმალური კორპორატიული ღონისძიება „პწიჩკისთვის“. ეს არის ცოცხალი სივრცის შექმნა, სადაც ადამიანები ერთმანეთს უბრალოდ ჯირას ავატარებად კი არა, რეალურ ადამიანებად იცნობენ. როცა გუნდში ნამდვილი სამეგობრო და კოლეგიალური კულტურაა, რყევებს და სტრესს გუნდი ერთად უძლებს.
+2. **ნამდვილი ნეთვორქინგი და ხიდები ორგანიზაციაში:** მსახური ლიდერი აკავშირებს დეველოპერებს, პროდუქტის ოვნერებს, დიზაინერებს და ბიზნესის სტეიკჰოლდერებს — არა მარტო ფორმალურ შეხვედრებზე, არამედ რეალური, ადამიანური ნეთვორქინგით. ხშირად ყველაზე რთული ბლოკერი, რომელიც კვირები იჭედება ფორმალურ პროცესებში, ორი ადამიანის გულწრფელი, 5-წუთიანი საუბრით წყდება.
+3. **ემოციური ინტელექტი და ფსიქოლოგიური უსაფრთხოება:** მუდმივი ცვლილებების ფონზე ადამიანებს სჭირდებათ უსაფრთხო გარემო, სადაც არ ეშინიათ ახალი AI ხელსაწყოების გატესტვის, შეცდომის აღიარების ან იმის თქმის, რომ გადაიწვნენ. მსახური ლიდერი კითხულობს გუნდის ემოციურ ტემპერატურას და წინასწარ აზღვევს იმ რისკებს, რომლებსაც ვერც ერთი მეტრიკა დროულად ვერ აჩვენებს.
+4. **კრეატიულობისა და ადამიანური ავტონომიის დაცვა:** AI ეპოქის ყველაზე დიდი საფრთხე ისაა, რომ გუნდები მზა პასუხებს დაეყრდნონ და კრიტიკული, კრეატიული აზროვნება მოადუნონ. მსახური ლიდერი ადამიანებს უტოვებს სივრცეს ექსპერიმენტებისთვის, ორიგინალური იდეებისთვის და ზრდისთვის — რომ ტექნოლოგიამ გააძლიეროს მათი ნიჭი და არა ჩაანაცვლოს მათი აზროვნება.
+5. **სისტემური ბლოკერების მოხსნა და წინდახედულება (*Foresight*):** აზრი არ აქვს AI აგენტებით კოდი სამჯერ სწრაფად დაიწეროს, თუ თასქი მერე ერთი კვირა ბუნდოვან პრიორიტეტებს ან გუნდებს შორის დეფენდენსებს ელოდება. გრინლიფი წინდახედულების ნაკლებობას ლიდერის ეთიკურ მარცხს უწოდებდა. სკრამ მასტერი მთელ ფლოუს ხედავს, ალაგებს „თამაშის წესებს“ და ხსნის იმ ორგანიზაციულ ბარიერებს, რომლებთანაც ტექნოლოგია უძლურია.
+
+## საბოლოო ჯამში
+
+ტექნოლოგიები ყოველთვის იცვლებოდა — დაწყებული საბეჭდი დაზგიდან, დამთავრებული თანამედროვე AI აგენტებით. ავტომატიზებადი საქმე სულ უფრო სწრაფი და იაფი გახდება. მაგრამ ის, რაც ადამიანზეა დამოკიდებული — ემოცია, ნდობა, ნამდვილი ურთიერთობა, ნეთვორქინგი, კრეატიულობა და რყევებში ერთმანეთის გვერდით დგომა — სულ უფრო ძვირფასი ხდება.
+
+სწორედ ამიტომ, ხელოვნური ინტელექტის ეპოქაში სკრამ მასტერის და მსახური ლიდერის მთავარი მისია ტექნოლოგიასთან შეჯიბრი არ არის. მისი მისიაა, იყოს გუნდის „ლეო“ — ადამიანი, რომელიც გაურკვევლობაში ორიენტირს ინარჩუნებს, ადამიანებს ერთმანეთთან აკავშირებს და ქმნის ისეთ კულტურას, სადაც AI გუნდს ემსახურება და არა პირიქით.
+
+## წყაროები
+
+- Hermann Hesse, *The Journey to the East* (*Die Morgenlandfahrt*), 1932.
+- Robert K. Greenleaf, *The Servant as Leader*, 1970.
+- Dirk van Dierendonck, „Servant Leadership: A Review and Synthesis“, *Journal of Management*, 37(4), 1228–1261, 2011.
+- Ken Schwaber & Jeff Sutherland, *The Scrum Guide*, 2020.
+- Rembrand M. Koning (Harvard Business School, Institute for Business in Global Society), „AI won’t make the call: Why human judgment still drives innovation“, 2025.

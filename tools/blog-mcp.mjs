@@ -2,10 +2,11 @@ import { McpServer } from '@modelcontextprotocol/server'
 import { serveStdio } from '@modelcontextprotocol/server/stdio'
 import { z } from 'zod'
 import { draftPatch, editorFields, slugField } from './blog-content.mjs'
+import { productionSite } from './content.mjs'
 import { deleteDraft, drafts, getDraft, imageChoices, inbox, previewDraft, publishDraft, publishedPosts, saveDraft, urlsFor } from './blog-editor.mjs'
 
 const remoteToken = process.env.PORTFOLIO_API_TOKEN
-const api = new URL(process.env.PORTFOLIO_API_URL || 'https://api.sportsbriefly.com/portfolio-api/')
+const api = new URL(process.env.PORTFOLIO_API_URL || 'portfolio-api/', productionSite)
 if (remoteToken && api.protocol!=='https:') throw Error('Remote publishing requires HTTPS.')
 async function request(path, parameters, data, method=data?'POST':'GET') {
   const url = new URL(path,api.href.replace(/\/*$/,'/'))
@@ -56,7 +57,7 @@ serveStdio(()=>{
     {destructiveHint:true})
   register('portfolio_preview_draft','Render the saved draft for review before publishing.',
     z.object({slug:slugField,lang:z.enum(['en','ka'])}),({slug,lang})=>remoteToken?request('preview',{slug,lang}):previewDraft(slug,lang),readOnly)
-  register('portfolio_publish_post','Publish the saved draft to main and trigger GitHub Pages. Get the owner’s approval of the article and image. Pass the revision returned by portfolio_preview_draft so a later edit cannot be published by mistake. A pushed commit still needs its Pages deployment to finish.',
+  register('portfolio_publish_post','Publish the saved draft to main and trigger production deployment. Get the owner’s approval of the article and image. Pass the revision returned by portfolio_preview_draft so a later edit cannot be published by mistake. A pushed commit still needs its production deployment to finish.',
     z.object({slug:slugField,confirmed:z.literal(true),revision:z.iso.datetime().optional()}),
     input=>remoteToken?request('publish',null,input):publishDraft(input.slug,undefined,input.revision),
     {destructiveHint:true,openWorldHint:true})

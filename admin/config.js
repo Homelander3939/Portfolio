@@ -1,1 +1,1 @@
-globalThis.portfolioAdmin = {"api":"https://api.sportsbriefly.com/portfolio-api/","site":"https://homelander3939.github.io/Portfolio/"};
+globalThis.portfolioAdmin = {"api":"https://ananiadevsurashvili.com/portfolio-api/","site":"https://ananiadevsurashvili.com/"};

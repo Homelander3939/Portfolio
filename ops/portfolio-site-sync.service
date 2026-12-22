@@ -1,0 +1,17 @@
+[Unit]
+Description=Deploy the portfolio production site from GitHub main
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=portfolio-admin
+Group=portfolio-admin
+ExecStart=/usr/local/lib/portfolio/sync-portfolio-site.sh
+TimeoutStartSec=55
+UMask=0022
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/portfolio-admin /var/www/portfolio-site

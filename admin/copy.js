@@ -152,5 +152,5 @@ $('#copy-editor').onsubmit=event=>submit(event,async()=>{
   copyEdits.clear()
   $('#changes').close()
   drawCopy()
-  adminStatus.textContent=result.commit?'Published '+result.commit.slice(0,7)+'. GitHub Pages is deploying.':'No public changes.'
+  adminStatus.textContent=result.commit?'Published '+result.commit.slice(0,7)+'. Production is deploying.':'No public changes.'
 },$('#publish-status'))

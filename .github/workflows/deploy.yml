@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy GitHub Pages preview
 
 on:
   push:
@@ -25,11 +25,31 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Stage the static site
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the preview
+        env:
+          PORTFOLIO_PREVIEW: '1'
+        run: |
+          npm ci --omit=dev
+          node tools/build.mjs
+      - name: Stage the preview
         run: |
           mkdir _site
           cp index.html robots.txt sitemap.xml llms.txt llms-full.txt _site/
-          cp -R admin assets blog ka work _site/
+          cp -R assets blog ka work _site/
+          mkdir _site/admin
+          cat > _site/admin/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en"><head><meta charset="utf-8">
+          <meta name="robots" content="noindex,follow">
+          <meta http-equiv="refresh" content="0;url=https://ananiadevsurashvili.com/admin/">
+          <title>Portfolio admin</title></head>
+          <body><a href="https://ananiadevsurashvili.com/admin/">Open the production admin</a></body></html>
+          HTML
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -2,28 +2,28 @@
 
 > I’ve worked in IT for 8 years, including 6 years leading and coaching software teams. I’ve helped a team of interns deliver two internal platforms. I also build business software and automate publishing workflows.
 
-- [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://homelander3939.github.io/Portfolio/)
-- [CV (PDF)](https://homelander3939.github.io/Portfolio/assets/Anania-Devsurashvili-CV-EN.pdf)
+- [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://ananiadevsurashvili.com/)
+- [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-EN.pdf)
 - Open to full-time & contract work · Tbilisi, Georgia
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/)
-- [University teaching](https://homelander3939.github.io/Portfolio/#impact) — I’ve been a professor in Alte University’s Faculty of Information Technology for more than three years. I teach IT project management and artificial intelligence. I use both in my own work, from helping software teams plan releases to building AI tools for newsrooms.
+- [University teaching](https://ananiadevsurashvili.com/#impact) — I’ve been a professor in Alte University’s Faculty of Information Technology for more than three years. I teach IT project management and artificial intelligence. I use both in my own work, from helping software teams plan releases to building AI tools for newsrooms.
 - ananiadevsurashvili@gmail.com
 
 ## Blog
 
-- [All articles](https://homelander3939.github.io/Portfolio/blog/)
-- [The Role of the Servant Leader in the Age of AI](https://homelander3939.github.io/Portfolio/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
+- [All articles](https://ananiadevsurashvili.com/blog/)
+- [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
 
 ## Projects
 
-- [TechNewsList](https://homelander3939.github.io/Portfolio/work/technewslist/): An AI-assisted newsroom with editorial checks across five languages.
-- [SmartBookly](https://homelander3939.github.io/Portfolio/work/smartbookly/): A booking calendar, CRM and AI assistant for small teams.
-- [Devso Labs](https://homelander3939.github.io/Portfolio/work/devsolabs/): A project estimator and AI advisor for planning software builds.
-- [HRHubly](https://homelander3939.github.io/Portfolio/work/hrhubly/): Custom hiring tests, automated scoring and candidate tracking.
-- [SportsBriefly](https://homelander3939.github.io/Portfolio/work/sportsbriefly/): Daily sports coverage across articles, social posts and video.
-- [Front Line](https://homelander3939.github.io/Portfolio/work/front-line/): A map-based strategy game with persistent progress and adaptive graphics.
+- [TechNewsList](https://ananiadevsurashvili.com/work/technewslist/): An AI-assisted newsroom with editorial checks across five languages.
+- [SmartBookly](https://ananiadevsurashvili.com/work/smartbookly/): A booking calendar, CRM and AI assistant for small teams.
+- [Devso Labs](https://ananiadevsurashvili.com/work/devsolabs/): A project estimator and AI advisor for planning software builds.
+- [HRHubly](https://ananiadevsurashvili.com/work/hrhubly/): Custom hiring tests, automated scoring and candidate tracking.
+- [SportsBriefly](https://ananiadevsurashvili.com/work/sportsbriefly/): Daily sports coverage across articles, social posts and video.
+- [Front Line](https://ananiadevsurashvili.com/work/front-line/): A map-based strategy game with persistent progress and adaptive graphics.
 
 ## More
 
-- [ქართული ვერსია — ანანია დევსურაშვილი](https://homelander3939.github.io/Portfolio/ka/)
-- [Full profile in English and Georgian](https://homelander3939.github.io/Portfolio/llms-full.txt)
+- [ქართული ვერსია — ანანია დევსურაშვილი](https://ananiadevsurashvili.com/ka/)
+- [Full profile in English and Georgian](https://ananiadevsurashvili.com/llms-full.txt)
