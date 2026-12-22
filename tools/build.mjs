@@ -67,7 +67,7 @@ function schema(p, project, title, description, image, blog) {
     worksFor: {'@type':'Organization', name:p.jobs[0].company},
     affiliation: {'@type':'CollegeOrUniversity', name:p.jobs.find(j=>j.id==='alte').company},
     alumniOf: p.education.map(([,name]) => ({'@type':'CollegeOrUniversity', name})),
-    hasCredential: p.credentials.map(([short,name,issuer]) => ({'@type':'EducationalOccupationalCredential',name, alternateName:short, recognizedBy:{'@type':'Organization',name:issuer}}))
+    hasCredential: [...p.credentials.map(([short,name,issuer]) => ({'@type':'EducationalOccupationalCredential',name, alternateName:short, recognizedBy:{'@type':'Organization',name:issuer}})), ...p.additionalCredentials.map(({title,issuer,url})=>({'@type':'EducationalOccupationalCredential',name:title,recognizedBy:{'@type':'Organization',name:issuer.split(' · ')[0]},url}))]
   }
   const author = {'@id':person['@id']}
   if (blog) {
@@ -337,8 +337,13 @@ function about(p) {
       </section>
       <section id="expertise" aria-labelledby="certifications-title">
         <h3 id="certifications-title">${escape(labels.certifications)}</h3>
+        <h4 class="credential-heading">${escape(labels.credentialsLabel)}</h4>
         <ul class="credential-list">
           ${credentials.map(([short,name,issuer])=>`<li><strong>${escape(short)}</strong><div>${escape(name)}<small>${escape(issuer)}</small></div></li>`).join('')}
+        </ul>
+        <h4 class="credential-heading additional-heading">${escape(labels.additionalCertifications)}</h4>
+        <ul class="additional-credentials">
+          ${p.additionalCredentials.map(({title,issuer,url})=>`<li><a href="${escape(url)}" target="_blank" rel="noopener">${escape(title)} ${icon('upRight')}</a><small>${escape(issuer)}</small></li>`).join('')}
         </ul>
         <p class="training"><strong>${escape(labels.training)}</strong><span>${escape(p.trainingList)}</span></p>
       </section>
@@ -574,6 +579,9 @@ ${p.aboutLead} ${p.aboutBody}
 
 ${p.education.map(row=>'- '+row.join(', ')).join('\n')}
 ${p.credentials.map(row=>'- '+row.join(', ')).join('\n')}
+
+### ${p.labels.additionalCertifications}
+${p.additionalCredentials.map(({title,issuer,url})=>'- ['+title+']('+url+') · '+issuer).join('\n')}
 - ${p.labels.training} · ${p.trainingList}
 
 ### ${p.labels.skills}

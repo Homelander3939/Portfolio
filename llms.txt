@@ -5,7 +5,7 @@
 - [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://ananiadevsurashvili.com/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-EN.pdf)
 - Open to full-time roles, contracts and consulting · Tbilisi, Georgia
-- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/)
+- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
 - [Contact](https://ananiadevsurashvili.com/#contact)
 - ananiadevsurashvili@gmail.com
 
@@ -25,7 +25,12 @@ I help teams make decisions sooner and get software out the door. When a release
 - PSPO I, Professional Scrum Product Owner I, Scrum.org
 - PSK I, Professional Scrum with Kanban I, Scrum.org
 - PAL I, Professional Agile Leadership I, Scrum.org
-- Additional training · PMI Agile Foundations, Google Agile Essentials
+
+### Additional & AI / Tooling Certifications
+- [Atlassian Agile Project Management Professional Certificate](https://lnkd.in/p/dEtPMXCP) · Atlassian & LinkedIn Learning
+- [Modern Project Leadership: Agile, AI, and Beyond Specialization](https://lnkd.in/p/drFhwsw9) · Coursera · 10-course specialization
+- [Google Agile Essentials](https://lnkd.in/p/diaxXnjb) · Google
+- Additional training · PMI Agile Foundations
 
 ### Skills and languages
 

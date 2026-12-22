@@ -5,7 +5,7 @@
 - [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://ananiadevsurashvili.com/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-EN.pdf)
 - Open to full-time roles, contracts and consulting · Tbilisi, Georgia
-- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/)
+- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
 - [Contact](https://ananiadevsurashvili.com/#contact)
 - ananiadevsurashvili@gmail.com
 
@@ -25,7 +25,12 @@ I help teams make decisions sooner and get software out the door. When a release
 - PSPO I, Professional Scrum Product Owner I, Scrum.org
 - PSK I, Professional Scrum with Kanban I, Scrum.org
 - PAL I, Professional Agile Leadership I, Scrum.org
-- Additional training · PMI Agile Foundations, Google Agile Essentials
+
+### Additional & AI / Tooling Certifications
+- [Atlassian Agile Project Management Professional Certificate](https://lnkd.in/p/dEtPMXCP) · Atlassian & LinkedIn Learning
+- [Modern Project Leadership: Agile, AI, and Beyond Specialization](https://lnkd.in/p/drFhwsw9) · Coursera · 10-course specialization
+- [Google Agile Essentials](https://lnkd.in/p/diaxXnjb) · Google
+- Additional training · PMI Agile Foundations
 
 ### Skills and languages
 
@@ -58,7 +63,7 @@ I work with companies on defined projects, from a focused assessment to hands-on
 - Alte University — Professor, Faculty of Information Technology (Sep 2022 – Present). I teach IT project management and artificial intelligence. I also designed a five-credit course on blockchain and smart contracts with 44 contact hours.
 - IT STEP Academy Georgia — IT Project Manager (Jun 2019 – Mar 2021). I ran IT education programs, international hackathons and innovation summits, coordinating instructors, operations staff and partners.
 - Soy Erasmus Valencia — IT Project Manager & SEO Lead (Jan 2020 – Jun 2022). On a remote contract, I coordinated website releases and technical SEO work with developers and designers in Trello.
-- Parliament of Georgia — Researcher (2018 – 2024). I worked on policy research, international youth projects and digital communications for the Sports and Youth Affairs Committee.
+- Parliament of Georgia — Researcher (2023 (6 months)). I worked on policy research, international youth projects and digital communications for the Sports and Youth Affairs Committee.
 
 
 ## Projects
@@ -142,7 +147,7 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 - [ანანია დევსურაშვილი | Scrum Master და Agile ქოუჩი](https://ananiadevsurashvili.com/ka/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-KA.pdf)
 - სრული განაკვეთი, კონტრაქტები და კონსულტაცია · თბილისი, საქართველო
-- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/)
+- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
 - [კონტაქტი](https://ananiadevsurashvili.com/ka/#contact)
 - ananiadevsurashvili@gmail.com
 
@@ -162,7 +167,12 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 - PSPO I, Professional Scrum Product Owner I, Scrum.org
 - PSK I, Professional Scrum with Kanban I, Scrum.org
 - PAL I, Professional Agile Leadership I, Scrum.org
-- დამატებითი კურსები · PMI Agile Foundations, Google Agile Essentials
+
+### დამატებითი და AI / ინსტრუმენტების სერტიფიკატები
+- [Atlassian Agile Project Management Professional Certificate](https://lnkd.in/p/dEtPMXCP) · Atlassian & LinkedIn Learning
+- [Modern Project Leadership: Agile, AI, and Beyond Specialization](https://lnkd.in/p/drFhwsw9) · Coursera · 10-კურსიანი სპეციალიზაცია
+- [Google Agile Essentials](https://lnkd.in/p/diaxXnjb) · Google
+- დამატებითი კურსები · PMI Agile Foundations
 
 ### უნარები და ენები
 
@@ -195,7 +205,7 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 - ალტე უნივერსიტეტი — IT ფაკულტეტის პროფესორი (სექ 2022 – დღემდე). სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ასევე შევიმუშავე ბლოკჩეინისა და ჭკვიანი კონტრაქტების ხუთკრედიტიანი კურსი, რომელიც 44 საკონტაქტო საათს მოიცავს.
 - IT STEP Academy Georgia — IT პროექტების მენეჯერი (ივნ 2019 – მარ 2021). ვმართავდი IT საგანმანათლებლო პროგრამებს, საერთაშორისო ჰაკათონებსა და ინოვაციების სამიტებს. ვათანხმებდი ლექტორების, საორგანიზაციო გუნდისა და პარტნიორების მუშაობას.
 - Soy Erasmus Valencia — IT პროექტებისა და SEO-ს ხელმძღვანელი (იან 2020 – ივნ 2022). დისტანციურ პროექტზე დეველოპერებსა და დიზაინერებთან ერთად Trello-ში ვგეგმავდი ვებსაიტის განახლებებსა და ტექნიკური SEO-ს გაუმჯობესებას.
-- საქართველოს პარლამენტი — მკვლევარი (2018 – 2024). სპორტისა და ახალგაზრდულ საქმეთა კომიტეტში ვმუშაობდი კვლევებზე, საერთაშორისო ახალგაზრდულ პროექტებსა და ციფრულ კომუნიკაციაზე.
+- საქართველოს პარლამენტი — მკვლევარი (2023 (6 თვე)). სპორტისა და ახალგაზრდულ საქმეთა კომიტეტში ვმუშაობდი კვლევებზე, საერთაშორისო ახალგაზრდულ პროექტებსა და ციფრულ კომუნიკაციაზე.
 
 
 ## პროექტები
@@ -281,7 +291,7 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 - [Ананія Девсурашвілі | Старший Scrum Master і Agile-коуч](https://ananiadevsurashvili.com/uk/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-UK.pdf)
 - Відкритий до роботи, контрактів і консалтингу · Тбілісі, Грузія
-- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/)
+- [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
 - [Контакти](https://ananiadevsurashvili.com/uk/#contact)
 - ananiadevsurashvili@gmail.com
 
@@ -301,7 +311,12 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 - PSPO I, Professional Scrum Product Owner I, Scrum.org
 - PSK I, Professional Scrum with Kanban I, Scrum.org
 - PAL I, Professional Agile Leadership I, Scrum.org
-- Додаткове навчання · PMI Agile Foundations, Google Agile Essentials
+
+### Додаткові сертифікації та сертифікації з AI й інструментів
+- [Atlassian Agile Project Management Professional Certificate](https://lnkd.in/p/dEtPMXCP) · Atlassian & LinkedIn Learning
+- [Modern Project Leadership: Agile, AI, and Beyond Specialization](https://lnkd.in/p/drFhwsw9) · Coursera · спеціалізація з 10 курсів
+- [Google Agile Essentials](https://lnkd.in/p/diaxXnjb) · Google
+- Додаткове навчання · PMI Agile Foundations
 
 ### Навички й мови
 
@@ -334,7 +349,7 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 - Університет Alte — Професор факультету інформаційних технологій (Вер 2022 – дотепер). Викладаю управління ІТ-проєктами та штучний інтелект. Розробив п’ятикредитний курс із блокчейну й смартконтрактів на 44 контактні години.
 - IT STEP Academy Georgia — Керівник ІТ-проєктів (Чер 2019 – бер 2021). Керував освітніми програмами з ІТ, міжнародними хакатонами й інноваційними самітами. Координував викладачів, організаторів і партнерів.
 - Soy Erasmus Valencia — Керівник ІТ-проєктів і SEO (Січ 2020 – чер 2022). У межах віддаленого контракту координував випуск оновлень сайту й технічне SEO з розробниками та дизайнерами в Trello.
-- Парламент Грузії — Дослідник (2018 – 2024). Працював над аналітичними дослідженнями, міжнародними молодіжними проєктами й цифровими комунікаціями для Комітету зі спорту та у справах молоді.
+- Парламент Грузії — Дослідник (2023 (6 місяців)). Працював над аналітичними дослідженнями, міжнародними молодіжними проєктами й цифровими комунікаціями для Комітету зі спорту та у справах молоді.
 
 
 ## Проєкти

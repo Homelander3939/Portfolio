@@ -92,7 +92,7 @@
       {
         "company": "Parliament of Georgia",
         "role": "Researcher",
-        "date": "2018 – 2024",
+        "date": "2023 (6 months)",
         "text": "I worked on policy research, international youth projects and digital communications for the Sports and Youth Affairs Committee."
       }
     ],
@@ -246,13 +246,13 @@
         "Scrum.org"
       ]
     ],
-    "trainingList": "PMI Agile Foundations, Google Agile Essentials",
+    "trainingList": "PMI Agile Foundations",
     "teachingYears": "3+",
     "courseHours": "44",
     "coordinates": "41°43′ N   44°47′ E",
     "email": "ananiadevsurashvili@gmail.com",
-    "linkedIn": "https://www.linkedin.com/in/anania-devsurashvili/",
-    "linkedInMessage": "https://www.linkedin.com/messaging/compose/?recipient=anania-devsurashvili",
+    "linkedIn": "https://www.linkedin.com/in/anania-devsurashvili",
+    "linkedInMessage": "https://www.linkedin.com/in/anania-devsurashvili",
     "labels": {
       "downloadCV": "Download CV",
       "alternateName": "ანანია დევსურაშვილი",
@@ -268,7 +268,7 @@
       "contact": "Contact",
       "language": "Language",
       "menu": "Menu",
-      "messageLinkedIn": "Message me on LinkedIn",
+      "messageLinkedIn": "LinkedIn profile",
       "copyEmail": "Copy email",
       "profileLink": "View LinkedIn profile",
       "backToTop": "Back to top",
@@ -328,8 +328,26 @@
       "educationCredentials": "Education and certifications",
       "copied": "Copied",
       "selected": "Email selected",
-      "social": "LinkedIn"
-    }
+      "social": "LinkedIn",
+      "additionalCertifications": "Additional & AI / Tooling Certifications"
+    },
+    "additionalCredentials": [
+      {
+        "title": "Atlassian Agile Project Management Professional Certificate",
+        "issuer": "Atlassian & LinkedIn Learning",
+        "url": "https://lnkd.in/p/dEtPMXCP"
+      },
+      {
+        "title": "Modern Project Leadership: Agile, AI, and Beyond Specialization",
+        "issuer": "Coursera · 10-course specialization",
+        "url": "https://lnkd.in/p/drFhwsw9"
+      },
+      {
+        "title": "Google Agile Essentials",
+        "issuer": "Google",
+        "url": "https://lnkd.in/p/diaxXnjb"
+      }
+    ]
   },
   "ka": {
     "intro": "IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში.",
@@ -424,7 +442,7 @@
       {
         "company": "საქართველოს პარლამენტი",
         "role": "მკვლევარი",
-        "date": "2018 – 2024",
+        "date": "2023 (6 თვე)",
         "text": "სპორტისა და ახალგაზრდულ საქმეთა კომიტეტში ვმუშაობდი კვლევებზე, საერთაშორისო ახალგაზრდულ პროექტებსა და ციფრულ კომუნიკაციაზე."
       }
     ],
@@ -578,13 +596,13 @@
         "Scrum.org"
       ]
     ],
-    "trainingList": "PMI Agile Foundations, Google Agile Essentials",
+    "trainingList": "PMI Agile Foundations",
     "teachingYears": "3+",
     "courseHours": "44",
     "coordinates": "41°43′ N   44°47′ E",
     "email": "ananiadevsurashvili@gmail.com",
-    "linkedIn": "https://www.linkedin.com/in/anania-devsurashvili/",
-    "linkedInMessage": "https://www.linkedin.com/messaging/compose/?recipient=anania-devsurashvili",
+    "linkedIn": "https://www.linkedin.com/in/anania-devsurashvili",
+    "linkedInMessage": "https://www.linkedin.com/in/anania-devsurashvili",
     "labels": {
       "downloadCV": "CV-ის ჩამოტვირთვა",
       "alternateName": "Anania Devsurashvili",
@@ -600,7 +618,7 @@
       "contact": "კონტაქტი",
       "language": "ენა",
       "menu": "მენიუ",
-      "messageLinkedIn": "მომწერეთ LinkedIn-ზე",
+      "messageLinkedIn": "LinkedIn პროფილი",
       "copyEmail": "ელფოსტის კოპირება",
       "profileLink": "LinkedIn პროფილი",
       "backToTop": "დასაწყისში",
@@ -660,8 +678,26 @@
       "educationCredentials": "განათლება და სერტიფიკატები",
       "copied": "დაკოპირდა",
       "selected": "მონიშნულია",
-      "social": "LinkedIn"
-    }
+      "social": "LinkedIn",
+      "additionalCertifications": "დამატებითი და AI / ინსტრუმენტების სერტიფიკატები"
+    },
+    "additionalCredentials": [
+      {
+        "title": "Atlassian Agile Project Management Professional Certificate",
+        "issuer": "Atlassian & LinkedIn Learning",
+        "url": "https://lnkd.in/p/dEtPMXCP"
+      },
+      {
+        "title": "Modern Project Leadership: Agile, AI, and Beyond Specialization",
+        "issuer": "Coursera · 10-კურსიანი სპეციალიზაცია",
+        "url": "https://lnkd.in/p/drFhwsw9"
+      },
+      {
+        "title": "Google Agile Essentials",
+        "issuer": "Google",
+        "url": "https://lnkd.in/p/diaxXnjb"
+      }
+    ]
   },
   "uk": {
     "intro": "Працюю в ІТ 8 років, з них 6 років керую командами розробки та допомагаю їм розвиватися.",
@@ -756,7 +792,7 @@
       {
         "company": "Парламент Грузії",
         "role": "Дослідник",
-        "date": "2018 – 2024",
+        "date": "2023 (6 місяців)",
         "text": "Працював над аналітичними дослідженнями, міжнародними молодіжними проєктами й цифровими комунікаціями для Комітету зі спорту та у справах молоді."
       }
     ],
@@ -910,13 +946,13 @@
         "Scrum.org"
       ]
     ],
-    "trainingList": "PMI Agile Foundations, Google Agile Essentials",
+    "trainingList": "PMI Agile Foundations",
     "teachingYears": "3+",
     "courseHours": "44",
     "coordinates": "41°43′ N   44°47′ E",
     "email": "ananiadevsurashvili@gmail.com",
-    "linkedIn": "https://www.linkedin.com/in/anania-devsurashvili/",
-    "linkedInMessage": "https://www.linkedin.com/messaging/compose/?recipient=anania-devsurashvili",
+    "linkedIn": "https://www.linkedin.com/in/anania-devsurashvili",
+    "linkedInMessage": "https://www.linkedin.com/in/anania-devsurashvili",
     "labels": {
       "downloadCV": "Завантажити резюме",
       "alternateName": "Anania Devsurashvili",
@@ -932,7 +968,7 @@
       "contact": "Контакти",
       "language": "Мова",
       "menu": "Меню",
-      "messageLinkedIn": "Написати в LinkedIn",
+      "messageLinkedIn": "Профіль у LinkedIn",
       "copyEmail": "Копіювати адресу",
       "profileLink": "Переглянути профіль LinkedIn",
       "backToTop": "На початок",
@@ -992,7 +1028,25 @@
       "educationCredentials": "Освіта й сертифікації",
       "copied": "Скопійовано",
       "selected": "Адресу вибрано",
-      "social": "LinkedIn"
-    }
+      "social": "LinkedIn",
+      "additionalCertifications": "Додаткові сертифікації та сертифікації з AI й інструментів"
+    },
+    "additionalCredentials": [
+      {
+        "title": "Atlassian Agile Project Management Professional Certificate",
+        "issuer": "Atlassian & LinkedIn Learning",
+        "url": "https://lnkd.in/p/dEtPMXCP"
+      },
+      {
+        "title": "Modern Project Leadership: Agile, AI, and Beyond Specialization",
+        "issuer": "Coursera · спеціалізація з 10 курсів",
+        "url": "https://lnkd.in/p/drFhwsw9"
+      },
+      {
+        "title": "Google Agile Essentials",
+        "issuer": "Google",
+        "url": "https://lnkd.in/p/diaxXnjb"
+      }
+    ]
   }
 }

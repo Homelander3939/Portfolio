@@ -67,6 +67,12 @@ try {
         assert.equal(await page.locator('.article-cover').getAttribute('alt'),post[lang].alt)
       }
       if(isHome){
+        const meta=await page.evaluate(()=>Object.fromEntries(
+          ['og:title','og:description','og:image','og:url'].map(key=>[key,document.querySelector('meta[property="'+key+'"]')?.content])
+        ))
+        assert.equal(meta['og:url'],url)
+        assert(meta['og:title'] && meta['og:description'])
+        assert.equal(meta['og:image'],base+'assets/share-'+lang+'.jpg')
         const copy=profile(lang)
         const mainSections=await page.locator('main > section').evaluateAll(sections=>sections.map(section=>section.id))
         assert.deepEqual(mainSections,['home','projects','about','journey',...(displayOrder.some(post=>post[lang])?['latest']:[])])
@@ -75,6 +81,8 @@ try {
         assert.equal(await page.locator('#teaching-title').innerText(),copy.jobs.find(job=>job.id==='alte').role)
         assert.equal(await page.locator('#about .degree-list li').count(),copy.education.length)
         assert.equal(await page.locator('#about .credential-list li').count(),copy.credentials.length)
+        assert.deepEqual(await page.locator('#about .additional-credentials a').evaluateAll(links=>links.map(a=>a.href)),copy.additionalCredentials.map(c=>c.url))
+        assert.equal(await page.locator('.contact-linkedin').getAttribute('href'),copy.linkedIn)
         assert.deepEqual(await page.locator('#skills-title + dl dd').allTextContents(),[...copy.skills.map(skill=>skill.detail),copy.languages])
         assert.deepEqual(await page.locator('#consulting h4').allTextContents(),[copy.consulting.ai.title,copy.consulting.management.title])
         assert.deepEqual(await page.locator('.consulting-services section').evaluateAll(services=>services.map(service=>service.querySelectorAll('li').length)),[5,5])
@@ -95,7 +103,7 @@ try {
         assert.equal(intro,profile(lang).intro)
         assert.doesNotMatch(await page.locator('.hero').innerText(), /Betsson|Caucasus Auto|Devso Labs|AI Software Factory/i)
         const linkedIn=await page.locator('.contact-linkedin').getAttribute('href')
-        assert.equal(new URL(linkedIn).searchParams.get('recipient'),'anania-devsurashvili')
+        assert.equal(linkedIn,copy.linkedIn)
         assert.equal(await page.locator('#nav a:last-child').getAttribute('href'),'#contact')
         assert.match(await page.locator('.contact-email a').getAttribute('href'),/^mailto:/)
         assert.equal(await page.locator('a[href*="github.com/Homelander3939"]').count(),0)

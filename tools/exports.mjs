@@ -50,7 +50,7 @@ try {
   }
 } finally {await browser.close()}
 
-function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,trainingList,intro,jobs,education,projects,languages,skills}) {
+function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,additionalCredentials,trainingList,intro,jobs,education,projects,languages,skills}) {
   const home = base+localePath(lang)
   const plain = escapeHtml
   const position = job => `<div class="position-cv"><div><strong>${plain(job.company)}</strong> · ${plain(job.role)}</div><time>${plain(job.date)}</time></div><p>${plain(job.text)}</p>`
@@ -64,11 +64,12 @@ function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,tra
     <p class="cv-summary">${plain(intro)} ${t('I help product and engineering teams spot delivery bottlenecks and improve how they plan and release software.','პროდუქტისა და საინჟინრო გუნდებს ვეხმარები დაბრკოლებების აღმოჩენასა და პროგრამული უზრუნველყოფის დაგეგმვისა და გამოშვების გაუმჯობესებაში.','Допомагаю продуктовим та інженерним командам виявляти затримки й покращувати планування та випуск програмного забезпечення.')}</p>
     <h2>${t('Work experience','სამუშაო გამოცდილება','Досвід роботи')}</h2>
     ${jobs.slice(0,3).map(position).join('')}
-    <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები','Попередні посади')}</strong> · ${jobs.slice(3).map(job=>plain(job.company+' ('+job.role+', '+(job.date.match(/\d{4}/g)||[job.date]).join('–')+')')).join(' · ')}</p>
+    <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები','Попередні посади')}</strong> · ${jobs.slice(3).map(job=>plain(job.company+' ('+job.role+', '+(job.date.includes('(6 ')?job.date:(job.date.match(/\d{4}/g)||[job.date]).join('–'))+')')).join(' · ')}</p>
     <h2>${t('Education','განათლება','Освіта')}</h2>
     ${education.map(([degree,school,date])=>`<div class="cv-degree"><div><strong>${plain(degree)}</strong><br>${plain(school)}</div><time>${plain(date)}</time></div>`).join('')}
     <h2>${t('Certifications and training','სერტიფიკატები და კურსები','Сертифікації й навчання')}</h2>
     ${credentials.map(([short,label,issuer])=>`<p><strong>${plain(short)}</strong> · ${plain(label)} · ${plain(issuer)}</p>`).join('')}
+    <p><strong>${t('Additional certifications','დამატებითი სერტიფიკატები','Додаткові сертифікації')}</strong> · ${additionalCredentials.map(({title,issuer,url})=>`<a href="${plain(url)}">${plain(title)}</a> (${plain(issuer)})`).join(' · ')}</p>
     <p><strong>${t('Additional training','დამატებითი კურსები','Додаткові курси')}</strong> · ${plain(trainingList)}</p>
     <h2>${t('Skills and languages','უნარები და ენები','Навички й мови')}</h2>
     ${skills.map(({title,detail})=>`<p><strong>${plain(title)}</strong> · ${plain(detail)}</p>`).join('')}
@@ -81,7 +82,7 @@ function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,tra
 function styles(lang) {
   return `@page {size:A4;margin:0}
     html,body{background:#fff;color:#13161c;color-scheme:light}
-    article{width:210mm;padding:10mm 14mm 8mm;font-size:${lang==='ka'?12.5:13.5}px;line-height:1.35}
+    article{width:210mm;padding:10mm 14mm 8mm;font-size:${lang==='ka'?11.8:lang==='uk'?12.8:13.5}px;line-height:1.35}
     article p{color:#303539;margin-top:3px}
     article a{color:#873512;font-weight:600;text-decoration:underline;text-underline-offset:2px}
     article header{border-top:4px solid #e8521c;padding-top:12px;margin-bottom:12px}

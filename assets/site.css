@@ -247,6 +247,11 @@ details[open]>summary::after{content:"−"}
 .credential-list strong{color:var(--orange);font:600 13px/1.55 var(--mono)}
 .skills-list dd{margin:0}
 .training{margin:14px 0 0}
+.credential-heading{font-size:15px;font-weight:600;color:var(--paper);margin:0 0 10px}
+.additional-heading{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.additional-credentials li{margin-bottom:10px;font-size:14px;line-height:1.45}
+.additional-credentials a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.additional-credentials .icon{width:12px;height:12px;vertical-align:baseline;color:var(--orange)}
 .consulting{margin-top:42px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:clamp(20px,3.2vw,42px)}
 .consulting-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-bottom:25px}
 .consulting-top>div{flex:1 1 350px;min-width:0}
