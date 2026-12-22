@@ -22,9 +22,10 @@ const api = 'http://127.0.0.1:4331/'
 const password = randomBytes(20).toString('base64url')
 const exec = promisify(execFile)
 let child,browser,page
-async function request(path,{token,body,method=body?'POST':'GET',expected=200}={}) {
+async function request(path,{token,body,country,method=body?'POST':'GET',expected=200}={}) {
   const result = await fetch(new URL(path,api),{method,headers:{
     Origin:origin,'User-Agent':'Mozilla/5.0 Portfolio Verification',
+    ...(country?{'CF-IPCountry':country}:{}),
     ...(token?{Authorization:'Bearer '+token}:{}),
     ...(body?{'Content-Type':'application/json'}:{})
   },body:body?JSON.stringify(body):undefined})
@@ -46,8 +47,8 @@ try {
   await request('login',{body:{email,password:'invalid'},expected:401})
   const {token} = await request('login',{body:{email,password}})
   const first = randomUUID()
-  for (const [visitor,path] of [[first,''],[first,'blog/'],[randomUUID(),'']]) {
-    await request('view',{body:{visitor,path:new URL(path,base).pathname},expected:204})
+  for (const [visitor,path,country] of [[first,'','GE'],[first,'blog/','GE'],[randomUUID(),'','XX']]) {
+    await request('view',{body:{visitor,path:new URL(path,base).pathname},country,expected:204})
   }
   const report = await request('analytics',{token})
   assert.equal(report.views,3)
@@ -56,6 +57,9 @@ try {
   assert.equal(report.hours.reduce((n,h)=>n+h.views,0),3)
   assert.equal(report.languages[0].views,3)
   assert.equal(report.browsers[0].views,3)
+  assert.deepEqual(report.countries.map(({name,views,visitors})=>({name,views,visitors})),[
+    {name:'GE',views:2,visitors:1},{name:'',views:1,visitors:1}
+  ])
   const traffic = await request('keys',{token,body:{label:'Analytics test',scope:'analytics:read',days:1},expected:201})
   const draft = await request('keys',{token,body:{label:'Draft test',scope:'blog:draft',days:1},expected:201})
   await request('analytics',{token:traffic.token})
@@ -191,6 +195,14 @@ try {
     await page.setViewportSize({width:1440,height:980})
   }
   await page.getByRole('heading',{name:'Daily traffic'}).waitFor()
+  await page.getByRole('heading',{name:'Visitor countries'}).waitFor()
+  await page.getByText('Georgia (GE)',{exact:true}).waitFor()
+  await page.getByRole('button',{name:'All countries →'}).click()
+  await page.getByRole('button',{name:'Export countries CSV'}).waitFor()
+  const countriesDownload=page.waitForEvent('download')
+  await page.getByRole('button',{name:'Export countries CSV'}).click()
+  assert((await countriesDownload).suggestedFilename().startsWith('portfolio-countries-'))
+  await page.getByRole('button',{name:'Dashboard',exact:true}).click()
   await page.locator('.plot').focus()
   await page.keyboard.press('End')
   assert.match(await page.locator('.tooltip').textContent(),/3 views/)

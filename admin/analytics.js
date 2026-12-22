@@ -167,6 +167,27 @@ function ranking(title,rows,format=s=>s,total=report.views) {
   }
   return block
 }
+const countryNames=new Intl.DisplayNames(['en'],{type:'region',fallback:'none'})
+function countryName(code) {
+  return code?(countryNames.of(code)||code)+' ('+code+')':'Unknown'
+}
+function countryRanking(rows,deep) {
+  const block=ranking('Visitor countries',deep?rows:rows.slice(0,5),countryName)
+  const button=deep?action('Export countries CSV',()=>exportCountries(rows),'text'):
+    action('All countries →',()=>showSection('analytics').catch(fail),'text')
+  block.firstChild.append(button)
+  block.append(el('small','Country is estimated from the hosting provider’s location data. Earlier visits or unavailable locations appear as Unknown.'))
+  return block
+}
+function exportCountries(rows) {
+  const csv=['Country code,Country,Page views,Unique visitors',...rows.map(row=>
+    [row.name||'', '"'+countryName(row.name).replaceAll('"','""')+'"',row.views,row.visitors].join(','))]
+  const link=el('a')
+  link.href=URL.createObjectURL(new Blob([csv.join('\r\n')],{type:'text/csv'}))
+  link.download='portfolio-countries-'+report.from+'-'+report.to+'.csv'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
 function dailyTable(){
   const details=el('details',undefined,'card')
   const table=el('table')
@@ -205,11 +226,12 @@ async function renderTraffic() {
   if(deep){
     const grid=el('div',undefined,'reports')
     const titles=new Map(state.published.map(p=>['/blog/'+p.slug+'/',p.title]))
-    grid.append(ranking('Pages',data.pages),ranking('Article performance',data.articles,name=>titles.get(name)||name),
+    grid.append(countryRanking(data.countries||[],true),ranking('Pages',data.pages),ranking('Article performance',data.articles,name=>titles.get(name)||name),
       ranking('Referral domains',data.sources,name=>name||'Direct or internal'),ranking('Browsers',data.browsers),
       ring('Page languages',data.languages),dailyTable())
     host.append(grid)
   } else {
+    host.append(countryRanking(data.countries||[],false))
     const recent=panel('Latest articles','latest')
     recent.firstChild.append(action('All articles →',()=>showSection('articles').catch(fail),'text'))
     recent.append(articleList(libraryRows(state).slice(0,5)))

@@ -108,7 +108,7 @@ const server = createServer(async(req,res)=>{
     if (method==='POST' && route==='/view') {
       if (!origin) return send(403,{error:'An allowed portfolio origin is required.'})
       if (!limit(hits,client,1,90)) return send(429,{error:'Try again shortly.'})
-      metrics.collect(await unpack(req,2500),String(req.headers['user-agent']||''))
+      metrics.collect(await unpack(req,2500),String(req.headers['user-agent']||''),req.headers['cf-ipcountry'])
       return send(204)
     }
     if (method==='POST' && route==='/login') {

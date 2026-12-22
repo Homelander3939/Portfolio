@@ -4,6 +4,8 @@ The hosted [portfolio admin](https://ananiadevsurashvili.com/admin/) signs in wi
 
 The Oracle service listens on loopback and uses a separate SQLite database, draft folder and GitHub deploy key. Its TLS proxy configuration is in [ops/portfolio-api.nginx.conf](ops/portfolio-api.nginx.conf). Configure `PORTFOLIO_PASSWORD_HASH` and `PORTFOLIO_VISITOR_SALT` as private service environment variables. Allow a new production frontend with `PORTFOLIO_ORIGINS` and set `SITE_URL` to the canonical site when you cut over. Update the static build and API together so page paths match.
 
+Country reports use the country code supplied by Cloudflare when available. Visits recorded before country collection or without a location remain Unknown. The report does not store IP addresses.
+
 The traffic report counts browser page views and first-party browser IDs by UTC date, along with paths, article views, page languages, referral domains, browser families and devices. It respects Do Not Track and Global Privacy Control. Counts start when collection is enabled and depend on browser storage and JavaScript. The database stores derived identifiers for up to 366 days. Unique visitor counts across dates can’t be added together to calculate period uniques.
 
 ## Hosted workspace

@@ -22,7 +22,7 @@ export function traffic(db,salt,site) {
   const latest = db.prepare('SELECT 1 FROM views WHERE visitor=? AND path=? AND occurred>=? LIMIT 1')
   const parsed = new URL(site)
   return {
-    collect(data,agent) {
+    collect(data,agent,countryHeader='') {
       const item = view.parse(data)
       if (/bot|spider|crawler|headless|curl|preview|lighthouse/i.test(agent) || !agent) return
       if (!item.path.startsWith(parsed.pathname)) throw Error('Unknown portfolio page.')
@@ -34,7 +34,9 @@ export function traffic(db,salt,site) {
       const device = /tablet|ipad/i.test(agent)?'Tablet':/mobi|iphone|android/i.test(agent)?'Mobile':'Desktop'
       const browser = /Edg/i.test(agent)?'Edge':/Firefox|FxiOS/i.test(agent)?'Firefox':
         /OPR\//i.test(agent)?'Opera':/Chrome|CriOS/i.test(agent)?'Chrome':/Safari/i.test(agent)?'Safari':'Other'
-      add.run(now,visitor,suffix,item.referrer===parsed.hostname?'':item.referrer,device,'',browser)
+      const code = String(countryHeader).trim().toUpperCase()
+      const country = /^[A-Z]{2}$/.test(code) && !['XX','EU','AP','UN'].includes(code)?code:''
+      add.run(now,visitor,suffix,item.referrer===parsed.hostname?'':item.referrer,device,country,browser)
     },
     report(search) {
       const now = new Date()
@@ -72,7 +74,7 @@ export function traffic(db,salt,site) {
           return hours.find(row=>row.name===name)||{name,views:0,visitors:0}
         }),
         pages:breakdown('path'), sources:breakdown('referrer'), devices:breakdown('device'),
-        browsers:breakdown('browser'),
+        browsers:breakdown('browser'), countries:breakdown('country','',250),
         languages:breakdown("CASE WHEN path LIKE '/ka/%' THEN 'Georgian' WHEN path LIKE '/uk/%' THEN 'Ukrainian' ELSE 'English' END"),
         articles:breakdown("CASE WHEN path LIKE '/__/blog/%' THEN substr(path,4) ELSE path END",
           "AND (path LIKE '/blog/_%/' OR path LIKE '/__/blog/_%/')",1000)}
