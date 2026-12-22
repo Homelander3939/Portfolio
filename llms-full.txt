@@ -79,6 +79,129 @@ I work with companies on defined projects, from a focused assessment to hands-on
 
 - [All articles](https://ananiadevsurashvili.com/blog/)
 - [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
+- [Successful R&I in Europe 2025 in Düsseldorf: Takeaways from Europe's Research & Startup Ecosystem](https://ananiadevsurashvili.com/blog/successful-ri-in-europe-2025-dusseldorf/): Two days in Düsseldorf at the 12th Horizon Europe brokerage event: Cluster 4 digital and industrial tech pitches, bilateral meetings, and bridging academic grants with startup speed.
+- [Crypto Expo Dubai 2023: From an Academic Grant to Web3 Products and Georgia's First Blockchain Textbook](https://ananiadevsurashvili.com/blog/crypto-expo-dubai-2023-web3-academic-grant/): Attending Crypto Expo Dubai 2023 through an Alte University research grant: cutting through Web3 hype, interviewing and talking with builders, and turning industry insights into a Georgian-language textbook.
+- [Model European Union Lisbon 2022: Representing Portugal in an Erasmus+ EU Simulation](https://ananiadevsurashvili.com/blog/model-european-union-lisbon-2022-erasmus/): A week in Lisbon at Erasmus+ Model European Union 2022: serving as Minister of Portugal in the Council of the EU, negotiating CBAM and migration rules, and why diplomacy mirrors Agile leadership.
+
+## Model European Union Lisbon 2022: Representing Portugal in an Erasmus+ EU Simulation
+
+- [Model European Union Lisbon 2022: Representing Portugal in an Erasmus+ EU Simulation](https://ananiadevsurashvili.com/blog/model-european-union-lisbon-2022-erasmus/)
+
+> A week in Lisbon at Erasmus+ Model European Union 2022: serving as Minister of Portugal in the Council of the EU, negotiating CBAM and migration rules, and why diplomacy mirrors Agile leadership.
+
+From July 11 to 16, 2022, I took part in **Model European Union Lisbon 2022 (MEU Lisbon 2022)** — an Erasmus+ Structured Dialogue project organised by **BETA Portugal** together with the European Parliament Information Office in Portugal, the European Commission Representation in Portugal, and IPDJ.
+
+Getting from Georgia to Lisbon was a long journey, but the energy in the room made it worth it from day one. **67 participants from 11 countries** (Czech Republic, France, Georgia, Greece, Italy, Netherlands, Poland, Portugal, Romania, Slovak Republic, and Spain) spent a full week simulating the European Union's real legislative process as MEPs, Ministers, Lobbyists, and Journalists.
+
+## Stepping In as Minister of Portugal
+
+I was assigned the role of **Minister of Portugal** in the **Council of the European Union**. Ahead of the conference, I wrote a formal Position Paper, and across the week we debated, amended, and negotiated two actual EU legislative proposals:
+
+- **Carbon Border Adjustment Mechanism (CBAM):** I defended Portugal's green taxation model and its target of cutting CO2 emissions by 40% by 2030 compared to 1990 levels — arguing that carbon pricing is not just climate policy, it's a practical tool for fair competition.
+- **European Network of Immigration Liaison Officers (ILOs):** This debate brought out much sharper disagreements across countries. My job was holding a balanced line between effective border management and EU human-rights standards, legal pathways, and integration — grounded in Portugal's own reality, where immigrants made up 11.5% of the population.
+
+Half of the real negotiation didn't happen at the microphone — it happened in the hallways during coffee breaks, lobbying other Ministers to line up votes for an amendment before the clock ran out.
+
+## Dialogues, Culture, and People
+
+Outside the formal chambers, the week packed in role workshops, **#EUDialogues** with the EC Representation and EP Information Office, a migration and asylum panel, and a Czech Presidency session with the Deputy Ambassador of Czechia. At the end of the programme, I also received an official European Commission **Youthpass** certificate.
+
+![Model European Union Lisbon 2022 — participants in Lisbon](assets/blog/media/model-european-union-lisbon-2022-erasmus/5eb0422b63ec4f609166d15c03a1489b.jpg)
+
+Still, what sticks with you years later is the human side — Eurofeast, late-evening conversations around Lisbon, and sitting down as friends with the exact people you were debating hard against an hour earlier. If anything, the only thing we wished for was a bit more free time to explore Lisbon itself between the packed sessions.
+
+## Why It Translates Straight Into Tech and Agile
+
+EU policymaking and software delivery look like different worlds on paper, but they train the exact same muscles:
+
+1. **Aligning competing stakeholders:** No single Minister can push a regulation through alone — just like in product teams where business, engineering, and design have to negotiate real trade-offs around one shared outcome.
+2. **Facilitating under tight constraints:** Working inside strict Rules of Procedure, making a clear case on a clock, and building consensus mirrors high-stakes Agile facilitation and Product Owner work.
+3. **Listening across perspectives:** Working alongside peers from 11 countries reminds you fast that everyone reads the same problem through a different context.
+
+MEU Lisbon 2022 was one of the most energising international experiences I've had — equal parts intense negotiation practice and genuine friendships across Europe.
+
+
+## Crypto Expo Dubai 2023: From an Academic Grant to Web3 Products and Georgia's First Blockchain Textbook
+
+- [Crypto Expo Dubai 2023: From an Academic Grant to Web3 Products and Georgia's First Blockchain Textbook](https://ananiadevsurashvili.com/blog/crypto-expo-dubai-2023-web3-academic-grant/)
+
+> Attending Crypto Expo Dubai 2023 through an Alte University research grant: cutting through Web3 hype, interviewing and talking with builders, and turning industry insights into a Georgian-language textbook.
+
+On September 20–21, 2023, I attended **Crypto Expo Dubai 2023** (HQMENA's 5th edition) at Festival Arena. For me, this wasn't just another tech trip — it was part of a research project funded through **Alte University's** internal academic grant competition.
+
+## Why Writing a Textbook Required Being on the Ground
+
+At Alte University's IT Faculty, I teach **Crypto & Blockchain** and **Smart Contracts**. Right from the start, one gap stood out clearly: there was virtually no structured, up-to-date Georgian-language textbook helping students move from Web2 fundamentals into Web3 and blockchain without getting lost in fragmented online posts.
+
+That's why I applied for and won the university grant to write **the first Georgian-language textbook** on blockchain, cryptocurrencies, and smart contracts. In a space that shifts every few months, relying purely on older theory doesn't cut it. Going to Dubai was about seeing the live market up close and testing what actually works in production.
+
+## Two Days on the Expo Floor: Signal Over Noise
+
+Across two packed days, I walked dozens of booths and panels covering exchanges, payment rails, custody and security providers, DeFi infrastructure, and liquidity platforms. I also recorded an on-site interview and spent hours speaking directly with founders, engineers, and product teams.
+
+![Crypto Expo Dubai 2023 — on-site interview at Festival Arena](assets/blog/media/crypto-expo-dubai-2023-web3-academic-grant/50f8187557004ca19db6f368d97d1031.jpg)
+
+When you ask concrete technical and product questions face to face, a few things stand out fast:
+
+- **Real utility vs. hype:** Two minutes of questioning around architecture, audits, and real user adoption quickly separates teams solving actual problems from projects running purely on marketing.
+- **Security and UX as the real bottlenecks:** Almost every serious builder pointed to the same hurdles — smart contract security, regulatory clarity, and removing the UX friction that still keeps everyday users away from Web3 products.
+- **Global perspective and contacts:** Meeting builders and educators across MENA and Europe gave me both solid contacts and real-world case studies you simply don't find in static whitepapers.
+
+## From Notes to a Finished Book
+
+Everything I gathered in Dubai fed straight into the structure and examples of the book. Back in Tbilisi, I turned those materials into clear, student-friendly chapters, and in **July 2024**, I completed and submitted the full textbook — *Fundamentals of Blockchain and Cryptocurrencies* (*„ბლოკჩეინისა და კრიპტოვალუტის საფუძვლები“*).
+
+Looking back, Crypto Expo Dubai 2023 was the best kind of trip: academic work meeting a live industry, deepening my own technical perspective, and ending with a tangible resource that stays with students.
+
+## Event Highlights Video
+
+You can get a feel for the scale and pace of the expo floor in the organisers' official highlights reel:
+
+![Crypto Expo Dubai 2023 — Day 1 Highlights](https://www.youtube.com/watch?v=BzGUQr4J5cE "video")
+
+We also captured a short clip from my on-site red-carpet interview at the expo:
+
+![My on-site interview at Crypto Expo Dubai 2023](assets/blog/media/crypto-expo-dubai-2023-web3-academic-grant/ebb694e2bf1a4ed48e6dcb066748d6a2.mp4 "video")
+
+
+## Successful R&I in Europe 2025 in Düsseldorf: Takeaways from Europe's Research & Startup Ecosystem
+
+- [Successful R&I in Europe 2025 in Düsseldorf: Takeaways from Europe's Research & Startup Ecosystem](https://ananiadevsurashvili.com/blog/successful-ri-in-europe-2025-dusseldorf/)
+
+> Two days in Düsseldorf at the 12th Horizon Europe brokerage event: Cluster 4 digital and industrial tech pitches, bilateral meetings, and bridging academic grants with startup speed.
+
+On March 6–7, 2025, I attended **Successful R&I in Europe 2025** in Düsseldorf — the 12th European Networking Event under Horizon Europe — supported by an NCP_WIDERA.NET travel grant and representing **Alte University** and **Georgian Technical University**.
+
+This wasn't the usual conference where you sit passively through hours of generic slides. The whole event was built around one practical outcome: finding the right consortium partners and turning research ideas into funded European projects.
+
+## Cluster 4 Sessions: Digital and Industrial Technologies
+
+I stayed through both days of the **Digital Technologies** and **Industrial Technologies** tracks. The pace was tight — European startups, labs, and universities delivered sharp five-minute pitches covering applied AI in manufacturing, industrial automation, data platforms, and sustainable digital infrastructure.
+
+Joining the Q&A and exchanging direct feedback with founders made one shift very clear: nobody in Europe is impressed by buzzwords or isolated prototypes anymore. Every serious panel and pitch came back to the same test — measurable industrial impact and a realistic path from pilot to production.
+
+![Successful R&I in Europe 2025 — conference badge and keynote hall in Düsseldorf](assets/blog/media/successful-ri-in-europe-2025-dusseldorf/ce1c1dd1e0d54fa38bdbf863879af911.jpg)
+
+## Where the Real Value Happened: Between the Sessions
+
+As always at brokerage events, the real work happened at the bilateral tables and coffee breaks between tracks. Over two days, I had focused conversations and agreed on potential follow-up collaborations with:
+
+- **Founders and research leaders:** including **Prof. Dr.-Ing. Mahdi Bohlouli** (CEO & Founder) and **Octavian Holtz** (Scientific Officer in Environment, Energy & Bioeconomy).
+- **Grant experts from Munich:** candid discussions on how winning Horizon Europe proposals are actually structured and where strong technical teams typically lose points.
+- **Regional peers:** fellow researchers from Armenia and European universities, comparing notes on building cross-border consortia.
+
+## The Main Takeaway
+
+Academia and EU grants bring deep research capacity and serious funding; startups and Agile product teams bring speed, iteration, and execution discipline. Düsseldorf reinforced something I see every day in my own work — the strongest initiatives sit right at the intersection of both worlds.
+
+I came back with exactly what I went for: a clearer map of European R&I funding, fresh perspective on where industrial tech is heading, and real contacts for future joint projects.
+
+## Event Video Recap
+
+The official impressions video from the organisers captures the energy of the two days well (400+ participants from 38 countries):
+
+![Successful R&I in Europe 2025 — Official Impressions](https://www.youtube.com/watch?v=lmrsWiy5NFw "video")
+
 
 ## The Role of the Servant Leader in the Age of AI
 
@@ -221,6 +344,129 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 
 - [ყველა სტატია](https://ananiadevsurashvili.com/ka/blog/)
 - [მსახური ლიდერის როლი ხელოვნური ინტელექტის ეპოქაში](https://ananiadevsurashvili.com/ka/blog/servant-leader-in-the-age-of-ai/): ჰერმან ჰესეს ლეოდან თანამედროვე AI გუნდებამდე — რატომ ხდება სკრამ მასტერის, როგორც მსახური ლიდერის როლი გადამწყვეტი რყევების, გაურკვევლობისა და არაავტომატიზებადი ადამიანური ფაქტორის ეპოქაში.
+- [Successful R&I in Europe 2025 დიუსელდორფში: რა წამოვიღე ევროპული კვლევითი და სტარტაპ ეკოსისტემიდან](https://ananiadevsurashvili.com/ka/blog/successful-ri-in-europe-2025-dusseldorf/): ორი დღე დიუსელდორფში Horizon Europe-ის მე-12 ბროქერიჯ ივენთზე: ციფრული და ინდუსტრიული ტექნოლოგიების პიტჩები, საერთაშორისო კონტაქტები და რა განსხვავებაა ევროპულ გრანტებსა და სტარტაპულ ტემპს შორის.
+- [Crypto Expo Dubai 2023: აკადემიური გრანტიდან Web3 პროდუქტებამდე და პირველ ქართულენოვან სახელმძღვანელომდე](https://ananiadevsurashvili.com/ka/blog/crypto-expo-dubai-2023-web3-academic-grant/): როგორ მოვხვდი ალტე უნივერსიტეტის გრანტით Crypto Expo Dubai 2023-ზე, რა ვნახე რეალურად Web3 ეკოსისტემაში და როგორ იქცა ეს გამოცდილება პირველ ქართულენოვან ბლოკჩეინ სახელმძღვანელოდ.
+- [Model European Union Lisbon 2022: პორტუგალიის მინისტრის როლი Erasmus+-ის მოდელირებაზე](https://ananiadevsurashvili.com/ka/blog/model-european-union-lisbon-2022-erasmus/): ერთი კვირა ლისაბონში Erasmus+-ის Model European Union 2022-ზე: პორტუგალიის მინისტრის როლი ევროკავშირის საბჭოში, CBAM-ისა და მიგრაციის დებატები და რატომ ჰგავს დიპლომატია Agile ლიდერობას.
+
+## Model European Union Lisbon 2022: პორტუგალიის მინისტრის როლი Erasmus+-ის მოდელირებაზე
+
+- [Model European Union Lisbon 2022: პორტუგალიის მინისტრის როლი Erasmus+-ის მოდელირებაზე](https://ananiadevsurashvili.com/ka/blog/model-european-union-lisbon-2022-erasmus/)
+
+> ერთი კვირა ლისაბონში Erasmus+-ის Model European Union 2022-ზე: პორტუგალიის მინისტრის როლი ევროკავშირის საბჭოში, CBAM-ისა და მიგრაციის დებატები და რატომ ჰგავს დიპლომატია Agile ლიდერობას.
+
+2022 წლის 11-16 ივლისს ლისაბონში **Model European Union Lisbon 2022 (MEU Lisbon 2022)**-ში მივიღე მონაწილეობა — ეს იყო Erasmus+-ის სტრუქტურირებული დიალოგის პროექტი, რომელიც **BETA Portugal**-მა ევროპარლამენტისა და ევროკომისიის პორტუგალიის ოფისებთან და IPDJ-სთან ერთად გააკეთა.
+
+საქართველოდან ლისაბონამდე გზა საკმაოდ გრძელი და დამღლელი იყო, მაგრამ ადგილზე მისვლისთანავე ყველაფერი გადაფარა იმ ენერგიამ, რაც დარბაზში დაგვხვდა. **11 ქვეყნიდან ჩამოსული 67 მონაწილე** (საქართველო, პორტუგალია, საფრანგეთი, იტალია, ესპანეთი, საბერძნეთი, ნიდერლანდები, პოლონეთი, ჩეხეთი, სლოვაკეთი და რუმინეთი) ერთი კვირა ევროკავშირის რეალური საკანონმდებლო მანქანის სიმულაციაში ვმუშაობდით — ევროპარლამენტარების, მინისტრების, ლობისტებისა და ჟურნალისტების როლებში.
+
+## პორტუგალიის მინისტრის როლი და რეალური დებატები
+
+მე **ევროკავშირის საბჭოში პორტუგალიის მინისტრის** როლი შემხვდა. წინასწარ მოვამზადე Position Paper და მთელი კვირა ორ რეალურ ევროპულ რეგულაციაზე მიდიოდა საკმაოდ ცხარე დისკუსია, შესწორებების (amendments) გატანა და ხმების შეგროვება:
+
+- **Carbon Border Adjustment Mechanism (CBAM):** აქ ვიცავდი პორტუგალიის მწვანე გადასახადების მოდელს და 2030 წლისთვის CO2-ის ემისიების 40%-ით შემცირების მიზანს (1990 წელთან შედარებით). მთავარი ხაზი იყო, რომ ნახშირბადის ფასწარმოქმნა მარტო ეკოლოგიური თემა არაა — ეს სამართლიანი ეკონომიკური კონკურენციის და გრძელვადიანი მდგრადობის ინსტრუმენტია.
+- **European Network of Immigration Liaison Officers (ILOs):** აქ ბევრად მწვავე შეჯახება იყო პოზიციებს შორის. ჩემი ამოცანა იყო ბალანსის დაჭერა — ერთი მხრივ საზღვრების ეფექტური მართვა, მეორე მხრივ კი ადამიანის უფლებები და ლეგალური ინტეგრაციის გზები. პორტუგალიის მაგალითი აქ ძალიან კონკრეტული იყო, რადგან მოსახლეობის 11.5%-ს იმიგრანტები შეადგენდნენ და ინტეგრაცია ქვეყნისთვის რეალური პრაქტიკული საჭიროება იყო.
+
+ყველაზე საინტერესო სესიების მიღმაც ხდებოდა: შესვენებებზე კორიდორში სხვა ქვეყნების მინისტრებთან მოლაპარაკება, რომ შენი შესწორებისთვის უმრავლესობა შეგეკრა, სანამ კენჭისყრის დრო ამოიწურებოდა.
+
+## დიალოგები, კულტურა და ადამიანები
+
+ფორმალური სესიების პარალელურად იყო როლური ვორქშოპები, **#EUDialogues** ევროკომისიისა და ევროპარლამენტის წარმომადგენლებთან, პანელი მიგრაციაზე და შეხვედრა ჩეხეთის ელჩის მოადგილესთან ჩეხეთის პრეზიდენტობის ფარგლებში. პროექტის ბოლოს ევროკომისიის ოფიციალური **Youthpass** სერტიფიკატიც მივიღე.
+
+![Model European Union Lisbon 2022 — პროექტის მონაწილეები ლისაბონში](assets/blog/media/model-european-union-lisbon-2022-erasmus/5eb0422b63ec4f609166d15c03a1489b.jpg)
+
+მაგრამ რეალურად, როცა წლების მერე ასეთ პროექტს იხსენებ, პირველი მაინც ადამიანები გახსენდება — Eurofeast, საღამოს არაფორმალური საუბრები ლისაბონში და ის მომენტი, როცა დარბაზში მწვავე ოპონენტები სესიის მერე ერთ მაგიდასთან მეგობრებად სხდებით. ერთადერთი რაც ცოტა დაგვაკლდა, თვითონ ლისაბონის დასათვალიერებლად მეტი თავისუფალი დრო იყო — იმდენად დატვირთული გრაფიკი გვქონდა.
+
+## რა კავშირი აქვს ამას ჩემს ყოველდღიურ საქმესთან
+
+თითქოს პოლიტიკური სიმულაცია და IT/Agile სხვადასხვა სამყაროა, მაგრამ რეალურად ზუსტად ერთი და იგივე კუნთებს ავარჯიშებს:
+
+1. **სტეიკჰოლდერების მართვა და კომპრომისი:** ევროკავშირის საბჭოში მარტო ვერც ერთი ქვეყანა ვერ გაიტანს თავისას — ზუსტად ისე, როგორც პროდუქტის გუნდში ბიზნესი, დეველოპმენტი და დიზაინი საერთო ენის გარეშე ვერ მიდიან შედეგამდე.
+2. **ფასილიტაცია მკაცრ ჩარჩოში:** რეგლამენტის დაცვა, მოკლე დროში არგუმენტის ჩამოყალიბება და კოალიციის შეკვრა პირდაპირ ჰგავს რთული ფლენინგის ან სტეიკჰოლდერებთან სინქის წაყვანას.
+3. **განსხვავებული პერსპექტივის მოსმენა:** როცა 11 ქვეყნის ადამიანთან ერთად მუშაობ, სწრაფად ხვდები, რომ ერთსა და იმავე პრობლემას ყველა თავისი კონტექსტიდან უყურებს.
+
+ლისაბონის ეს ერთი კვირა ჩემთვის ერთ-ერთი ყველაზე ცოცხალი საერთაშორისო გამოცდილება იყო — ძლიერი ინტელექტუალური სავარჯიშოც და ახალი კონტაქტებისა და მეგობრების შეძენის იდეალური სივრცეც.
+
+
+## Crypto Expo Dubai 2023: აკადემიური გრანტიდან Web3 პროდუქტებამდე და პირველ ქართულენოვან სახელმძღვანელომდე
+
+- [Crypto Expo Dubai 2023: აკადემიური გრანტიდან Web3 პროდუქტებამდე და პირველ ქართულენოვან სახელმძღვანელომდე](https://ananiadevsurashvili.com/ka/blog/crypto-expo-dubai-2023-web3-academic-grant/)
+
+> როგორ მოვხვდი ალტე უნივერსიტეტის გრანტით Crypto Expo Dubai 2023-ზე, რა ვნახე რეალურად Web3 ეკოსისტემაში და როგორ იქცა ეს გამოცდილება პირველ ქართულენოვან ბლოკჩეინ სახელმძღვანელოდ.
+
+2023 წლის 20-21 სექტემბერს დუბაიში, Festival Arena-ზე დავესწარი **Crypto Expo Dubai 2023**-ს (HQMENA-ს მე-5 გამოშვება). ჩემთვის ეს უბრალოდ მორიგი ტექ-ივენთი არ ყოფილა — ვიზიტი **ალტე უნივერსიტეტის** შიდა აკადემიურ საგრანტო კონკურსში მოგებული პროექტის ნაწილი იყო.
+
+## რატომ დამჭირდა დუბაი წიგნის დასაწერად
+
+ალტე უნივერსიტეტის IT ფაკულტეტზე ვასწავლი საგნებს **კრიპტო და ბლოკჩეინი** და **ჭკვიანი კონტრაქტები**. სწავლების პირველივე სემესტრში გამოჩნდა მთავარი პრობლემა: ქართულ ენაზე პრაქტიკულად არ არსებობდა გამართული, პრაქტიკული სახელმძღვანელო, რომლითაც სტუდენტები Web2-დან Web3-ზე გადასვლას მარტივ ენაზე და სისტემურად გაივლიდნენ.
+
+ზუსტად ამიტომ მოვიგე საუნივერსიტეტო გრანტი — მიზანი იყო **პირველი ქართულენოვანი სახელმძღვანელოს** შექმნა. მაგრამ ბლოკჩეინსა და Web3-ში მხოლოდ თეორიული წიგნებიდან წერა არ მუშაობს, იმიტომ რომ ეს ინდუსტრია ყოველ რამდენიმე თვეში იცვლება. მჭირდებოდა ცოცხალი ბაზრის ნახვა, რეალურ გუნდებთან გასაუბრება და იმის დაჭერა, რა მუშაობს დღეს პრაქტიკაში.
+
+## ორი დღე ექსპოზე: ჰაიპსა და რეალურ პროდუქტებს შორის
+
+დუბაის ექსპოზე ათობით სტენდი და პანელი შემოვიარე — კრიპტო ბირჟები, გადახდის სოლუშენები, custody და უსაფრთხოების პროვაიდერები, DeFi პროტოკოლები და ლიკვიდობის პლატფორმები. ადგილზევე ჩავწერე ინტერვიუც და ბევრ დამფუძნებელთან თუ ტექ-ლიდთან მქონდა პირდაპირი საუბარი.
+
+![Crypto Expo Dubai 2023 — ინტერვიუ და სტენდები Festival Arena-ზე](assets/blog/media/crypto-expo-dubai-2023-web3-academic-grant/50f8187557004ca19db6f368d97d1031.jpg)
+
+ასეთ დროს ძალიან სწრაფად ხვდები, რა ხდება რეალურად ბაზარზე:
+
+- **ჰაიპი vs. რეალური სოლუშენი:** როცა სტენდთან მიდიხარ და კონკრეტულ ტექნიკურ კითხვებს სვამ არქიტექტურაზე, აუდიტზე და იუზერის გამოცდილებაზე, ორ წუთში ჩანს, ვინ აკეთებს რეალურ პროდუქტს და ვინ ყიდის უბრალოდ ლამაზ პრეზენტაციას.
+- **უსაფრთხოება და UX როგორც მთავარი ბლოკერი:** პრაქტიკულად ყველა სერიოზული გუნდი ერთსა და იმავეზე საუბრობდა — ტექნოლოგია უკვე არსებობს, მაგრამ მასობრივი გამოყენებისთვის მთავარი გამოწვევა სმარტ კონტრაქტების უსაფრთხოება, რეგულაციების სიცხადე და მომხმარებლისთვის მარტივი ინტერფეისია.
+- **საერთაშორისო კონტაქტები:** შევიძინე ბევრი საინტერესო კონტაქტი ინდუსტრიის სხვადასხვა რგოლიდან — როგორც პროდუქტის, ისე განათლებისა და ბიზნესის მიმართულებით.
+
+## შედეგი: დასრულებული ქართულენოვანი სახელმძღვანელო
+
+დუბაიდან ჩამოტანილი ქეისები, მასალები და პრაქტიკული დაკვირვებები პირდაპირ წავიდა წიგნის თავებში. დაბრუნების შემდეგ სისტემურად დავალაგე სტრუქტურა, ჩავრთე დამხმარე რესურსიც და **2024 წლის ივლისში** სრულად დავასრულე და ჩავაბარე სახელმძღვანელო — *„ბლოკჩეინისა და კრიპტოვალუტის საფუძვლები“*.
+
+საბოლოო ჯამში, Crypto Expo Dubai 2023 ჩემთვის იყო ზუსტად ის შემთხვევა, როცა აკადემიური გრანტი, ცოცხალი ტექ-ინდუსტრია და პრაქტიკული შედეგი ერთ ხაზზე დალაგდა — და მთავარი, ეს ცოდნა უბრალოდ ნოუთებში არ დარჩა, კონკრეტულ წიგნად იქცა სტუდენტებისთვის.
+
+## კონფერენციის ვიდეო ჰაილაითები
+
+ივენთის მასშტაბი და ატმოსფერო კარგად ჩანს ორგანიზატორის ოფიციალურ ჰაილაით ვიდეოში:
+
+![Crypto Expo Dubai 2023 — პირველი დღის ჰაილაითები](https://www.youtube.com/watch?v=BzGUQr4J5cE "video")
+
+იქვე, წითელ ხალიჩაზე, ჩემი მოკლე ონ-საიტ ინტერვიუც ჩავწერეთ:
+
+![ჩემი ინტერვიუ Crypto Expo Dubai 2023-ზე](assets/blog/media/crypto-expo-dubai-2023-web3-academic-grant/ebb694e2bf1a4ed48e6dcb066748d6a2.mp4 "video")
+
+
+## Successful R&I in Europe 2025 დიუსელდორფში: რა წამოვიღე ევროპული კვლევითი და სტარტაპ ეკოსისტემიდან
+
+- [Successful R&I in Europe 2025 დიუსელდორფში: რა წამოვიღე ევროპული კვლევითი და სტარტაპ ეკოსისტემიდან](https://ananiadevsurashvili.com/ka/blog/successful-ri-in-europe-2025-dusseldorf/)
+
+> ორი დღე დიუსელდორფში Horizon Europe-ის მე-12 ბროქერიჯ ივენთზე: ციფრული და ინდუსტრიული ტექნოლოგიების პიტჩები, საერთაშორისო კონტაქტები და რა განსხვავებაა ევროპულ გრანტებსა და სტარტაპულ ტემპს შორის.
+
+2025 წლის 6-7 მარტს დიუსელდორფში დავესწარი **Successful R&I in Europe 2025**-ს — Horizon Europe-ის მე-12 ევროპულ ნეთვორქინგ ივენთს, სადაც NCP_WIDERA.NET-ის სამოგზაურო გრანტით, **ალტე უნივერსიტეტისა** და **საქართველოს ტექნიკური უნივერსიტეტის** აკადემიური პროფილით ვიყავი წასული.
+
+მოკლედ რომ ვთქვა, ეს არ იყო ჩვეულებრივი კონფერენცია, სადაც ზიხარ და უსასრულო თეორიულ პრეზენტაციებს უსმენ. მთელი ფორმატი აწყობილი იყო კონკრეტულ შედეგზე: როგორ იპოვო პარტნიორები Horizon Europe-ის კონსორციუმებისთვის და როგორ გადაიყვანო კვლევითი იდეა რეალურ დაფინანსებულ პროექტში.
+
+## სესიები: ციფრული და ინდუსტრიული ტექნოლოგიები (Cluster 4)
+
+ორივე დღე ბოლომდე დავესწარი **Digital Technologies** და **Industrial Technologies** ტრეკებს. ფორმატი ძალიან დინამიური იყო — ევროპული სტარტაპები, კვლევითი ცენტრები და უნივერსიტეტები მოკლე, 5-წუთიან პიტჩებში ყვებოდნენ თავიანთ სოლუშენებზე: AI-ის ინტეგრაცია წარმოებაში, ინდუსტრიული ავტომატიზაცია, ჭკვიანი მონაცემთა პლატფორმები და მდგრადი ციფრული ინფრასტრუქტურა.
+
+რაც ჩემთვის ყველაზე საინტერესო იყო — სტარტაპების პიტჩების დროს კითხვებით ჩართვა და რეალურ ქეისებზე ფიდბექის გაცვლა. მარტივად ჩანდა, საით მიდის ევროპული ბაზარი: მხოლოდ „კარგი კოდი“ ან „AI მოდელი“ აღარავის უკვირს, მთავარი კითხვა ყველგან ერთია — რა გაზომვადი ეფექტი აქვს ამას ინდუსტრიაზე და რამდენად მზადაა პროდუქტი პილოტიდან რეალურ დანერგვაზე გადასასვლელად.
+
+![Successful R&I in Europe 2025 — აკრედიტაციის ბეიჯი და სესიების დარბაზი დიუსელდორფში](assets/blog/media/successful-ri-in-europe-2025-dusseldorf/ce1c1dd1e0d54fa38bdbf863879af911.jpg)
+
+## კულუარები, სადაც რეალური საქმე კეთდება
+
+ასეთ ივენთებზე მთავარი ღირებულება ყოველთვის სესიებს შორის იბადება — ყავის შესვენებებზე, ორმხრივ მითაფებზე და პიტჩის შემდგომ საუბრებში. ორ დღეში მოვახერხე რამდენიმე ძალიან კონკრეტული კონტაქტის დაჭერა და სამომავლო კოლაბორაციაზე შეთანხმება:
+
+- **ტექნოლოგიური დამფუძნებლები და პროფესორები:** მათ შორის **Prof. Dr.-Ing. Mahdi Bohlouli** (CEO & Founder) და **Octavian Holtz** (Scientific Officer — Environment, Energy & Bioeconomy მიმართულებით).
+- **გრანტების ექსპერტები მიუნხენიდან:** ძალიან პრაქტიკული საუბრები გვქონდა იმაზე, თუ როგორ იწერება კონკურენტული Horizon Europe ფროფოზალი და სად უშვებენ გუნდები ყველაზე ხშირ შეცდომებს.
+- **რეგიონული კოლეგები:** გავიცანი მკვლევარები სომხეთიდან და ევროპული უნივერსიტეტების წარმომადგენლები — რეგიონიდან ერთად მოძრაობა და გამოცდილების გაზიარება ასეთ პლატფორმებზე ორმაგად ღირებულია.
+
+## რა დასკვნით დავბრუნდი
+
+ერთი მხრივ, აკადემიური სამყარო და ევროპული გრანტები სერიოზულ რესურსსა და კვლევით სიღრმეს გაძლევს. მეორე მხრივ, სტარტაპული და Agile გამოცდილება გასწავლის სისწრაფეს და შედეგზე ორიენტირებას. დიუსელდორფში კიდევ ერთხელ დავრწმუნდი, რომ ყველაზე ძლიერი პროექტები ზუსტად ამ ორი სამყაროს გადაკვეთაზე იქმნება.
+
+საბოლოო ჯამში, იქიდან წამოვიღე ზუსტად ის, რისთვისაც წავედი: გაფართოებული საერთაშორისო ქომუნითი, ცხადი სურათი ევროპული დაფინანსების მექანიზმებზე და კონკრეტული კონტაქტები, რომლებთანაც ერთობლივი პროექტების გაკეთება რეალურად შეიძლება.
+
+## კონფერენციის ვიდეო მიმოხილვა
+
+კონფერენციის ატმოსფერო (400-ზე მეტი მონაწილე 38 ქვეყნიდან) კარგად ჩანს ორგანიზატორის ოფიციალურ ვიდეო მიმოხილვაში:
+
+![Successful R&I in Europe 2025 — კონფერენციის ოფიციალური ვიდეო მიმოხილვა](https://www.youtube.com/watch?v=lmrsWiy5NFw "video")
+
 
 ## მსახური ლიდერის როლი ხელოვნური ინტელექტის ეპოქაში
 
@@ -365,6 +611,129 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 
 - [Усі статті](https://ananiadevsurashvili.com/uk/blog/)
 - [Роль лідера-служителя в епоху штучного інтелекту](https://ananiadevsurashvili.com/uk/blog/servant-leader-in-the-age-of-ai/): Від Лео Германа Гессе до команд, які працюють із AI: як Scrum Master допомагає зберігати довіру, проходити через зміни й усувати системні перешкоди.
+- [Successful R&I in Europe 2025 у Дюссельдорфі: висновки з європейської екосистеми досліджень і стартапів](https://ananiadevsurashvili.com/uk/blog/successful-ri-in-europe-2025-dusseldorf/): Два дні в Дюссельдорфі на 12-му брокерському заході Horizon Europe: пітчі Cluster 4 з цифрових та індустріальних технологій, двосторонні зустрічі й поєднання академічних грантів зі швидкістю стартапів.
+- [Crypto Expo Dubai 2023: від гранту до Web3-продуктів і першого грузинського підручника з блокчейну](https://ananiadevsurashvili.com/uk/blog/crypto-expo-dubai-2023-web3-academic-grant/): Участь у Crypto Expo Dubai 2023 за дослідницьким грантом Alte University: відсіювання Web3-хайпу, розмови з розробниками й перетворення індустріальних інсайтів на грузиномовний підручник.
+- [Model European Union Lisbon 2022: представляючи Португалію в симуляції ЄС за програмою Erasmus+](https://ananiadevsurashvili.com/uk/blog/model-european-union-lisbon-2022-erasmus/): Тиждень у Лісабоні на Erasmus+ Model European Union 2022: роль міністра Португалії в Раді ЄС, переговори щодо CBAM і міграційних правил та чому дипломатія схожа на Agile-лідерство.
+
+## Model European Union Lisbon 2022: представляючи Португалію в симуляції ЄС за програмою Erasmus+
+
+- [Model European Union Lisbon 2022: представляючи Португалію в симуляції ЄС за програмою Erasmus+](https://ananiadevsurashvili.com/uk/blog/model-european-union-lisbon-2022-erasmus/)
+
+> Тиждень у Лісабоні на Erasmus+ Model European Union 2022: роль міністра Португалії в Раді ЄС, переговори щодо CBAM і міграційних правил та чому дипломатія схожа на Agile-лідерство.
+
+З 11 по 16 липня 2022 року я взяв участь у **Model European Union Lisbon 2022 (MEU Lisbon 2022)** — проєкті структурованого діалогу Erasmus+, організованому **BETA Portugal** спільно з Офісом Європейського парламенту в Португалії, Представництвом Європейської комісії в Португалії та IPDJ.
+
+Дорога з Грузії до Лісабона була довгою, але енергія в залі перекрила всю втому з першого ж дня. **67 учасників з 11 країн** (Чехія, Франція, Грузія, Греція, Італія, Нідерланди, Польща, Португалія, Румунія, Словаччина та Іспанія) цілий тиждень моделювали реальний законодавчий процес Європейського Союзу в ролях євродепутатів, міністрів, лобістів і журналістів.
+
+## У ролі міністра Португалії
+
+Мені дісталася роль **міністра Португалії** у **Раді Європейського Союзу**. Перед початком конференції я підготував офіційний Position Paper, і протягом усього тижня ми дебатували, вносили поправки (amendments) та шукали компроміси щодо двох реальних законодавчих ініціатив ЄС:
+
+- **Carbon Border Adjustment Mechanism (CBAM):** я відстоював португальську модель «зеленого» оподаткування та мету скоротити викиди CO2 на 40% до 2030 року порівняно з рівнем 1990-го, наголошуючи, що ціноутворення на вуглець — це не лише кліматична політика, а й практичний інструмент чесної конкуренції.
+- **European Network of Immigration Liaison Officers (ILOs):** ця дискусія викликала набагато гостріші розбіжності між країнами. Моїм завданням було тримати баланс між ефективним управлінням кордонами та стандартами прав людини ЄС, легальними шляхами й інтеграцією — спираючись на реальність самої Португалії, де іммігранти становили 11,5% населення.
+
+Половина справжніх переговорів відбувалася не біля мікрофона — а в коридорах під час перерв, коли потрібно було переконати інших міністрів і зібрати голоси під свою поправку до завершення часу на голосування.
+
+## Діалоги, культура та люди
+
+Окрім офіційних засідань, тиждень був насичений рольовими воркшопами, сесіями **#EUDialogues** із Представництвом Єврокомісії та Офісом Європарламенту, панеллю з питань міграції та притулку, а також зустріччю із заступником посла Чехії в межах чеського головування. Наприкінці програми я отримав офіційний сертифікат Європейської комісії **Youthpass**.
+
+![Model European Union Lisbon 2022 — учасники проєкту в Лісабоні](assets/blog/media/model-european-union-lisbon-2022-erasmus/5eb0422b63ec4f609166d15c03a1489b.jpg)
+
+Та все одно те, що найбільше запам’ятовується через роки, — це люди: Eurofeast, вечірні розмови в Лісабоні та момент, коли за одним столом як друзі сидять ті самі люди, з якими годину тому ти жорстко сперечався в залі. Єдине, чого трохи не вистачало, — більше вільного часу, щоб подивитися сам Лісабон між щільними сесіями.
+
+## Чому це напряму перекладається в технології та Agile
+
+Політика ЄС і розробка програмних продуктів здаються різними світами лише на папері, але насправді вони тренують ті самі м’язи:
+
+1. **Узгодження різних стейкхолдерів:** жоден міністр не може провести регламент самотужки — точно так само, як у продуктовій команді бізнес, розробка й дизайн мають знаходити реальні компроміси заради спільного результату.
+2. **Фасилітація в жорстких рамках:** робота за суворим регламентом, вміння чітко сформулювати аргумент за обмежений час і зібрати консенсус напряму перегукуються зі складною Agile-фасилітацією та роботою Product Owner-а.
+3. **Уміння чути різні перспективи:** співпраця з колегами з 11 країн швидко нагадує, що кожен дивиться на ту саму проблему крізь власний контекст.
+
+MEU Lisbon 2022 став для мене одним із найяскравіших міжнародних досвідів — водночас потужним тренуванням переговорів і простором для справжньої дружби по всій Європі.
+
+
+## Crypto Expo Dubai 2023: від гранту до Web3-продуктів і першого грузинського підручника з блокчейну
+
+- [Crypto Expo Dubai 2023: від гранту до Web3-продуктів і першого грузинського підручника з блокчейну](https://ananiadevsurashvili.com/uk/blog/crypto-expo-dubai-2023-web3-academic-grant/)
+
+> Участь у Crypto Expo Dubai 2023 за дослідницьким грантом Alte University: відсіювання Web3-хайпу, розмови з розробниками й перетворення індустріальних інсайтів на грузиномовний підручник.
+
+20–21 вересня 2023 року я відвідав **Crypto Expo Dubai 2023** (5-й випуск від HQMENA) у Festival Arena. Для мене це була не просто чергова технопоїздка — візит став частиною дослідницького проєкту, який переміг у внутрішньому академічному грантовому конкурсі **Alte University**.
+
+## Чому для написання підручника потрібно було побачити ринок наживо
+
+На IT-факультеті Alte University я викладаю курси **Crypto & Blockchain** і **Smart Contracts**. Із самого початку стало очевидно одне вузьке місце: грузинською мовою фактично не існувало структурованого, сучасного практичного підручника, який би допомагав студентам системно перейти від основ Web2 до Web3 і блокчейну, не гублячись у розрізнених статтях в інтернеті.
+
+Саме тому я подався на університетський грант і виграв його з метою написати **перший грузиномовний підручник** із блокчейну, криптовалют і смартконтрактів. В індустрії, яка змінюється кожні кілька місяців, спиратися лише на застарілу теорію не працює. Поїздка до Дубая дала можливість побачити живий ринок зблизька й перевірити, що реально працює в продакшені.
+
+## Два дні на експо: сигнал проти шуму
+
+За два насичені дні я обійшов десятки стендів і панельних дискусій — криптобіржі, платіжні рішення, custody- та security-провайдери, DeFi-інфраструктуру й платформи ліквідності. Там само записав інтерв’ю та провів чимало прямих розмов із засновниками, інженерами й продуктовими командами.
+
+![Crypto Expo Dubai 2023 — інтерв’ю на локації у Festival Arena](assets/blog/media/crypto-expo-dubai-2023-web3-academic-grant/50f8187557004ca19db6f368d97d1031.jpg)
+
+Коли ставиш конкретні технічні й продуктові запитання віч-на-віч, кілька речей стають зрозумілими дуже швидко:
+
+- **Реальна користь vs. хайп:** дві хвилини запитань про архітектуру, аудит і реальне залучення користувачів миттєво відділяють команди, які вирішують практичні задачі, від проєктів, що тримаються лише на маркетингу.
+- **Безпека та UX як головні блокери:** майже кожна серйозна команда говорила про ті самі виклики — безпека смартконтрактів, регуляторна ясність і прибирання UX-бар’єрів, які досі відлякують звичайних користувачів від Web3-продуктів.
+- **Глобальний контекст і контакти:** спілкування з білдерами та викладачами з MENA і Європи дало сильні контакти й реальні кейси, яких просто немає в статичних whitepaper-ах.
+
+## Від нотаток до готової книги
+
+Усе, що я зібрав у Дубаї, лягло безпосередньо в структуру й приклади книги. Повернувшись до Тбілісі, я перетворив ці матеріали на зрозумілі, орієнтовані на студентів розділи, і в **липні 2024 року** повністю завершив і здав підручник — *«Основи блокчейну та криптовалют»* (*„ბლოკჩეინისა და კრიპტოვალუტის საფუძვლები“*).
+
+Озираючись назад, Crypto Expo Dubai 2023 — це найкращий формат поїздки: академічна робота зустрілася з живою індустрією, поглибила моє власне технічне бачення й закінчилася конкретним ресурсом, який залишиться зі студентами.
+
+## Відеохайлайти конференції
+
+Масштаб і темп події добре відчуваються в офіційному відеохайлайті організаторів:
+
+![Crypto Expo Dubai 2023 — хайлайти першого дня](https://www.youtube.com/watch?v=BzGUQr4J5cE "video")
+
+Також ми зняли короткий фрагмент мого інтерв’ю на червоній доріжці безпосередньо на експо:
+
+![Моє інтерв’ю на Crypto Expo Dubai 2023](assets/blog/media/crypto-expo-dubai-2023-web3-academic-grant/ebb694e2bf1a4ed48e6dcb066748d6a2.mp4 "video")
+
+
+## Successful R&I in Europe 2025 у Дюссельдорфі: висновки з європейської екосистеми досліджень і стартапів
+
+- [Successful R&I in Europe 2025 у Дюссельдорфі: висновки з європейської екосистеми досліджень і стартапів](https://ananiadevsurashvili.com/uk/blog/successful-ri-in-europe-2025-dusseldorf/)
+
+> Два дні в Дюссельдорфі на 12-му брокерському заході Horizon Europe: пітчі Cluster 4 з цифрових та індустріальних технологій, двосторонні зустрічі й поєднання академічних грантів зі швидкістю стартапів.
+
+6–7 березня 2025 року я відвідав **Successful R&I in Europe 2025** у Дюссельдорфі — 12-й європейський нетворкінг-захід у межах Horizon Europe. Поїздка відбулася за тревел-грантом NCP_WIDERA.NET, де я представляв **Alte University** та **Грузинський технічний університет (Georgian Technical University)**.
+
+Це не була типова конференція, де просто сидиш і годинами слухаєш загальні слайди. Увесь формат був побудований навколо одного практичного результату: знайти потрібних партнерів для консорціумів Horizon Europe і перевести дослідницькі ідеї в реальні профінансовані європейські проєкти.
+
+## Сесії Cluster 4: цифрові та індустріальні технології
+
+Обидва дні я повністю провів на треках **Digital Technologies** та **Industrial Technologies**. Темп був дуже динамічним: європейські стартапи, лабораторії та університети виступали з чіткими п’ятихвилинними пітчами про прикладний AI у виробництві, промислову автоматизацію, платформи даних і сталу цифрову інфраструктуру.
+
+Жива участь у Q&A та прямий обмін фідбеком із засновниками дуже чітко показали один зсув: у Європі вже нікого не вразиш гучними словами чи ізольованими прототипами. Кожна серйозна панель і кожен пітч зводилися до одного тесту — вимірюваний вплив на індустрію та реалістичний шлях від пілоту до повноцінного впровадження.
+
+![Successful R&I in Europe 2025 — бейдж учасника та зал сесій у Дюссельдорфі](assets/blog/media/successful-ri-in-europe-2025-dusseldorf/ce1c1dd1e0d54fa38bdbf863879af911.jpg)
+
+## Де народжувалася головна цінність: між сесіями
+
+Як і завжди на брокерських подіях, реальна робота відбувалася за столами двосторонніх зустрічей і під час кава-брейків між треками. За два дні вдалося провести предметні розмови й домовитися про потенційну співпрацю з:
+
+- **Засновниками та лідерами досліджень:** серед них **Prof. Dr.-Ing. Mahdi Bohlouli** (CEO & Founder) та **Octavian Holtz** (Scientific Officer у напрямі Environment, Energy & Bioeconomy).
+- **Грантовими експертами з Мюнхена:** відверті обговорення того, як насправді структуруються виграшні заявки Horizon Europe і де сильні технічні команди найчастіше втрачають бали.
+- **Регіональними колегами:** дослідниками з Вірменії та представниками європейських університетів, з якими обмінялися досвідом формування транскордонних консорціумів.
+
+## Головний висновок
+
+Академічне середовище та гранти ЄС дають глибокий дослідницький ресурс і серйозне фінансування; стартапи й Agile-команди приносять швидкість, короткі ітерації та дисципліну виконання. Дюссельдорф ще раз підтвердив те, що я щодня бачу у власній роботі: найсильніші ініціативи народжуються саме на перетині цих двох світів.
+
+Я повернувся рівно з тим, по що їхав: чіткішою картою європейського R&I-фінансування, свіжим поглядом на розвиток індустріальних технологій і реальними контактами для майбутніх спільних проєктів.
+
+## Відеоогляд конференції
+
+Атмосферу та масштаб події (понад 400 учасників із 38 країн) добре передає офіційне підсумкове відео організаторів:
+
+![Successful R&I in Europe 2025 — офіційний відеоогляд](https://www.youtube.com/watch?v=lmrsWiy5NFw "video")
+
 
 ## Роль лідера-служителя в епоху штучного інтелекту
 

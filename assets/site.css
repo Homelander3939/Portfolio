@@ -611,3 +611,5 @@ html.js[data-theme="light"] nav.open{background:var(--panel);border-color:var(--
   [data-theme="light"] :is(.lead .actions,.lead .social,.revealed){animation-name:light-arrive}
   @keyframes light-arrive{from{transform:translateY(10px)}to{transform:none}}
 }
+
+.article-header h1{overflow-wrap:anywhere}

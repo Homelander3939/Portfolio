@@ -25,6 +25,10 @@ try {
     // Serve the checked-out version under the real Pages subpath without network access.
     await context.route('**/*',async route=>{
       const url=route.request().url()
+      // Embedded videos are external. Keep browser checks offline while retaining the iframe.
+      if(/^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]+/.test(url)) {
+        return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Video preview</title>'})
+      }
       if(route.request().method()==='POST' && url.endsWith('/portfolio-api/view')) {
         return route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':new URL(base).origin}})
       }
