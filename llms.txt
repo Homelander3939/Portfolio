@@ -13,12 +13,14 @@
 
 I help teams make decisions sooner and get software out the door. When a release gets stuck, I look at where the work is waiting, who can make the next decision, and what the team can change before the next release. I also build business tools and AI-assisted workflows, so I know what it takes to put those changes into practice.
 
+- [Udemy course author](https://www.udemy.com/user/anania-devsurashvili/) — I also author several courses on Udemy.
 - [University teaching](https://ananiadevsurashvili.com/#impact) — 3+ years teaching at Alte University. I teach IT project management and artificial intelligence, using examples from software delivery and AI automation. I also designed a five-credit course on blockchain and smart contracts.
 
 ### Education and certifications
 
 - M.A. in Public Management, German University of Administrative Sciences Speyer, 2018 – 2021
 - B.A. in Social and Political Science, Ivane Javakhishvili Tbilisi State University, 2014 – 2018
+- Digital Products and Marketing Management Program, IT STEP Academy
 - CSM, Certified ScrumMaster, Scrum Alliance
 - PSM II, Professional Scrum Master II, Scrum.org
 - PSM I, Professional Scrum Master I, Scrum.org

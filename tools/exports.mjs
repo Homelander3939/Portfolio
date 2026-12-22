@@ -50,7 +50,7 @@ try {
   }
 } finally {await browser.close()}
 
-function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,additionalCredentials,trainingList,intro,jobs,education,projects,languages,skills}) {
+function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,additionalCredentials,udemyTeaching,trainingList,intro,jobs,education,projects,languages,skills}) {
   const home = base+localePath(lang)
   const plain = escapeHtml
   const position = job => `<div class="position-cv"><div><strong>${plain(job.company)}</strong> · ${plain(job.role)}</div><time>${plain(job.date)}</time></div><p>${plain(job.text)}</p>`
@@ -66,11 +66,11 @@ function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,add
     ${jobs.slice(0,3).map(position).join('')}
     <p class="earlier"><strong>${t('Earlier roles','წინა პოზიციები','Попередні посади')}</strong> · ${jobs.slice(3).map(job=>plain(job.company+' ('+job.role+', '+(job.date.includes('(6 ')?job.date:(job.date.match(/\d{4}/g)||[job.date]).join('–'))+')')).join(' · ')}</p>
     <h2>${t('Education','განათლება','Освіта')}</h2>
-    ${education.map(([degree,school,date])=>`<div class="cv-degree"><div><strong>${plain(degree)}</strong><br>${plain(school)}</div><time>${plain(date)}</time></div>`).join('')}
+    ${education.map(([degree,school,date])=>date?`<div class="cv-degree"><div><strong>${plain(degree)}</strong><br>${plain(school)}</div><time>${plain(date)}</time></div>`:`<p><strong>${plain(degree)}</strong> · ${plain(school)}</p>`).join('')}
     <h2>${t('Certifications and training','სერტიფიკატები და კურსები','Сертифікації й навчання')}</h2>
     ${credentials.map(([short,label,issuer])=>`<p><strong>${plain(short)}</strong> · ${plain(label)} · ${plain(issuer)}</p>`).join('')}
     <p><strong>${t('Additional certifications','დამატებითი სერტიფიკატები','Додаткові сертифікації')}</strong> · ${additionalCredentials.map(({title,issuer,url})=>`<a href="${plain(url)}">${plain(title)}</a> (${plain(issuer)})`).join(' · ')}</p>
-    <p><strong>${t('Additional training','დამატებითი კურსები','Додаткові курси')}</strong> · ${plain(trainingList)}</p>
+    <p><strong>${t('Additional training','დამატებითი კურსები','Додаткові курси')}</strong> · ${plain(trainingList)} · <a href="${plain(udemyTeaching.url)}">${plain(udemyTeaching.title)}</a></p>
     <h2>${t('Skills and languages','უნარები და ენები','Навички й мови')}</h2>
     ${skills.map(({title,detail})=>`<p><strong>${plain(title)}</strong> · ${plain(detail)}</p>`).join('')}
     <p><strong>${t('Languages','ენები','Мови')}</strong> · ${plain(languages)}</p>

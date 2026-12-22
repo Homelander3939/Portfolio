@@ -13,12 +13,14 @@
 
 I help teams make decisions sooner and get software out the door. When a release gets stuck, I look at where the work is waiting, who can make the next decision, and what the team can change before the next release. I also build business tools and AI-assisted workflows, so I know what it takes to put those changes into practice.
 
+- [Udemy course author](https://www.udemy.com/user/anania-devsurashvili/) — I also author several courses on Udemy.
 - [University teaching](https://ananiadevsurashvili.com/#impact) — 3+ years teaching at Alte University. I teach IT project management and artificial intelligence, using examples from software delivery and AI automation. I also designed a five-credit course on blockchain and smart contracts.
 
 ### Education and certifications
 
 - M.A. in Public Management, German University of Administrative Sciences Speyer, 2018 – 2021
 - B.A. in Social and Political Science, Ivane Javakhishvili Tbilisi State University, 2014 – 2018
+- Digital Products and Marketing Management Program, IT STEP Academy
 - CSM, Certified ScrumMaster, Scrum Alliance
 - PSM II, Professional Scrum Master II, Scrum.org
 - PSM I, Professional Scrum Master I, Scrum.org
@@ -278,12 +280,14 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 
 გუნდებს ვეხმარები, დროულად მიიღონ გადაწყვეტილებები და გამოუშვან პროგრამული უზრუნველყოფა. როცა ვერსიის გამოშვება ფერხდება, ვარკვევ, სად ჩერდება სამუშაო, ვინ იღებს შემდეგ გადაწყვეტილებას და რისი შეცვლა შეუძლია გუნდს მომდევნო გამოშვებამდე. ამასთან, თავადაც ვქმნი ბიზნესინსტრუმენტებს და AI-ის დახმარებით სამუშაო პროცესებს ვაავტომატიზებ.
 
+- [Udemy-ის კურსების ავტორი](https://www.udemy.com/user/anania-devsurashvili/) — ასევე ვარ Udemy-ზე გამოქვეყნებული რამდენიმე კურსის ავტორი.
 - [სწავლება უნივერსიტეტში](https://ananiadevsurashvili.com/ka/#impact) — 3+ წელი ალტე უნივერსიტეტში. ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. სტუდენტებთან განვიხილავ პროგრამული უზრუნველყოფის შექმნისა და AI-ით ავტომატიზაციის მაგალითებს. ასევე შევიმუშავე ბლოკჩეინისა და ჭკვიანი კონტრაქტების ხუთკრედიტიანი კურსი.
 
 ### განათლება და სერტიფიკატები
 
 - საჯარო მმართველობის მაგისტრი, შპაიერის ადმინისტრაციულ მეცნიერებათა გერმანული უნივერსიტეტი, 2018 – 2021
 - სოციალურ და პოლიტიკურ მეცნიერებათა ბაკალავრი, ივანე ჯავახიშვილის სახელობის თბილისის სახელმწიფო უნივერსიტეტი, 2014 – 2018
+- ციფრული პროდუქტებისა და მარკეტინგის მართვის პროგრამა, IT STEP Academy
 - CSM, Certified ScrumMaster, Scrum Alliance
 - PSM II, Professional Scrum Master II, Scrum.org
 - PSM I, Professional Scrum Master I, Scrum.org
@@ -545,12 +549,14 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 
 Допомагаю командам вчасно ухвалювати рішення й випускати програмне забезпечення. Коли реліз затримується, з’ясовую, де зупинилася робота, хто має ухвалити рішення й що команда може змінити до наступного релізу. Також створюю інструменти для бізнесу та впроваджую робочі процеси з AI.
 
+- [Автор курсів на Udemy](https://www.udemy.com/user/anania-devsurashvili/) — Також є автором кількох курсів на Udemy.
 - [Викладання в університеті](https://ananiadevsurashvili.com/uk/#impact) — 3+ роки викладання в університеті Alte. Викладаю управління ІТ-проєктами й штучний інтелект. На заняттях використовую приклади з розробки ПЗ й автоматизації. Також розробив п’ятикредитний курс із блокчейну та смартконтрактів.
 
 ### Освіта й сертифікації
 
 - Магістр публічного управління, Німецький університет адміністративних наук у Шпаєрі, 2018 – 2021
 - Бакалавр соціальних і політичних наук, Тбіліський державний університет імені Іване Джавахішвілі, 2014 – 2018
+- Програма з управління цифровими продуктами й маркетингом, IT STEP Academy
 - CSM, Certified ScrumMaster, Scrum Alliance
 - PSM II, Professional Scrum Master II, Scrum.org
 - PSM I, Professional Scrum Master I, Scrum.org

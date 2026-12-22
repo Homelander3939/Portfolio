@@ -106,6 +106,10 @@
         "B.A. in Social and Political Science",
         "Ivane Javakhishvili Tbilisi State University",
         "2014 – 2018"
+      ],
+      [
+        "Digital Products and Marketing Management Program",
+        "IT STEP Academy"
       ]
     ],
     "teaching": "I teach IT project management and artificial intelligence, using examples from software delivery and AI automation. I also designed a five-credit course on blockchain and smart contracts.",
@@ -347,7 +351,13 @@
         "issuer": "Google",
         "url": "https://lnkd.in/p/diaxXnjb"
       }
-    ]
+    ],
+    "udemyTeaching": {
+      "title": "Udemy course author",
+      "description": "I also author several courses on Udemy.",
+      "linkLabel": "View Udemy instructor profile",
+      "url": "https://www.udemy.com/user/anania-devsurashvili/"
+    }
   },
   "ka": {
     "intro": "IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში.",
@@ -456,6 +466,10 @@
         "სოციალურ და პოლიტიკურ მეცნიერებათა ბაკალავრი",
         "ივანე ჯავახიშვილის სახელობის თბილისის სახელმწიფო უნივერსიტეტი",
         "2014 – 2018"
+      ],
+      [
+        "ციფრული პროდუქტებისა და მარკეტინგის მართვის პროგრამა",
+        "IT STEP Academy"
       ]
     ],
     "teaching": "ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. სტუდენტებთან განვიხილავ პროგრამული უზრუნველყოფის შექმნისა და AI-ით ავტომატიზაციის მაგალითებს. ასევე შევიმუშავე ბლოკჩეინისა და ჭკვიანი კონტრაქტების ხუთკრედიტიანი კურსი.",
@@ -697,7 +711,13 @@
         "issuer": "Google",
         "url": "https://lnkd.in/p/diaxXnjb"
       }
-    ]
+    ],
+    "udemyTeaching": {
+      "title": "Udemy-ის კურსების ავტორი",
+      "description": "ასევე ვარ Udemy-ზე გამოქვეყნებული რამდენიმე კურსის ავტორი.",
+      "linkLabel": "Udemy-ის ავტორის პროფილი",
+      "url": "https://www.udemy.com/user/anania-devsurashvili/"
+    }
   },
   "uk": {
     "intro": "Працюю в ІТ 8 років, з них 6 років керую командами розробки та допомагаю їм розвиватися.",
@@ -806,6 +826,10 @@
         "Бакалавр соціальних і політичних наук",
         "Тбіліський державний університет імені Іване Джавахішвілі",
         "2014 – 2018"
+      ],
+      [
+        "Програма з управління цифровими продуктами й маркетингом",
+        "IT STEP Academy"
       ]
     ],
     "teaching": "Викладаю управління ІТ-проєктами й штучний інтелект. На заняттях використовую приклади з розробки ПЗ й автоматизації. Також розробив п’ятикредитний курс із блокчейну та смартконтрактів.",
@@ -1047,6 +1071,12 @@
         "issuer": "Google",
         "url": "https://lnkd.in/p/diaxXnjb"
       }
-    ]
+    ],
+    "udemyTeaching": {
+      "title": "Автор курсів на Udemy",
+      "description": "Також є автором кількох курсів на Udemy.",
+      "linkLabel": "Переглянути профіль автора на Udemy",
+      "url": "https://www.udemy.com/user/anania-devsurashvili/"
+    }
   }
 }

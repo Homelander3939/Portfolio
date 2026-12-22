@@ -326,15 +326,29 @@ function about(p) {
           <div><dt>${escape(labels.teachingYearsLabel)}</dt><dd>${escape(p.teachingYears)}</dd></div>
           <div><dt>${escape(labels.courseHoursLabel)}</dt><dd>${escape(p.courseHours)}</dd></div>
         </dl>
+        <section class="udemy-teaching" aria-labelledby="udemy-title">
+          <h3 id="udemy-title">${escape(p.udemyTeaching.title)}</h3>
+          <p>${escape(p.udemyTeaching.description)}</p>
+          <a class="teaching-university" href="${escape(p.udemyTeaching.url)}" target="_blank" rel="noopener">${escape(p.udemyTeaching.linkLabel)}${icon('upRight')}</a>
+        </section>
       </aside>
     </div>
     <div class="profile-details">
+      <div class="profile-column">
       <section aria-labelledby="education-title">
         <h3 id="education-title">${escape(labels.education)}</h3>
         <ul class="degree-list">
-          ${education.map(([degree,school,date])=>`<li><strong>${escape(degree)}</strong><span>${escape(school)}</span><small>${escape(date)}</small></li>`).join('')}
+          ${education.map(([degree,school,date])=>`<li><strong>${escape(degree)}</strong><span>${escape(school)}</span>${date?`<small>${escape(date)}</small>`:''}</li>`).join('')}
         </ul>
       </section>
+      <section aria-labelledby="skills-title">
+        <h3 id="skills-title">${escape(labels.skills)}</h3>
+        <dl class="skills-list">
+          ${skills.map(skill=>`<div><dt>${escape(skill.title)}</dt><dd>${escape(skill.detail)}</dd></div>`).join('')}
+          <div><dt>${escape(labels.spokenLanguages)}</dt><dd>${escape(p.languages)}</dd></div>
+        </dl>
+      </section>
+      </div>
       <section id="expertise" aria-labelledby="certifications-title">
         <h3 id="certifications-title">${escape(labels.certifications)}</h3>
         <h4 class="credential-heading">${escape(labels.credentialsLabel)}</h4>
@@ -346,13 +360,6 @@ function about(p) {
           ${p.additionalCredentials.map(({title,issuer,url})=>`<li><a href="${escape(url)}" target="_blank" rel="noopener">${escape(title)} ${icon('upRight')}</a><small>${escape(issuer)}</small></li>`).join('')}
         </ul>
         <p class="training"><strong>${escape(labels.training)}</strong><span>${escape(p.trainingList)}</span></p>
-      </section>
-      <section aria-labelledby="skills-title">
-        <h3 id="skills-title">${escape(labels.skills)}</h3>
-        <dl class="skills-list">
-          ${skills.map(skill=>`<div><dt>${escape(skill.title)}</dt><dd>${escape(skill.detail)}</dd></div>`).join('')}
-          <div><dt>${escape(labels.spokenLanguages)}</dt><dd>${escape(p.languages)}</dd></div>
-        </dl>
       </section>
     </div>
     <section id="consulting" class="consulting" aria-labelledby="consulting-title">
@@ -573,6 +580,7 @@ const sections = (p,full) => `# ${p.name}
 
 ${p.aboutLead} ${p.aboutBody}
 
+- [${p.udemyTeaching.title}](${p.udemyTeaching.url}) — ${p.udemyTeaching.description}
 - [${p.labels.universityTeaching}](${absolute(p.lang)}#impact) — ${p.teachingYears} ${p.labels.teachingYearsLabel}. ${p.teaching}
 
 ### ${p.labels.educationCredentials}

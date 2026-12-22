@@ -230,11 +230,16 @@ details[open]>summary::after{content:"−"}
 .teaching h3{margin-top:6px;font-size:clamp(20px,2vw,29px)}
 .teaching-university{display:inline-flex;align-items:center;gap:8px;margin:6px 0 12px;font-weight:550;text-decoration:underline;text-underline-offset:4px}
 .teaching-university .icon{color:var(--orange);width:1em;height:1em}
+.udemy-teaching{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+.udemy-teaching h3{font-size:19px}
+.udemy-teaching .teaching-university{margin-bottom:0}
 .teaching-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:19px 0 0;padding-top:18px;border-top:1px solid var(--line)}
 .teaching-facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px}
 .teaching-facts dt{color:var(--gray);font-size:13px;line-height:1.45}
 .teaching-facts dd{margin:0;font:620 clamp(28px,3vw,42px)/1 var(--display);color:var(--paper);letter-spacing:-.05em}
-.profile-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:42px}
+.profile-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(24px,4vw,56px);margin-top:42px}
+.profile-column{display:grid;gap:28px;min-width:0}
+.profile-details .profile-column>section{min-width:0;border-top:1px solid var(--line);padding-top:20px;overflow-wrap:anywhere}
 .profile-details>section{min-width:0;border-top:1px solid var(--line);padding-top:20px;overflow-wrap:anywhere}
 .profile-details h3{font-size:clamp(20px,2vw,26px);margin-bottom:18px}
 .profile-details ul,.skills-list{list-style:none;margin:0;padding:0}
@@ -435,7 +440,6 @@ footer{background:#101012;border-top:1px solid var(--line)}
   .about-intro{grid-template-columns:1fr}
   .about-copy .large{max-width:25ch}
   .profile-details{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .profile-details>section:last-child{grid-column:1/-1}
   .skills-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
   .foot-bottom{font-size:12px}
   .next strong{font-size:19px}
