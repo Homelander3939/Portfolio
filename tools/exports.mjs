@@ -49,15 +49,10 @@ try {
   }
 } finally {await browser.close()}
 
-function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,trainingList,intro,jobs,education,projects,languages}) {
+function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,trainingList,intro,jobs,education,projects,languages,skills}) {
   const home = base+(lang==='ka'?'ka/':'')
   const plain = escapeHtml
   const position = job => `<div class="position-cv"><div><strong>${plain(job.company)}</strong> · ${plain(job.role)}</div><time>${plain(job.date)}</time></div><p>${plain(job.text)}</p>`
-  const skills = [
-    [t('Agile coaching','Agile ქოუჩინგი'),t('Scrum and Kanban adoption, team coaching, sprint planning, retrospectives','Scrum-ისა და Kanban-ის დანერგვა, გუნდების ქოუჩინგი, სპრინტის დაგეგმვა, რეტროსპექტივები')],
-    [t('Delivery and product','პროექტებისა და პროდუქტების მართვა'),t('Backlog refinement, release planning, cross-team coordination, cycle time, lead time and work in progress','ბექლოგის დახვეწა, რელიზების დაგეგმვა, გუნდებს შორის კოორდინაცია, ციკლისა და შესრულების დრო, მიმდინარე სამუშაო')],
-    [t('Tools and automation','ინსტრუმენტები და ავტომატიზაცია'),t('Jira workflows and dashboards, Confluence, Miro, AI agents and publishing automation','Jira-ს სამუშაო პროცესები და დაფები, Confluence, Miro, AI აგენტები და გამოქვეყნების ავტომატიზაცია')]
-  ]
   return `<article>
     <header>
       <h1>${plain(name)}</h1>
@@ -75,7 +70,7 @@ function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,tra
     ${credentials.map(([short,label,issuer])=>`<p><strong>${plain(short)}</strong> · ${plain(label)} · ${plain(issuer)}</p>`).join('')}
     <p><strong>${t('Additional training','დამატებითი კურსები')}</strong> · ${plain(trainingList)}</p>
     <h2>${t('Skills and languages','უნარები და ენები')}</h2>
-    ${skills.map(([label,detail])=>`<p><strong>${label}</strong> · ${detail}</p>`).join('')}
+    ${skills.map(({title,detail})=>`<p><strong>${plain(title)}</strong> · ${plain(detail)}</p>`).join('')}
     <p><strong>${t('Languages','ენები')}</strong> · ${plain(languages)}</p>
     <h2>${t('Completed projects','შესრულებული პროექტები')}</h2>
     <p class="cv-projects">${projects.map(project=>`<a href="${home}work/${project.slug}/">${plain(project.name)}</a>`).join(' · ')}</p>

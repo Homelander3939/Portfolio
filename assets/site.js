@@ -313,7 +313,7 @@ if (!reduceMotion.matches && 'IntersectionObserver' in window) {
       entry.target.classList.add('revealed')
     }
   })
-  document.querySelectorAll('.section-top,.project,.position,.highlights,.story section,.foot-main').forEach(item=>reveal.observe(item))
+  document.querySelectorAll('.section-top,.project,.position,.teaching,.profile-details,.consulting,.story section,.foot-main').forEach(item=>reveal.observe(item))
 }
 
 function showDetails() {

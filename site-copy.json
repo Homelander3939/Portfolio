@@ -1,20 +1,40 @@
 {
   "en": {
     "intro": "I’ve worked in IT for 8 years, including 6 years leading and coaching software teams.",
-    "aboutLead": "When I coach a team, I start with the time they spend waiting.",
-    "aboutBody": "Two teams might be waiting for the same decision. Or the work is ready and nobody knows who can sign it off. I bring those people together, and we try one change on the next release to see if it helps.",
+    "aboutLead": "I help teams make decisions sooner and get software out the door.",
+    "aboutBody": "When a release gets stuck, I look at where the work is waiting, who can make the next decision, and what the team can change before the next release. I also build business tools and AI-assisted workflows, so I know what it takes to put those changes into practice.",
     "contactHeading": "Get in touch",
-    "contactBody": "Tell me a little about your team, the role you’re hiring for, or what you’d like to build.",
+    "contactBody": "Hiring a Scrum Master or Agile Coach? Planning an AI pilot, reorganizing an Agile function, or reviewing your IT project management office? Tell me what you’re working on and where you’d like help.",
     "first": "Anania",
     "last": "Devsurashvili",
     "role": "Senior Scrum Master",
     "coach": "Agile Coach",
     "interest": "AI & Tech Enthusiast",
     "title": "Anania Devsurashvili | Senior Scrum Master & Agile Coach",
-    "description": "Anania Devsurashvili, Senior Scrum Master and Agile Coach in Tbilisi. 8 years in IT, including 6 leading and coaching teams. Open to roles and contracts.",
-    "available": "Open to full-time & contract work",
+    "description": "Anania Devsurashvili, Senior Scrum Master, Agile Coach and Alte University professor in Tbilisi. Available for full-time work, contracts and consulting in AI transformation and IT delivery.",
+    "available": "Open to full-time roles, contracts and consulting",
     "city": "Tbilisi, Georgia",
     "languages": "Georgian (native), English (professional), Russian (basic)",
+    "skills": [
+      { "title": "Agile coaching", "detail": "Scrum and Kanban adoption, team coaching, sprint planning, retrospectives" },
+      { "title": "Delivery and product", "detail": "Backlog refinement, release planning, cross-team coordination, cycle time, lead time and work in progress" },
+      { "title": "Tools and automation", "detail": "Jira workflows and dashboards, Confluence, Miro, AI agents and publishing automation" }
+    ],
+    "consulting": {
+      "heading": "Consulting",
+      "intro": "I work with companies on defined projects, from a focused assessment to hands-on implementation with their teams.",
+      "ai": {
+        "title": "AI transformation and automation",
+        "description": "Identify where AI can save time or improve a service, then test it on real work.",
+        "deliverables": ["Workflow assessment and use-case prioritization", "AI assistants, agents and workflow automation pilots", "Human review, success measures and team training"]
+      },
+      "management": {
+        "title": "Management transformation and Agile delivery",
+        "description": "Help leaders organize how technology work is prioritized, staffed and delivered.",
+        "deliverables": ["Agile department design and operating model review", "IT project management office (PMO) assessment and restructuring", "Team coaching, delivery metrics and Jira reporting"]
+      },
+      "contactAction": "Discuss a consulting project"
+    },
     "jobs": [
       {
         "company": "Caucasus Auto Import",
@@ -67,7 +87,7 @@
         "2014 – 2018"
       ]
     ],
-    "teaching": "I’ve been a professor in Alte University’s Faculty of Information Technology for more than three years. I teach IT project management and artificial intelligence. I use both in my own work, from helping software teams plan releases to building AI tools for newsrooms.",
+    "teaching": "I teach IT project management and artificial intelligence, using examples from software delivery and AI automation. I also designed a five-credit course on blockchain and smart contracts.",
     "categories": {
       "all": "All projects",
       "product": "Business tools",
@@ -239,10 +259,13 @@
       "workExperience": "Work experience",
       "earlierRoles": "Earlier roles and contracts",
       "credentialsLabel": "Scrum credentials",
-      "teachingYearsLabel": "Years teaching at Alte University",
-      "courseHoursLabel": "Teaching hours in my blockchain course",
+      "teachingYearsLabel": "years teaching at Alte University",
+      "courseHoursLabel": "contact hours in my blockchain course",
       "aboutMe": "About me",
-      "availabilityNote": "I’m based in Tbilisi and work European hours. I’m open to full-time Scrum Master and delivery roles, team coaching contracts and AI automation projects.",
+      "availabilityNote": "Based in Tbilisi and available to work remotely on European hours.",
+      "skills": "Skills and languages",
+      "spokenLanguages": "Languages",
+      "workWithMe": "Work with me",
       "certifications": "Certifications",
       "training": "Additional training",
       "education": "Education",
@@ -289,20 +312,40 @@
   },
   "ka": {
     "intro": "IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში.",
-    "aboutLead": "გუნდთან მუშაობისას პირველ რიგში მაინტერესებს, რაში ეკარგებათ დრო.",
-    "aboutBody": "ზოგჯერ ორი გუნდი ერთსა და იმავე გადაწყვეტილებას ელოდება. ზოგჯერ საქმე დასრულებულია, მაგრამ გაურკვეველია, ვინ უნდა დაადასტუროს შედეგი. ასეთ დროს ვკრებ მონაწილეებს, ერთად ვირჩევთ ერთ ცვლილებას და შემდეგი ვერსიის გამოშვებისას ვამოწმებთ, დაგვეხმარა თუ არა.",
+    "aboutLead": "გუნდებს ვეხმარები, დროულად მიიღონ გადაწყვეტილებები და გამოუშვან პროგრამული უზრუნველყოფა.",
+    "aboutBody": "როცა ვერსიის გამოშვება ფერხდება, ვარკვევ, სად ჩერდება სამუშაო, ვინ იღებს შემდეგ გადაწყვეტილებას და რისი შეცვლა შეუძლია გუნდს მომდევნო გამოშვებამდე. ამასთან, თავადაც ვქმნი ბიზნესინსტრუმენტებს და AI-ის დახმარებით სამუშაო პროცესებს ვაავტომატიზებ.",
     "contactHeading": "დამიკავშირდით",
-    "contactBody": "მომწერეთ თქვენი გუნდის, ვაკანსიის ან იმ პროექტის შესახებ, რომლის შექმნაც გსურთ.",
+    "contactBody": "ეძებთ Scrum Master-ს ან Agile ქოუჩს? გეგმავთ AI-ის საპილოტე პროექტს, Agile დეპარტამენტის რეორგანიზაციას ან IT პროექტების მართვის ოფისის შეფასებას? მომწერეთ, რაზე მუშაობთ და სად გჭირდებათ დახმარება.",
     "first": "ანანია",
     "last": "დევსურაშვილი",
     "role": "უფროსი Scrum Master",
     "coach": "Agile ქოუჩი",
     "interest": "AI-ისა და ტექნოლოგიების ენთუზიასტი",
     "title": "ანანია დევსურაშვილი | Scrum Master და Agile ქოუჩი",
-    "description": "ანანია დევსურაშვილი, Scrum Master და Agile ქოუჩი თბილისში. 8 წელი IT სფეროში, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში. გამოცდილება, პროექტები და CV.",
-    "available": "ღია ვარ დასაქმებისა და თანამშრომლობისთვის",
+    "description": "ანანია დევსურაშვილი, უფროსი Scrum Master, Agile ქოუჩი და ალტე უნივერსიტეტის პროფესორი. ღია ვარ სრულ განაკვეთზე მუშაობისთვის, კონტრაქტებისა და AI-ის დანერგვისა და IT პროექტების მართვის კონსულტაციისთვის.",
+    "available": "სრული განაკვეთი, კონტრაქტები და კონსულტაცია",
     "city": "თბილისი, საქართველო",
     "languages": "ქართული (მშობლიური), ინგლისური (სამუშაო დონე), რუსული (საბაზისო)",
+    "skills": [
+      { "title": "Agile ქოუჩინგი", "detail": "Scrum-ისა და Kanban-ის დანერგვა, გუნდების ქოუჩინგი, სპრინტის დაგეგმვა, რეტროსპექტივები" },
+      { "title": "პროექტებისა და პროდუქტების მართვა", "detail": "ბექლოგის დახვეწა, ვერსიების გამოშვების დაგეგმვა, გუნდებს შორის კოორდინაცია, შესრულების დრო და მიმდინარე სამუშაოს მოცულობა" },
+      { "title": "ინსტრუმენტები და ავტომატიზაცია", "detail": "Jira-ს სამუშაო პროცესები და დაფები, Confluence, Miro, AI აგენტები და გამოქვეყნების ავტომატიზაცია" }
+    ],
+    "consulting": {
+      "heading": "საკონსულტაციო მომსახურება",
+      "intro": "კომპანიებთან ვმუშაობ კონკრეტულ პროექტებზე, პროცესების შეფასებიდან მათ გუნდებთან ერთად ცვლილებების დანერგვამდე.",
+      "ai": {
+        "title": "AI ტრანსფორმაცია და ავტომატიზაცია",
+        "description": "ვადგენთ, სად შეუძლია AI-ს დროის დაზოგვა ან მომსახურების გაუმჯობესება და ამ შესაძლებლობას რეალურ სამუშაოზე ვამოწმებთ.",
+        "deliverables": ["სამუშაო პროცესების შეფასება და AI-ის გამოყენების პრიორიტეტების განსაზღვრა", "AI ასისტენტების, აგენტებისა და ავტომატიზაციის საპილოტე პროექტები", "გუნდის მიერ შედეგების გადამოწმება, შეფასების კრიტერიუმები და ტრენინგი"]
+      },
+      "management": {
+        "title": "მართვის ტრანსფორმაცია და Agile პროცესები",
+        "description": "ხელმძღვანელებს ვეხმარები, განსაზღვრონ ტექნოლოგიური პროექტების პრიორიტეტები, გაანაწილონ პასუხისმგებლობები და გააუმჯობესონ შესრულების პროცესი.",
+        "deliverables": ["Agile დეპარტამენტის სტრუქტურისა და მუშაობის წესების შემუშავება", "IT პროექტების მართვის ოფისის (PMO) შეფასება და რესტრუქტურიზაცია", "გუნდების ქოუჩინგი, შესრულების მაჩვენებლები და ანგარიშგება Jira-ში"]
+      },
+      "contactAction": "განვიხილოთ თქვენი პროექტი"
+    },
     "jobs": [
       {
         "company": "Caucasus Auto Import",
@@ -355,7 +398,7 @@
         "2014 – 2018"
       ]
     ],
-    "teaching": "სამ წელზე მეტია, ალტე უნივერსიტეტის IT ფაკულტეტის პროფესორი ვარ. სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ორივე მიმართულებით თავადაც ვმუშაობ. დეველოპერების გუნდებს ახალი ვერსიების გამოშვების დაგეგმვაში ვეხმარები და რედაქციებისთვის AI ინსტრუმენტებს ვქმნი.",
+    "teaching": "ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. სტუდენტებთან განვიხილავ პროგრამული უზრუნველყოფის შექმნისა და AI-ით ავტომატიზაციის მაგალითებს. ასევე შევიმუშავე ბლოკჩეინისა და ჭკვიანი კონტრაქტების ხუთკრედიტიანი კურსი.",
     "categories": {
       "all": "ყველა",
       "product": "ბიზნესი",
@@ -530,7 +573,10 @@
       "teachingYearsLabel": "წელი ალტე უნივერსიტეტში",
       "courseHoursLabel": "საკონტაქტო საათი ბლოკჩეინის კურსში",
       "aboutMe": "ჩემ შესახებ",
-      "availabilityNote": "ვცხოვრობ თბილისში და ვმუშაობ ევროპის დროით. მაინტერესებს Scrum Master-ისა და პროექტების მართვის პოზიციები სრული განაკვეთით. ასევე ვთანამშრომლობ გუნდებთან ქოუჩინგისა და AI ავტომატიზაციის პროექტებზე.",
+      "availabilityNote": "თბილისში ვცხოვრობ და დისტანციურად ევროპის დროით ვმუშაობ.",
+      "skills": "უნარები და ენები",
+      "spokenLanguages": "ენები",
+      "workWithMe": "თანამშრომლობა",
       "certifications": "სერტიფიკატები",
       "training": "დამატებითი კურსები",
       "education": "განათლება",

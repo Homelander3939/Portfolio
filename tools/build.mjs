@@ -63,7 +63,8 @@ function schema(p, project, title, description, image, blog) {
     jobTitle: [p.role, p.coach], sameAs: [p.linkedIn], email: 'mailto:' + p.email,
     description: p.summary, homeLocation: {'@type':'Place', name:p.city},
     knowsLanguage: ['ka', 'en', 'ru'],
-    knowsAbout: ['Scrum', 'Kanban', 'Agile coaching', 'Jira', 'AI automation', 'Product management'],
+    knowsAbout: ['Scrum', 'Kanban', 'Agile coaching', 'Jira', 'AI automation', 'Product management',
+      p.consulting.ai.title, p.consulting.management.title],
     worksFor: {'@type':'Organization', name:p.jobs[0].company},
     affiliation: {'@type':'CollegeOrUniversity', name:p.jobs.find(j=>j.id==='alte').company},
     alumniOf: p.education.map(([,name]) => ({'@type':'CollegeOrUniversity', name})),
@@ -108,8 +109,12 @@ function schema(p, project, title, description, image, blog) {
     '@type':'ItemList',name:p.labels.projects,'@id':url+'#projects',
     itemListElement:p.projects.map((q,i)=>({'@type':'ListItem',position:i+1,name:q.name,url:absolute(p.lang,q)}))
   }
+  const services = project ? [] : ['ai','management'].map(key=>({
+    '@type':'Service','@id':url+'#consulting-'+key,url:url+'#consulting-'+key,provider:author,
+    name:p.consulting[key].title,description:p.consulting[key].description
+  }))
   return JSON.stringify({'@context':'https://schema.org','@graph':[
-    {'@type':'WebSite','@id':base+'#website',url:base,name:'Anania Devsurashvili',inLanguage:['en','ka']}, webpage, person, navigation
+    {'@type':'WebSite','@id':base+'#website',url:base,name:'Anania Devsurashvili',inLanguage:['en','ka']}, webpage, person, navigation, ...services
   ]},null,2).replaceAll('<','\\u003c')
 }
 
@@ -131,8 +136,8 @@ function page(p, project, body, blog) {
   const equivalent = l=>blog ? blogRoute(l,post && post[l]?post.slug:undefined) : route(l,project)
   const defaultLanguage = equivalents.includes('en')?'en':equivalents[0]
   const nav = [
-    ['home',p.labels.home], ['projects',p.labels.projects],
-    ['journey',p.labels.experience], ['about',p.labels.about]
+    ['home',p.labels.home], ['about',p.labels.about],
+    ['journey',p.labels.experience], ['projects',p.labels.projects]
   ]
   return `<!doctype html>
 <html lang="${lang}">
@@ -247,7 +252,7 @@ function cover(q, prefix, eager=false) {
 }
 
 function home(p,prefix) {
-  const {t,first,last,role,coach,intro,available,projects,jobs,education,categories} = p
+  const {first,last,role,coach,intro,available,projects,jobs,categories} = p
   const job = j => `<div class="position"${j.id ? ' id="'+j.id+'"' : ''}>
     <p class="date">${escape(j.date)}</p>
     <div><h3>${escape(j.company)}</h3>
@@ -263,13 +268,19 @@ function home(p,prefix) {
           <p class="identity"><span>${escape(role)} <i>/</i> ${escape(coach)}</span> <span>${escape(p.interest)}</span></p>
           <p class="intro">${escapeHtml(intro)}</p>
           <div class="actions">
-            <a href="#projects" class="button primary">${escape(p.labels.viewProjects)}${icon('down')}</a>
+            <a href="#consulting" class="button primary">${escape(p.labels.workWithMe)}${icon('down')}</a>
             ${cvLink(p,prefix)}
           </div>
           <div class="social">${social(p)}</div>
         </div>
         ${artwork(p,prefix)}
       </div>
+    </section>
+    ${about(p)}
+    <section id="journey" class="section wrap">
+      <div class="section-top">${heading(p.labels.workExperience)}${cvLink(p,prefix)}</div>
+      <div class="timeline">${jobs.slice(0,4).map(job).join('\n      ')}</div>
+      <details><summary>${escape(p.labels.earlierRoles)}</summary>${jobs.slice(4).map(job).join('')}</details>
     </section>
     <section id="projects" class="section wrap" aria-labelledby="work-title">
       <div class="section-top">
@@ -293,38 +304,70 @@ function home(p,prefix) {
       </div>
     </section>
     ${latestPosts(p,prefix)}
-    <section id="journey" class="section wrap">
-      <div class="section-top">${heading(p.labels.workExperience)}${cvLink(p,prefix)}</div>
-      <div class="timeline">${jobs.slice(0,4).map(job).join('\n      ')}</div>
-      <details><summary>${escape(p.labels.earlierRoles)}</summary>${jobs.slice(4).map(job).join('')}</details>
-    </section>
-    <section id="about" class="section wrap about">
-      <div class="highlights">
-        <a href="#expertise"><strong>${p.credentials.length}</strong>${escape(p.labels.credentialsLabel)}</a>
-        <a href="#impact"><strong>${escape(p.teachingYears)}</strong>${escape(p.labels.teachingYearsLabel)}</a>
-        <a href="#alte"><strong>${escape(p.courseHours)}</strong>${escape(p.labels.courseHoursLabel)}</a>
-      </div>
-      <div>
-        ${heading(p.labels.aboutMe)}
+  `
+}
+
+function about(p) {
+  const {labels,education,credentials,skills,consulting} = p
+  const university = p.jobs.find(job=>job.id==='alte')
+  return `<section id="about" class="section wrap about">
+    <div class="section-top">${heading(labels.aboutMe)}</div>
+    <div class="about-intro">
+      <div class="about-copy">
         <p class="large">${escapeHtml(p.aboutLead)}</p>
         <p>${escapeHtml(p.aboutBody)}</p>
-        <p>${escape(p.labels.availabilityNote)}</p>
-        <p>${escape(p.languages)}</p>
+        <p class="about-location">${icon('location')}${escape(labels.availabilityNote)}</p>
       </div>
-      <div class="qualifications">
-        <details id="expertise" open><summary>${escape(p.labels.certifications)}</summary>
-          <ul>${p.credentials.map(([short,name])=>`<li><b>${escape(short)}</b> ${escape(name)}</li>`).join('')}</ul>
-          <p>${escape(p.labels.training)} · ${escape(p.trainingList)}</p>
-        </details>
-        <details><summary>${escape(p.labels.education)}</summary>
-          ${education.map(([degree,school,date])=>`<p><strong>${escape(degree)}</strong><br>${escape(school)} · ${escape(date)}</p>`).join('')}
-        </details>
-        <details id="impact"><summary>${escape(p.labels.universityTeaching)}</summary>
-          <p>${escape(p.teaching)}</p>
-        </details>
+      <aside id="impact" class="teaching" aria-labelledby="teaching-title">
+        <p class="profile-kicker">${escape(labels.universityTeaching)}</p>
+        <h3 id="teaching-title">${escape(university.role)}</h3>
+        <a class="teaching-university" href="#alte">${escape(university.company)}${icon('arrow')}</a>
+        <p>${escape(p.teaching)}</p>
+        <dl class="teaching-facts">
+          <div><dt>${escape(labels.teachingYearsLabel)}</dt><dd>${escape(p.teachingYears)}</dd></div>
+          <div><dt>${escape(labels.courseHoursLabel)}</dt><dd>${escape(p.courseHours)}</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="profile-details">
+      <section aria-labelledby="education-title">
+        <h3 id="education-title">${escape(labels.education)}</h3>
+        <ul class="degree-list">
+          ${education.map(([degree,school,date])=>`<li><strong>${escape(degree)}</strong><span>${escape(school)}</span><small>${escape(date)}</small></li>`).join('')}
+        </ul>
+      </section>
+      <section id="expertise" aria-labelledby="certifications-title">
+        <h3 id="certifications-title">${escape(labels.certifications)}</h3>
+        <ul class="credential-list">
+          ${credentials.map(([short,name,issuer])=>`<li><strong>${escape(short)}</strong><div>${escape(name)}<small>${escape(issuer)}</small></div></li>`).join('')}
+        </ul>
+        <p class="training"><strong>${escape(labels.training)}</strong><span>${escape(p.trainingList)}</span></p>
+      </section>
+      <section aria-labelledby="skills-title">
+        <h3 id="skills-title">${escape(labels.skills)}</h3>
+        <dl class="skills-list">
+          ${skills.map(skill=>`<div><dt>${escape(skill.title)}</dt><dd>${escape(skill.detail)}</dd></div>`).join('')}
+          <div><dt>${escape(labels.spokenLanguages)}</dt><dd>${escape(p.languages)}</dd></div>
+        </dl>
+      </section>
+    </div>
+    <section id="consulting" class="consulting" aria-labelledby="consulting-title">
+      <div class="consulting-top">
+        <div><h3 id="consulting-title">${escape(consulting.heading)}</h3><p>${escape(consulting.intro)}</p></div>
+        <a href="#contact" class="button">${escape(consulting.contactAction)}${icon('arrow')}</a>
+      </div>
+      <div class="consulting-services">
+        ${['ai','management'].map(key=>{
+          const service = consulting[key]
+          return `<section id="consulting-${key}" aria-labelledby="consulting-${key}-title">
+          <h4 id="consulting-${key}-title">${escape(service.title)}</h4>
+          <p>${escape(service.description)}</p>
+          <ul>${service.deliverables.map(deliverable=>`<li>${escape(deliverable)}</li>`).join('')}</ul>
+        </section>`
+        }).join('')}
       </div>
     </section>
-  `
+  </section>`
 }
 
 function study(p,q,prefix) {
@@ -518,28 +561,49 @@ const sections = (p,full) => `# ${p.name}
 - [CV (PDF)](${base}assets/${cvFile(p.lang)})
 - ${p.available} · ${p.city}
 - [LinkedIn](${p.linkedIn})
-- [${p.labels.universityTeaching}](${absolute(p.lang)}#impact) — ${p.teaching}
+- [${p.labels.contact}](${absolute(p.lang)}#contact)
 - ${p.email}
 
-## ${p.labels.blog}
+## ${p.labels.aboutMe}
 
-- [${p.labels.allArticles}](${base+blogRoute(p.lang)})
-${localizedPosts(p.lang).slice(0,full?undefined:6).map(post=>`- [${post[p.lang].title}](${base+blogRoute(p.lang,post.slug)}): ${post[p.lang].description}`).join('\n')}
+${p.aboutLead} ${p.aboutBody}
 
-## ${p.labels.projects}
+- [${p.labels.universityTeaching}](${absolute(p.lang)}#impact) — ${p.teachingYears} ${p.labels.teachingYearsLabel}. ${p.teaching}
 
-${p.projects.map(q=>`- [${q.name}](${absolute(p.lang,q)}): ${q.blurb}${full?` ${q.role}. ${q.action} ${q.outcome}${q.url?' '+q.url:''}`:''}`).join('\n')}
+### ${p.labels.educationCredentials}
+
+${p.education.map(row=>'- '+row.join(', ')).join('\n')}
+${p.credentials.map(row=>'- '+row.join(', ')).join('\n')}
+- ${p.labels.training} · ${p.trainingList}
+
+### ${p.labels.skills}
+
+${p.skills.map(skill=>`- ${skill.title} · ${skill.detail}`).join('\n')}
+- ${p.languages}
+
+### ${p.consulting.heading}
+
+${p.consulting.intro}
+
+${['ai','management'].map(key=>{
+  const service = p.consulting[key]
+  return `- [${service.title}](${absolute(p.lang)}#consulting-${key}) — ${service.description}\n${service.deliverables.map(item=>'  - '+item).join('\n')}`
+}).join('\n')}
 ${full?`
 ## ${p.labels.workExperience}
 
 ${p.jobs.map(j=>`- ${j.company} — ${j.role} (${j.date}). ${j.text}`).join('\n')}
+`:''}
 
-## ${p.labels.educationCredentials}
+## ${p.labels.projects}
 
-${p.education.map(row=>'- '+row.join(', ')).join('\n')}
-${p.credentials.map(row=>'- '+row.join(', ')).join('\n')}
-- ${p.languages}
-${localizedPosts(p.lang).map(post=>`
+${p.projects.map(q=>`- [${q.name}](${absolute(p.lang,q)}): ${q.blurb}${full?` ${q.role}. ${q.action} ${q.outcome}${q.url?' '+q.url:''}`:''}`).join('\n')}
+
+## ${p.labels.blog}
+
+- [${p.labels.allArticles}](${base+blogRoute(p.lang)})
+${localizedBlogOrder(p.lang).slice(0,full?undefined:6).map(post=>`- [${post[p.lang].title}](${base+blogRoute(p.lang,post.slug)}): ${post[p.lang].description}`).join('\n')}
+${full?localizedPosts(p.lang).map(post=>`
 ## ${post[p.lang].title}
 
 - [${post[p.lang].title}](${base+blogRoute(p.lang,post.slug)})
@@ -547,8 +611,7 @@ ${localizedPosts(p.lang).map(post=>`
 > ${post[p.lang].description}
 
 ${post[p.lang].body.replaceAll('{{site}}',absolute(p.lang))}
-`).join('\n')}
-`:''}`
+`).join('\n'):''}`
 write('llms.txt',sections(profiles[0],false)+`
 ## More
 

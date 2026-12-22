@@ -66,6 +66,18 @@ try {
         assert.equal(await page.locator('.article-cover').getAttribute('alt'),post[lang].alt)
       }
       if(isHome){
+        const copy=profile(lang)
+        const mainSections=await page.locator('main > section').evaluateAll(sections=>sections.map(section=>section.id))
+        assert.deepEqual(mainSections,['home','about','journey','projects',...(displayOrder.some(post=>post[lang])?['latest']:[])])
+        assert.deepEqual(await page.locator('#nav a[href^="#"]').evaluateAll(links=>links.map(link=>link.hash)),
+          ['#home','#about','#journey','#projects','#contact'])
+        assert.equal(await page.locator('#teaching-title').innerText(),copy.jobs.find(job=>job.id==='alte').role)
+        assert.equal(await page.locator('#about .degree-list li').count(),copy.education.length)
+        assert.equal(await page.locator('#about .credential-list li').count(),copy.credentials.length)
+        assert.deepEqual(await page.locator('#skills-title + dl dd').allTextContents(),[...copy.skills.map(skill=>skill.detail),copy.languages])
+        assert.deepEqual(await page.locator('#consulting h4').allTextContents(),[copy.consulting.ai.title,copy.consulting.management.title])
+        assert.equal(await page.locator('#consulting a').getAttribute('href'),'#contact')
+        assert.equal(await page.locator('.lead .primary').getAttribute('href'),'#consulting')
         assert.equal(data.cards,6)
         assert.deepEqual(await page.locator('.project h3').allTextContents(),['TechNewsList','SmartBookly','Devso Labs','HRHubly','SportsBriefly','Front Line'])
         assert.match(await page.locator('#journey').textContent(), /Betsson Group/)

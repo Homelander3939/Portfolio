@@ -4,15 +4,49 @@
 
 - [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://ananiadevsurashvili.com/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-EN.pdf)
-- Open to full-time & contract work · Tbilisi, Georgia
+- Open to full-time roles, contracts and consulting · Tbilisi, Georgia
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili/)
-- [University teaching](https://ananiadevsurashvili.com/#impact) — I’ve been a professor in Alte University’s Faculty of Information Technology for more than three years. I teach IT project management and artificial intelligence. I use both in my own work, from helping software teams plan releases to building AI tools for newsrooms.
+- [Contact](https://ananiadevsurashvili.com/#contact)
 - ananiadevsurashvili@gmail.com
 
-## Blog
+## About me
 
-- [All articles](https://ananiadevsurashvili.com/blog/)
-- [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
+I help teams make decisions sooner and get software out the door. When a release gets stuck, I look at where the work is waiting, who can make the next decision, and what the team can change before the next release. I also build business tools and AI-assisted workflows, so I know what it takes to put those changes into practice.
+
+- [University teaching](https://ananiadevsurashvili.com/#impact) — 3+ years teaching at Alte University. I teach IT project management and artificial intelligence, using examples from software delivery and AI automation. I also designed a five-credit course on blockchain and smart contracts.
+
+### Education and certifications
+
+- M.A. in Public Management, German University of Administrative Sciences Speyer, 2018 – 2021
+- B.A. in Social and Political Science, Ivane Javakhishvili Tbilisi State University, 2014 – 2018
+- CSM, Certified ScrumMaster, Scrum Alliance
+- PSM II, Professional Scrum Master II, Scrum.org
+- PSM I, Professional Scrum Master I, Scrum.org
+- PSPO I, Professional Scrum Product Owner I, Scrum.org
+- PSK I, Professional Scrum with Kanban I, Scrum.org
+- PAL I, Professional Agile Leadership I, Scrum.org
+- Additional training · PMI Agile Foundations, Google Agile Essentials
+
+### Skills and languages
+
+- Agile coaching · Scrum and Kanban adoption, team coaching, sprint planning, retrospectives
+- Delivery and product · Backlog refinement, release planning, cross-team coordination, cycle time, lead time and work in progress
+- Tools and automation · Jira workflows and dashboards, Confluence, Miro, AI agents and publishing automation
+- Georgian (native), English (professional), Russian (basic)
+
+### Consulting
+
+I work with companies on defined projects, from a focused assessment to hands-on implementation with their teams.
+
+- [AI transformation and automation](https://ananiadevsurashvili.com/#consulting-ai) — Identify where AI can save time or improve a service, then test it on real work.
+  - Workflow assessment and use-case prioritization
+  - AI assistants, agents and workflow automation pilots
+  - Human review, success measures and team training
+- [Management transformation and Agile delivery](https://ananiadevsurashvili.com/#consulting-management) — Help leaders organize how technology work is prioritized, staffed and delivered.
+  - Agile department design and operating model review
+  - IT project management office (PMO) assessment and restructuring
+  - Team coaching, delivery metrics and Jira reporting
+
 
 ## Projects
 
@@ -22,6 +56,11 @@
 - [HRHubly](https://ananiadevsurashvili.com/work/hrhubly/): Custom hiring tests, automated scoring and candidate tracking.
 - [SportsBriefly](https://ananiadevsurashvili.com/work/sportsbriefly/): Daily sports coverage across articles, social posts and video.
 - [Front Line](https://ananiadevsurashvili.com/work/front-line/): A map-based strategy game with persistent progress and adaptive graphics.
+
+## Blog
+
+- [All articles](https://ananiadevsurashvili.com/blog/)
+- [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
 
 ## More
 
