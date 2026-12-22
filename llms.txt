@@ -64,6 +64,7 @@ I work with companies on defined projects, from a focused assessment to hands-on
 ## Blog
 
 - [All articles](https://ananiadevsurashvili.com/blog/)
+- [Successful R&I in Europe 2025 in Düsseldorf: Takeaways from Europe's Research & Startup Ecosystem](https://ananiadevsurashvili.com/blog/successful-ri-in-europe-2025-dusseldorf/): Two days in Düsseldorf at the 12th Horizon Europe brokerage event: Cluster 4 digital and industrial tech pitches, bilateral meetings, and bridging academic grants with startup speed.
 - [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
 
 ## More

@@ -73,7 +73,47 @@ I work with companies on defined projects, from a focused assessment to hands-on
 ## Blog
 
 - [All articles](https://ananiadevsurashvili.com/blog/)
+- [Successful R&I in Europe 2025 in Düsseldorf: Takeaways from Europe's Research & Startup Ecosystem](https://ananiadevsurashvili.com/blog/successful-ri-in-europe-2025-dusseldorf/): Two days in Düsseldorf at the 12th Horizon Europe brokerage event: Cluster 4 digital and industrial tech pitches, bilateral meetings, and bridging academic grants with startup speed.
 - [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
+
+## Successful R&I in Europe 2025 in Düsseldorf: Takeaways from Europe's Research & Startup Ecosystem
+
+- [Successful R&I in Europe 2025 in Düsseldorf: Takeaways from Europe's Research & Startup Ecosystem](https://ananiadevsurashvili.com/blog/successful-ri-in-europe-2025-dusseldorf/)
+
+> Two days in Düsseldorf at the 12th Horizon Europe brokerage event: Cluster 4 digital and industrial tech pitches, bilateral meetings, and bridging academic grants with startup speed.
+
+On March 6–7, 2025, I attended **Successful R&I in Europe 2025** in Düsseldorf — the 12th European Networking Event under Horizon Europe — supported by an NCP_WIDERA.NET travel grant and representing **Alte University** and **Georgian Technical University**.
+
+This wasn't the usual conference where you sit passively through hours of generic slides. The whole event was built around one practical outcome: finding the right consortium partners and turning research ideas into funded European projects.
+
+## Cluster 4 Sessions: Digital and Industrial Technologies
+
+I stayed through both days of the **Digital Technologies** and **Industrial Technologies** tracks. The pace was tight — European startups, labs, and universities delivered sharp five-minute pitches covering applied AI in manufacturing, industrial automation, data platforms, and sustainable digital infrastructure.
+
+Joining the Q&A and exchanging direct feedback with founders made one shift very clear: nobody in Europe is impressed by buzzwords or isolated prototypes anymore. Every serious panel and pitch came back to the same test — measurable industrial impact and a realistic path from pilot to production.
+
+![Successful R&I in Europe 2025 — conference badge and keynote hall in Düsseldorf](assets/blog/media/successful-ri-in-europe-2025-dusseldorf/ce1c1dd1e0d54fa38bdbf863879af911.jpg)
+
+## Where the Real Value Happened: Between the Sessions
+
+As always at brokerage events, the real work happened at the bilateral tables and coffee breaks between tracks. Over two days, I had focused conversations and agreed on potential follow-up collaborations with:
+
+- **Founders and research leaders:** including **Prof. Dr.-Ing. Mahdi Bohlouli** (CEO & Founder) and **Octavian Holtz** (Scientific Officer in Environment, Energy & Bioeconomy).
+- **Grant experts from Munich:** candid discussions on how winning Horizon Europe proposals are actually structured and where strong technical teams typically lose points.
+- **Regional peers:** fellow researchers from Armenia and European universities, comparing notes on building cross-border consortia.
+
+## The Main Takeaway
+
+Academia and EU grants bring deep research capacity and serious funding; startups and Agile product teams bring speed, iteration, and execution discipline. Düsseldorf reinforced something I see every day in my own work — the strongest initiatives sit right at the intersection of both worlds.
+
+I came back with exactly what I went for: a clearer map of European R&I funding, fresh perspective on where industrial tech is heading, and real contacts for future joint projects.
+
+## Event Video Recap
+
+The official impressions video from the organisers captures the energy of the two days well (400+ participants from 38 countries):
+
+![Successful R&I in Europe 2025 — Official Impressions](https://www.youtube.com/watch?v=lmrsWiy5NFw "video")
+
 
 ## The Role of the Servant Leader in the Age of AI
 
@@ -210,7 +250,47 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 ## ბლოგი
 
 - [ყველა სტატია](https://ananiadevsurashvili.com/ka/blog/)
+- [Successful R&I in Europe 2025 დიუსელდორფში: რა წამოვიღე ევროპული კვლევითი და სტარტაპ ეკოსისტემიდან](https://ananiadevsurashvili.com/ka/blog/successful-ri-in-europe-2025-dusseldorf/): ორი დღე დიუსელდორფში Horizon Europe-ის მე-12 ბროქერიჯ ივენთზე: ციფრული და ინდუსტრიული ტექნოლოგიების პიტჩები, საერთაშორისო კონტაქტები და რა განსხვავებაა ევროპულ გრანტებსა და სტარტაპულ ტემპს შორის.
 - [მსახური ლიდერის როლი ხელოვნური ინტელექტის ეპოქაში](https://ananiadevsurashvili.com/ka/blog/servant-leader-in-the-age-of-ai/): ჰერმან ჰესეს ლეოდან თანამედროვე AI გუნდებამდე — რატომ ხდება სკრამ მასტერის, როგორც მსახური ლიდერის როლი გადამწყვეტი რყევების, გაურკვევლობისა და არაავტომატიზებადი ადამიანური ფაქტორის ეპოქაში.
+
+## Successful R&I in Europe 2025 დიუსელდორფში: რა წამოვიღე ევროპული კვლევითი და სტარტაპ ეკოსისტემიდან
+
+- [Successful R&I in Europe 2025 დიუსელდორფში: რა წამოვიღე ევროპული კვლევითი და სტარტაპ ეკოსისტემიდან](https://ananiadevsurashvili.com/ka/blog/successful-ri-in-europe-2025-dusseldorf/)
+
+> ორი დღე დიუსელდორფში Horizon Europe-ის მე-12 ბროქერიჯ ივენთზე: ციფრული და ინდუსტრიული ტექნოლოგიების პიტჩები, საერთაშორისო კონტაქტები და რა განსხვავებაა ევროპულ გრანტებსა და სტარტაპულ ტემპს შორის.
+
+2025 წლის 6-7 მარტს დიუსელდორფში დავესწარი **Successful R&I in Europe 2025**-ს — Horizon Europe-ის მე-12 ევროპულ ნეთვორქინგ ივენთს, სადაც NCP_WIDERA.NET-ის სამოგზაურო გრანტით, **ალტე უნივერსიტეტისა** და **საქართველოს ტექნიკური უნივერსიტეტის** აკადემიური პროფილით ვიყავი წასული.
+
+მოკლედ რომ ვთქვა, ეს არ იყო ჩვეულებრივი კონფერენცია, სადაც ზიხარ და უსასრულო თეორიულ პრეზენტაციებს უსმენ. მთელი ფორმატი აწყობილი იყო კონკრეტულ შედეგზე: როგორ იპოვო პარტნიორები Horizon Europe-ის კონსორციუმებისთვის და როგორ გადაიყვანო კვლევითი იდეა რეალურ დაფინანსებულ პროექტში.
+
+## სესიები: ციფრული და ინდუსტრიული ტექნოლოგიები (Cluster 4)
+
+ორივე დღე ბოლომდე დავესწარი **Digital Technologies** და **Industrial Technologies** ტრეკებს. ფორმატი ძალიან დინამიური იყო — ევროპული სტარტაპები, კვლევითი ცენტრები და უნივერსიტეტები მოკლე, 5-წუთიან პიტჩებში ყვებოდნენ თავიანთ სოლუშენებზე: AI-ის ინტეგრაცია წარმოებაში, ინდუსტრიული ავტომატიზაცია, ჭკვიანი მონაცემთა პლატფორმები და მდგრადი ციფრული ინფრასტრუქტურა.
+
+რაც ჩემთვის ყველაზე საინტერესო იყო — სტარტაპების პიტჩების დროს კითხვებით ჩართვა და რეალურ ქეისებზე ფიდბექის გაცვლა. მარტივად ჩანდა, საით მიდის ევროპული ბაზარი: მხოლოდ „კარგი კოდი“ ან „AI მოდელი“ აღარავის უკვირს, მთავარი კითხვა ყველგან ერთია — რა გაზომვადი ეფექტი აქვს ამას ინდუსტრიაზე და რამდენად მზადაა პროდუქტი პილოტიდან რეალურ დანერგვაზე გადასასვლელად.
+
+![Successful R&I in Europe 2025 — აკრედიტაციის ბეიჯი და სესიების დარბაზი დიუსელდორფში](assets/blog/media/successful-ri-in-europe-2025-dusseldorf/ce1c1dd1e0d54fa38bdbf863879af911.jpg)
+
+## კულუარები, სადაც რეალური საქმე კეთდება
+
+ასეთ ივენთებზე მთავარი ღირებულება ყოველთვის სესიებს შორის იბადება — ყავის შესვენებებზე, ორმხრივ მითაფებზე და პიტჩის შემდგომ საუბრებში. ორ დღეში მოვახერხე რამდენიმე ძალიან კონკრეტული კონტაქტის დაჭერა და სამომავლო კოლაბორაციაზე შეთანხმება:
+
+- **ტექნოლოგიური დამფუძნებლები და პროფესორები:** მათ შორის **Prof. Dr.-Ing. Mahdi Bohlouli** (CEO & Founder) და **Octavian Holtz** (Scientific Officer — Environment, Energy & Bioeconomy მიმართულებით).
+- **გრანტების ექსპერტები მიუნხენიდან:** ძალიან პრაქტიკული საუბრები გვქონდა იმაზე, თუ როგორ იწერება კონკურენტული Horizon Europe ფროფოზალი და სად უშვებენ გუნდები ყველაზე ხშირ შეცდომებს.
+- **რეგიონული კოლეგები:** გავიცანი მკვლევარები სომხეთიდან და ევროპული უნივერსიტეტების წარმომადგენლები — რეგიონიდან ერთად მოძრაობა და გამოცდილების გაზიარება ასეთ პლატფორმებზე ორმაგად ღირებულია.
+
+## რა დასკვნით დავბრუნდი
+
+ერთი მხრივ, აკადემიური სამყარო და ევროპული გრანტები სერიოზულ რესურსსა და კვლევით სიღრმეს გაძლევს. მეორე მხრივ, სტარტაპული და Agile გამოცდილება გასწავლის სისწრაფეს და შედეგზე ორიენტირებას. დიუსელდორფში კიდევ ერთხელ დავრწმუნდი, რომ ყველაზე ძლიერი პროექტები ზუსტად ამ ორი სამყაროს გადაკვეთაზე იქმნება.
+
+საბოლოო ჯამში, იქიდან წამოვიღე ზუსტად ის, რისთვისაც წავედი: გაფართოებული საერთაშორისო ქომუნითი, ცხადი სურათი ევროპული დაფინანსების მექანიზმებზე და კონკრეტული კონტაქტები, რომლებთანაც ერთობლივი პროექტების გაკეთება რეალურად შეიძლება.
+
+## კონფერენციის ვიდეო მიმოხილვა
+
+კონფერენციის ატმოსფერო (400-ზე მეტი მონაწილე 38 ქვეყნიდან) კარგად ჩანს ორგანიზატორის ოფიციალურ ვიდეო მიმოხილვაში:
+
+![Successful R&I in Europe 2025 — კონფერენციის ოფიციალური ვიდეო მიმოხილვა](https://www.youtube.com/watch?v=lmrsWiy5NFw "video")
+
 
 ## მსახური ლიდერის როლი ხელოვნური ინტელექტის ეპოქაში
 
