@@ -64,10 +64,10 @@ I work with companies on defined projects, from a focused assessment to hands-on
 ## Blog
 
 - [All articles](https://ananiadevsurashvili.com/blog/)
-- [Model European Union Lisbon 2022: Representing Portugal in an Erasmus+ EU Simulation](https://ananiadevsurashvili.com/blog/model-european-union-lisbon-2022-erasmus/): A week in Lisbon at Erasmus+ Model European Union 2022: serving as Minister of Portugal in the Council of the EU, negotiating CBAM and migration rules, and why diplomacy mirrors Agile leadership.
+- [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
 - [Crypto Expo Dubai 2023: From an Academic Grant to Web3 Products and Georgia's First Blockchain Textbook](https://ananiadevsurashvili.com/blog/crypto-expo-dubai-2023-web3-academic-grant/): Attending Crypto Expo Dubai 2023 through an Alte University research grant: cutting through Web3 hype, interviewing and talking with builders, and turning industry insights into a Georgian-language textbook.
 - [Successful R&I in Europe 2025 in Düsseldorf: Takeaways from Europe's Research & Startup Ecosystem](https://ananiadevsurashvili.com/blog/successful-ri-in-europe-2025-dusseldorf/): Two days in Düsseldorf at the 12th Horizon Europe brokerage event: Cluster 4 digital and industrial tech pitches, bilateral meetings, and bridging academic grants with startup speed.
-- [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
+- [Model European Union Lisbon 2022: Representing Portugal in an Erasmus+ EU Simulation](https://ananiadevsurashvili.com/blog/model-european-union-lisbon-2022-erasmus/): A week in Lisbon at Erasmus+ Model European Union 2022: serving as Minister of Portugal in the Council of the EU, negotiating CBAM and migration rules, and why diplomacy mirrors Agile leadership.
 
 ## More
 
