@@ -50,14 +50,14 @@ try {
   }
 } finally {await browser.close()}
 
-function cv({lang,t,name,role,coach,interest,city,email,linkedIn,credentials,additionalCredentials,udemyTeaching,trainingList,intro,jobs,education,projects,languages,skills}) {
+function cv({lang,t,name,role,coach,interest,academicTitle,city,email,linkedIn,credentials,additionalCredentials,udemyTeaching,trainingList,intro,jobs,education,projects,languages,skills}) {
   const home = base+localePath(lang)
   const plain = escapeHtml
   const position = job => `<div class="position-cv"><div><strong>${plain(job.company)}</strong> · ${plain(job.role)}</div><time>${plain(job.date)}</time></div><p>${plain(job.text)}</p>`
   return `<article>
     <header>
       <h1>${plain(name)}</h1>
-      <p class="cv-roles">${plain(role)} · ${plain(coach)} · ${plain(interest)}</p>
+      <p class="cv-roles">${plain(role)} · ${plain(coach)} · ${plain(academicTitle)}</p>
       <p>${plain(city)} · ${t('Remote, European hours','დისტანციურად, ევროპის დროით','Віддалено, за європейським часом')}</p>
       <p><a href="mailto:${plain(email)}">${plain(email)}</a> &nbsp; / &nbsp; <a href="${plain(linkedIn)}" target="_blank" rel="noopener">LinkedIn</a> &nbsp; / &nbsp; <a href="${home}">${t('Portfolio','პორტფოლიო','Портфоліо')}</a></p>
     </header>

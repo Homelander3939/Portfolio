@@ -1,8 +1,8 @@
 # Anania Devsurashvili
 
-> I’ve worked in IT for 8 years, including 6 years leading and coaching software teams. I’ve helped a team of interns deliver two internal platforms. I also build business software and automate publishing workflows.
+> I’m an Associate Professor at Alte University with 8 years of IT experience, including 6 years leading and coaching software teams. I’ve helped a team of interns deliver two internal platforms. I also build business software and automate publishing workflows.
 
-- [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://ananiadevsurashvili.com/)
+- [Anania Devsurashvili | Associate Professor at Alte University](https://ananiadevsurashvili.com/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-EN.pdf)
 - Open to full-time roles, contracts and consulting · Tbilisi, Georgia
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
@@ -62,7 +62,7 @@ I work with companies on defined projects, from a focused assessment to hands-on
 
 - Caucasus Auto Import — Senior Scrum Master & Agile Coach (Jan 2024 – Present). I work with product and operations teams to introduce Scrum and Kanban. I configure Jira boards and use cycle time and work in progress to spot bottlenecks in retrospectives.
 - Betsson Group — Scrum Master & Agile Coach (Mar 2021 – Jan 2024). I recruited and coached a team of interns who delivered two internal platforms for support assessment and candidate testing. I also coordinated teams in Georgia and Ireland on Europebet’s AWS infrastructure.
-- Alte University — Professor, Faculty of Information Technology (Sep 2022 – Present). I teach IT project management and artificial intelligence. I also designed a five-credit course on blockchain and smart contracts with 44 contact hours.
+- Alte University — Associate Professor, Faculty of Information Technology (Sep 2022 – Present). I teach IT project management and artificial intelligence. I also designed a five-credit course on blockchain and smart contracts with 44 contact hours.
 - IT STEP Academy Georgia — IT Project Manager (Jun 2019 – Mar 2021). I ran IT education programs, international hackathons and innovation summits, coordinating instructors, operations staff and partners.
 - Soy Erasmus Valencia — IT Project Manager & SEO Lead (Jan 2020 – Jun 2022). On a remote contract, I coordinated website releases and technical SEO work with developers and designers in Trello.
 - Parliament of Georgia — Researcher (2023 (6 months)). I worked on policy research, international youth projects and digital communications for the Sports and Youth Affairs Committee.
@@ -296,9 +296,9 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 
 # ანანია დევსურაშვილი
 
-> IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში. სტაჟიორების გუნდს ორი შიდა პლატფორმის შექმნაში დავეხმარე. ასევე ვქმნი ბიზნესპროგრამებს და ვმუშაობ საგამომცემლო პროცესების ავტომატიზაციაზე.
+> ალტე უნივერსიტეტის ასოცირებული პროფესორი ვარ. IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში. სტაჟიორების გუნდს ორი შიდა პლატფორმის შექმნაში დავეხმარე. ასევე ვქმნი ბიზნესპროგრამებს და ვმუშაობ საგამომცემლო პროცესების ავტომატიზაციაზე.
 
-- [ანანია დევსურაშვილი | Scrum Master და Agile ქოუჩი](https://ananiadevsurashvili.com/ka/)
+- [ანანია დევსურაშვილი | ალტე უნივერსიტეტის ასოცირებული პროფესორი](https://ananiadevsurashvili.com/ka/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-KA.pdf)
 - სრული განაკვეთი, კონტრაქტები და კონსულტაცია · თბილისი, საქართველო
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
@@ -358,7 +358,7 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 
 - Caucasus Auto Import — უფროსი Scrum Master და Agile ქოუჩი (იან 2024 – დღემდე). პროდუქტისა და ოპერაციების გუნდებთან ერთად ვნერგავ Scrum-სა და Kanban-ს. ვაწყობ Jira-ს დაფებს. რეტროსპექტივებზე ვაანალიზებთ ამოცანების შესრულების დროსა და მიმდინარე სამუშაოს მოცულობას, რათა ვიპოვოთ შეფერხების მიზეზები.
 - Betsson Group — Scrum Master და Agile ქოუჩი (მარ 2021 – იან 2024). სტაჟიორებისგან ჩამოვაყალიბე გუნდი, რომელმაც მხარდაჭერის თანამშრომელთა შეფასებისა და კანდიდატების ტესტირების ორი შიდა პლატფორმა შექმნა. Europebet-ის AWS ინფრასტრუქტურის პროექტზე საქართველოსა და ირლანდიის გუნდების მუშაობას ვუწევდი კოორდინაციას.
-- ალტე უნივერსიტეტი — IT ფაკულტეტის პროფესორი (სექ 2022 – დღემდე). სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ასევე შევიმუშავე ბლოკჩეინისა და ჭკვიანი კონტრაქტების ხუთკრედიტიანი კურსი, რომელიც 44 საკონტაქტო საათს მოიცავს.
+- ალტე უნივერსიტეტი — ინფორმაციული ტექნოლოგიების ფაკულტეტის ასოცირებული პროფესორი (სექ 2022 – დღემდე). სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ასევე შევიმუშავე ბლოკჩეინისა და ჭკვიანი კონტრაქტების ხუთკრედიტიანი კურსი, რომელიც 44 საკონტაქტო საათს მოიცავს.
 - IT STEP Academy Georgia — IT პროექტების მენეჯერი (ივნ 2019 – მარ 2021). ვმართავდი IT საგანმანათლებლო პროგრამებს, საერთაშორისო ჰაკათონებსა და ინოვაციების სამიტებს. ვათანხმებდი ლექტორების, საორგანიზაციო გუნდისა და პარტნიორების მუშაობას.
 - Soy Erasmus Valencia — IT პროექტებისა და SEO-ს ხელმძღვანელი (იან 2020 – ივნ 2022). დისტანციურ პროექტზე დეველოპერებსა და დიზაინერებთან ერთად Trello-ში ვგეგმავდი ვებსაიტის განახლებებსა და ტექნიკური SEO-ს გაუმჯობესებას.
 - საქართველოს პარლამენტი — მკვლევარი (2023 (6 თვე)). სპორტისა და ახალგაზრდულ საქმეთა კომიტეტში ვმუშაობდი კვლევებზე, საერთაშორისო ახალგაზრდულ პროექტებსა და ციფრულ კომუნიკაციაზე.
@@ -594,9 +594,9 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 
 # Ананія Девсурашвілі
 
-> Працюю в ІТ 8 років, з них 6 років керую командами розробки та допомагаю їм розвиватися. Допоміг команді стажерів створити дві внутрішні платформи. Також розробляю бізнес-застосунки й автоматизую публікації.
+> Я доцент університету Alte. Маю 8 років досвіду в ІТ, з них 6 років керую командами розробки й допомагаю їм розвиватися. Допоміг команді стажерів створити дві внутрішні платформи. Також розробляю бізнес-застосунки й автоматизую публікації.
 
-- [Ананія Девсурашвілі | Старший Scrum Master і Agile-коуч](https://ananiadevsurashvili.com/uk/)
+- [Ананія Девсурашвілі | Доцент університету Alte](https://ananiadevsurashvili.com/uk/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-UK.pdf)
 - Відкритий до роботи, контрактів і консалтингу · Тбілісі, Грузія
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
@@ -656,7 +656,7 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 
 - Caucasus Auto Import — Старший Scrum Master і Agile-коуч (Січ 2024 – дотепер). Разом із продуктовими й операційними командами впроваджую Scrum і Kanban. Налаштовую дошки Jira та допомагаю командам знаходити затримки за часом циклу й обсягом незавершеної роботи.
 - Betsson Group — Scrum Master і Agile-коуч (Бер 2021 – січ 2024). Сформував і навчав команду стажерів, яка створила дві внутрішні платформи для оцінювання працівників підтримки й тестування кандидатів. Координував команди в Грузії та Ірландії в роботі над AWS-інфраструктурою Europebet.
-- Університет Alte — Професор факультету інформаційних технологій (Вер 2022 – дотепер). Викладаю управління ІТ-проєктами та штучний інтелект. Розробив п’ятикредитний курс із блокчейну й смартконтрактів на 44 контактні години.
+- Університет Alte — Доцент факультету інформаційних технологій (Вер 2022 – дотепер). Викладаю управління ІТ-проєктами та штучний інтелект. Розробив п’ятикредитний курс із блокчейну й смартконтрактів на 44 контактні години.
 - IT STEP Academy Georgia — Керівник ІТ-проєктів (Чер 2019 – бер 2021). Керував освітніми програмами з ІТ, міжнародними хакатонами й інноваційними самітами. Координував викладачів, організаторів і партнерів.
 - Soy Erasmus Valencia — Керівник ІТ-проєктів і SEO (Січ 2020 – чер 2022). У межах віддаленого контракту координував випуск оновлень сайту й технічне SEO з розробниками та дизайнерами в Trello.
 - Парламент Грузії — Дослідник (2023 (6 місяців)). Працював над аналітичними дослідженнями, міжнародними молодіжними проєктами й цифровими комунікаціями для Комітету зі спорту та у справах молоді.

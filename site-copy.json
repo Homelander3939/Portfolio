@@ -1,6 +1,6 @@
 {
   "en": {
-    "intro": "I’ve worked in IT for 8 years, including 6 years leading and coaching software teams.",
+    "intro": "I’m an Associate Professor at Alte University with 8 years of IT experience, including 6 years leading and coaching software teams.",
     "aboutLead": "I help teams make decisions sooner and get software out the door.",
     "aboutBody": "When a release gets stuck, I look at where the work is waiting, who can make the next decision, and what the team can change before the next release. I also build business tools and AI-assisted workflows, so I know what it takes to put those changes into practice.",
     "contactHeading": "Get in touch",
@@ -10,8 +10,8 @@
     "role": "Senior Scrum Master",
     "coach": "Agile Coach",
     "interest": "AI & Tech Enthusiast",
-    "title": "Anania Devsurashvili | Senior Scrum Master & Agile Coach",
-    "description": "Anania Devsurashvili, Senior Scrum Master, Agile Coach and Alte University professor in Tbilisi. Available for full-time work, contracts and consulting in AI transformation and IT delivery.",
+    "title": "Anania Devsurashvili | Associate Professor at Alte University",
+    "description": "Anania Devsurashvili is an Associate Professor at Alte University in Tbilisi, Senior Scrum Master and Agile Coach working in AI and IT delivery.",
     "available": "Open to full-time roles, contracts and consulting",
     "city": "Tbilisi, Georgia",
     "languages": "Georgian (native), English (professional), Russian (basic)",
@@ -73,7 +73,7 @@
       {
         "id": "alte",
         "company": "Alte University",
-        "role": "Professor, Faculty of Information Technology",
+        "role": "Associate Professor, Faculty of Information Technology",
         "date": "Sep 2022 – Present",
         "text": "I teach IT project management and artificial intelligence. I also designed a five-credit course on blockchain and smart contracts with 44 contact hours."
       },
@@ -357,10 +357,11 @@
       "description": "I also author several courses on Udemy.",
       "linkLabel": "View Udemy instructor profile",
       "url": "https://www.udemy.com/user/anania-devsurashvili/"
-    }
+    },
+    "academicTitle": "Associate Professor at Alte University"
   },
   "ka": {
-    "intro": "IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში.",
+    "intro": "ალტე უნივერსიტეტის ასოცირებული პროფესორი ვარ. IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში.",
     "aboutLead": "გუნდებს ვეხმარები, დროულად მიიღონ გადაწყვეტილებები და გამოუშვან პროგრამული უზრუნველყოფა.",
     "aboutBody": "როცა ვერსიის გამოშვება ფერხდება, ვარკვევ, სად ჩერდება სამუშაო, ვინ იღებს შემდეგ გადაწყვეტილებას და რისი შეცვლა შეუძლია გუნდს მომდევნო გამოშვებამდე. ამასთან, თავადაც ვქმნი ბიზნესინსტრუმენტებს და AI-ის დახმარებით სამუშაო პროცესებს ვაავტომატიზებ.",
     "contactHeading": "დამიკავშირდით",
@@ -370,8 +371,8 @@
     "role": "უფროსი Scrum Master",
     "coach": "Agile ქოუჩი",
     "interest": "AI-ისა და ტექნოლოგიების ენთუზიასტი",
-    "title": "ანანია დევსურაშვილი | Scrum Master და Agile ქოუჩი",
-    "description": "ანანია დევსურაშვილი, უფროსი Scrum Master, Agile ქოუჩი და ალტე უნივერსიტეტის პროფესორი. ღია ვარ სრულ განაკვეთზე მუშაობისთვის, კონტრაქტებისა და AI-ის დანერგვისა და IT პროექტების მართვის კონსულტაციისთვის.",
+    "title": "ანანია დევსურაშვილი | ალტე უნივერსიტეტის ასოცირებული პროფესორი",
+    "description": "ანანია დევსურაშვილი ალტე უნივერსიტეტის ასოცირებული პროფესორი, უფროსი Scrum Master და Agile ქოუჩია თბილისში. ვმუშაობ AI-ის დანერგვასა და IT პროექტების მართვაზე.",
     "available": "სრული განაკვეთი, კონტრაქტები და კონსულტაცია",
     "city": "თბილისი, საქართველო",
     "languages": "ქართული (მშობლიური), ინგლისური (სამუშაო დონე), რუსული (საბაზისო)",
@@ -433,7 +434,7 @@
       {
         "id": "alte",
         "company": "ალტე უნივერსიტეტი",
-        "role": "IT ფაკულტეტის პროფესორი",
+        "role": "ინფორმაციული ტექნოლოგიების ფაკულტეტის ასოცირებული პროფესორი",
         "date": "სექ 2022 – დღემდე",
         "text": "სტუდენტებს ვასწავლი IT პროექტების მართვასა და ხელოვნურ ინტელექტს. ასევე შევიმუშავე ბლოკჩეინისა და ჭკვიანი კონტრაქტების ხუთკრედიტიანი კურსი, რომელიც 44 საკონტაქტო საათს მოიცავს."
       },
@@ -717,10 +718,11 @@
       "description": "ასევე ვარ Udemy-ზე გამოქვეყნებული რამდენიმე კურსის ავტორი.",
       "linkLabel": "Udemy-ის ავტორის პროფილი",
       "url": "https://www.udemy.com/user/anania-devsurashvili/"
-    }
+    },
+    "academicTitle": "ალტე უნივერსიტეტის ასოცირებული პროფესორი"
   },
   "uk": {
-    "intro": "Працюю в ІТ 8 років, з них 6 років керую командами розробки та допомагаю їм розвиватися.",
+    "intro": "Я доцент університету Alte. Маю 8 років досвіду в ІТ, з них 6 років керую командами розробки й допомагаю їм розвиватися.",
     "aboutLead": "Допомагаю командам вчасно ухвалювати рішення й випускати програмне забезпечення.",
     "aboutBody": "Коли реліз затримується, з’ясовую, де зупинилася робота, хто має ухвалити рішення й що команда може змінити до наступного релізу. Також створюю інструменти для бізнесу та впроваджую робочі процеси з AI.",
     "contactHeading": "Зв’яжіться зі мною",
@@ -730,8 +732,8 @@
     "role": "Старший Scrum Master",
     "coach": "Agile-коуч",
     "interest": "Захоплююся AI й технологіями",
-    "title": "Ананія Девсурашвілі | Старший Scrum Master і Agile-коуч",
-    "description": "Ананія Девсурашвілі, старший Scrum Master, Agile-коуч і професор університету Alte у Тбілісі. Відкритий до роботи, контрактів і консалтингу з AI та управління ІТ-проєктами.",
+    "title": "Ананія Девсурашвілі | Доцент університету Alte",
+    "description": "Ананія Девсурашвілі — доцент університету Alte в Тбілісі, старший Scrum Master та Agile-коуч. Працюю з AI й управлінням ІТ-проєктами.",
     "available": "Відкритий до роботи, контрактів і консалтингу",
     "city": "Тбілісі, Грузія",
     "languages": "Грузинська (рідна), англійська (професійний рівень), російська (базовий рівень)",
@@ -793,7 +795,7 @@
       {
         "id": "alte",
         "company": "Університет Alte",
-        "role": "Професор факультету інформаційних технологій",
+        "role": "Доцент факультету інформаційних технологій",
         "date": "Вер 2022 – дотепер",
         "text": "Викладаю управління ІТ-проєктами та штучний інтелект. Розробив п’ятикредитний курс із блокчейну й смартконтрактів на 44 контактні години."
       },
@@ -1077,6 +1079,7 @@
       "description": "Також є автором кількох курсів на Udemy.",
       "linkLabel": "Переглянути профіль автора на Udemy",
       "url": "https://www.udemy.com/user/anania-devsurashvili/"
-    }
+    },
+    "academicTitle": "Доцент університету Alte"
   }
 }

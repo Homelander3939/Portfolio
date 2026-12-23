@@ -59,7 +59,7 @@ function schema(p, project, title, description, image, blog) {
     '@type': 'Person', '@id': base + '#person', name: p.name,
     alternateName: p.labels.alternateName,
     url: absolute(p.lang), image: base + 'assets/anania-devsurashvili.webp',
-    jobTitle: [p.role, p.coach], sameAs: [p.linkedIn], email: 'mailto:' + p.email,
+    jobTitle: [p.role, p.coach, p.jobs.find(j=>j.id==='alte').role], sameAs: [p.linkedIn], email: 'mailto:' + p.email,
     description: p.summary, homeLocation: {'@type':'Place', name:p.city},
     knowsLanguage: ['ka', 'en', 'ru'],
     knowsAbout: ['Scrum', 'Kanban', 'Agile coaching', 'Jira', 'AI automation', 'Product management',
@@ -130,7 +130,7 @@ function page(p, project, body, blog) {
   const description = blog ? translation?.description ?? p.labels.blogDescription
     : project ? project.title + '. ' + project.blurb : p.description
   const image = base + (post?.image ?? `assets/share-${project ? project.slug+'-' : ''}${lang}.jpg`)
-  const alt = translation?.alt ?? (project ? project.name+' — '+project.title : name + ' — ' + p.role + ' & ' + p.coach)
+  const alt = translation?.alt ?? (project ? project.name+' — '+project.title : name + ' — ' + p.role + ' · ' + p.coach + ' · ' + p.academicTitle)
   const equivalents = (post ? languages.filter(l=>post[l]) : languages)
   const equivalent = l=>blog ? blogRoute(l,post && post[l]?post.slug:undefined) : route(l,project)
   const defaultLanguage = equivalents.includes('en')?'en':equivalents[0]

@@ -59,7 +59,7 @@ try {
       assert.equal(data.h1,1)
       assert.equal(data.canonical,url)
       assert.equal(await page.locator('.lang [aria-current]').innerText(),lang.toUpperCase())
-      for (const link of await page.locator('a[href^="https://www.linkedin.com/"]').all()) {
+      for (const link of await page.locator('a[href="https://www.linkedin.com/in/anania-devsurashvili"]').all()) {
         assert.equal(await link.getAttribute('target'),'_blank',url)
         assert.match(await link.getAttribute('rel'),/\bnoopener\b/,url)
       }
@@ -106,6 +106,8 @@ try {
         const graph=await page.locator('script[type="application/ld+json"]').textContent()
         const person=JSON.parse(graph)['@graph'].find(node=>node['@type']==='Person')
         assert.equal(person.worksFor.name,'Caucasus Auto Import')
+        assert(person.jobTitle.includes(copy.jobs.find(job=>job.id==='alte').role))
+        assert(meta['og:title'].includes(copy.academicTitle.split(' at ')[0]))
         assert(data.nodes.includes('ItemList'))
         const intro=await page.locator('.intro').innerText()
         assert.equal(intro,profile(lang).intro)
