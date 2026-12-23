@@ -81,9 +81,38 @@ I work with companies on defined projects, from a focused assessment to hands-on
 
 - [All articles](https://ananiadevsurashvili.com/blog/)
 - [The Role of the Servant Leader in the Age of AI](https://ananiadevsurashvili.com/blog/servant-leader-in-the-age-of-ai/): From Hermann Hesse’s Leo to modern AI-augmented teams — why the Scrum Master as a servant leader matters most in navigating turbulence, uncertainty, and the non-automatable human layer.
+- [Agile Meetup Tbilisi 2024: Practical Scrum & Delivery Insights with Georgia’s Tech Community](https://ananiadevsurashvili.com/blog/agile-meetup-tbilisi-2024/): Highlights from Agile Meetup 2024 in Tbilisi (March 29, 2024), organized by Agile Mentor at aPeople with speakers from TBC, Unijobs.ge, Space, and aPeople ahead of AgileXchange Vol. 3.
 - [Successful R&I in Europe 2025 in Düsseldorf: Takeaways from Europe's Research & Startup Ecosystem](https://ananiadevsurashvili.com/blog/successful-ri-in-europe-2025-dusseldorf/): Two days in Düsseldorf at the 12th Horizon Europe brokerage event: Cluster 4 digital and industrial tech pitches, bilateral meetings, and bridging academic grants with startup speed.
 - [Crypto Expo Dubai 2023: From an Academic Grant to Web3 Products and Georgia's First Blockchain Textbook](https://ananiadevsurashvili.com/blog/crypto-expo-dubai-2023-web3-academic-grant/): Attending Crypto Expo Dubai 2023 through an Alte University research grant: cutting through Web3 hype, interviewing and talking with builders, and turning industry insights into a Georgian-language textbook.
 - [Model European Union Lisbon 2022: Representing Portugal in an Erasmus+ EU Simulation](https://ananiadevsurashvili.com/blog/model-european-union-lisbon-2022-erasmus/): A week in Lisbon at Erasmus+ Model European Union 2022: serving as Minister of Portugal in the Council of the EU, negotiating CBAM and migration rules, and why diplomacy mirrors Agile leadership.
+
+## Agile Meetup Tbilisi 2024: Practical Scrum & Delivery Insights with Georgia’s Tech Community
+
+- [Agile Meetup Tbilisi 2024: Practical Scrum & Delivery Insights with Georgia’s Tech Community](https://ananiadevsurashvili.com/blog/agile-meetup-tbilisi-2024/)
+
+> Highlights from Agile Meetup 2024 in Tbilisi (March 29, 2024), organized by Agile Mentor at aPeople with speakers from TBC, Unijobs.ge, Space, and aPeople ahead of AgileXchange Vol. 3.
+
+On March 29, 2024, **Agile Mentor** organized **Agile Meetup 2024** in Tbilisi at the **aPeople** (Adjarabet) building on 55 Chubinashvili Street. The evening brought together local Scrum Masters, Agile Coaches, and product delivery practitioners as a live community warm-up ahead of Georgia’s flagship international summit, [AgileXchange](https://agilexchange.org/) Vol. 3 (April 26, 2024, at The Biltmore Hotel Tbilisi).
+
+## Why Local Agile Meetups Matter
+
+Anyone can read Scrum guides and framework documentation. What actually sharpens your delivery practice is sitting in a room with practitioners from different Georgian tech and financial organisations and comparing what holds up in production versus what breaks down under real constraints.
+
+At this meetup, representatives from four organisations shared hands-on experience from very different operating scales:
+
+- **TBC** — large-scale enterprise Agile adoption and multi-team coordination;
+- **Space** — digital-first banking product iterations and cross-functional delivery;
+- **aPeople** — engineering hub delivery culture and hosting the community evening;
+- **Unijobs.ge** — leaner product-team dynamics and pragmatic iteration.
+
+## Open Floor Q&A and Community Exchange
+
+The most useful part of any meetup is the open floor. Picking up the microphone during Q&A to dig into concrete delivery challenges — sprint scope, cross-team dependencies, stakeholder alignment, and what a Scrum Master’s role actually looks like day to day — strips away textbook theory and gets straight to practical trade-offs.
+
+Events like this show how quickly Georgia’s Agile community has matured. Instead of treating Agile as a checklist of ceremonies, practitioners from different companies openly compare real blockers, facilitation lessons, and team habits.
+
+I shared a snapshot from the evening on [LinkedIn](https://www.linkedin.com/posts/anania-devsurashvili_agile-scrum-scrummaster-activity-7181716205567631361-lHeH) right after the event. Stepping out of your own sprint cadence for a couple of hours to trade honest notes with peers is still one of the fastest ways to spot blind spots in your own workflow.
+
 
 ## Model European Union Lisbon 2022: Representing Portugal in an Erasmus+ EU Simulation
 
@@ -348,9 +377,38 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 
 - [ყველა სტატია](https://ananiadevsurashvili.com/ka/blog/)
 - [მსახური ლიდერის როლი ხელოვნური ინტელექტის ეპოქაში](https://ananiadevsurashvili.com/ka/blog/servant-leader-in-the-age-of-ai/): ჰერმან ჰესეს ლეოდან თანამედროვე AI გუნდებამდე — რატომ ხდება სკრამ მასტერის, როგორც მსახური ლიდერის როლი გადამწყვეტი რყევების, გაურკვევლობისა და არაავტომატიზებადი ადამიანური ფაქტორის ეპოქაში.
+- [Agile Meetup Tbilisi 2024: პრაქტიკული გამოცდილება TBC, Space, Unijobs.ge და aPeople-ის გუნდებთან](https://ananiadevsurashvili.com/ka/blog/agile-meetup-tbilisi-2024/): 2024 წლის 29 მარტს თბილისში, Agile Mentor-ის ორგანიზებით გამართული Agile Meetup 2024 — TBC, Unijobs.ge, Space და aPeople-ის გუნდების პრაქტიკული გამოცდილება და ღია დისკუსია.
 - [Successful R&I in Europe 2025 დიუსელდორფში: რა წამოვიღე ევროპული კვლევითი და სტარტაპ ეკოსისტემიდან](https://ananiadevsurashvili.com/ka/blog/successful-ri-in-europe-2025-dusseldorf/): ორი დღე დიუსელდორფში Horizon Europe-ის მე-12 ბროქერიჯ ივენთზე: ციფრული და ინდუსტრიული ტექნოლოგიების პიტჩები, საერთაშორისო კონტაქტები და რა განსხვავებაა ევროპულ გრანტებსა და სტარტაპულ ტემპს შორის.
 - [Crypto Expo Dubai 2023: აკადემიური გრანტიდან Web3 პროდუქტებამდე და პირველ ქართულენოვან სახელმძღვანელომდე](https://ananiadevsurashvili.com/ka/blog/crypto-expo-dubai-2023-web3-academic-grant/): როგორ მოვხვდი ალტე უნივერსიტეტის გრანტით Crypto Expo Dubai 2023-ზე, რა ვნახე რეალურად Web3 ეკოსისტემაში და როგორ იქცა ეს გამოცდილება პირველ ქართულენოვან ბლოკჩეინ სახელმძღვანელოდ.
 - [Model European Union Lisbon 2022: პორტუგალიის მინისტრის როლი Erasmus+-ის მოდელირებაზე](https://ananiadevsurashvili.com/ka/blog/model-european-union-lisbon-2022-erasmus/): ერთი კვირა ლისაბონში Erasmus+-ის Model European Union 2022-ზე: პორტუგალიის მინისტრის როლი ევროკავშირის საბჭოში, CBAM-ისა და მიგრაციის დებატები და რატომ ჰგავს დიპლომატია Agile ლიდერობას.
+
+## Agile Meetup Tbilisi 2024: პრაქტიკული გამოცდილება TBC, Space, Unijobs.ge და aPeople-ის გუნდებთან
+
+- [Agile Meetup Tbilisi 2024: პრაქტიკული გამოცდილება TBC, Space, Unijobs.ge და aPeople-ის გუნდებთან](https://ananiadevsurashvili.com/ka/blog/agile-meetup-tbilisi-2024/)
+
+> 2024 წლის 29 მარტს თბილისში, Agile Mentor-ის ორგანიზებით გამართული Agile Meetup 2024 — TBC, Unijobs.ge, Space და aPeople-ის გუნდების პრაქტიკული გამოცდილება და ღია დისკუსია.
+
+2024 წლის 29 მარტს თბილისში, ჩუბინაშვილის 55-ში (აჭარაბეთის / **aPeople**-ის შენობაში), **Agile Mentor**-ის ორგანიზებით **Agile Meetup 2024** გაიმართა. შეხვედრა საქართველოს Agile ქომუნითისთვის წლის მთავარი საერთაშორისო სამიტის — [AgileXchange](https://agilexchange.org/) Vol. 3-ის (26 აპრილი, 2024, სასტუმრო ბილტმორი თბილისი) — წინა ცოცხალი სინქი და გამოცდილების გაზიარების სივრცე იყო.
+
+## რატომ აქვს აზრი ლოკალურ Agile მითაფებს
+
+თეორიული ფრეიმვორკების წაკითხვა ნებისმიერ დროს შეიძლება, მაგრამ რეალურად გუნდების მართვაში ყველაზე მეტს ის გაძლევს, როცა სხვა კომპანიების პრაქტიკოსებს უსმენ და უყურებ, რა მუშაობს ადგილობრივ ბაზარზე და სად იჭედება პროცესები.
+
+ამ შეხვედრაზე საკუთარი პრაქტიკული გამოცდილება ოთხი განსხვავებული მასშტაბისა და დინამიკის ორგანიზაციის წარმომადგენლებმა გაგვიზიარეს:
+
+- **TBC** — დიდი ორგანიზაციული მასშტაბი და მრავალგუნდიანი Agile ტრანსფორმაციის გამოცდილება;
+- **Space - სფეისი** — ციფრული პროდუქტის სწრაფი იტერაციები და პროდუქტზე ორიენტირებული გუნდები;
+- **aPeople** — ტექნოლოგიური ჰაბის დელივერი კულტურა და მასპინძელი სივრცე;
+- **Unijobs.ge** — უფრო კომპაქტური, სტარტაპული დინამიკის მქონე პროდუქტის გამოცდილება.
+
+## ცოცხალი დისკუსია და Q&A
+
+მითაფების ყველაზე ღირებული ნაწილი ყოველთვის ღია კითხვა-პასუხი და არაფორმალური დისკუსიაა. როცა მიკროფონს იღებ და კონკრეტულ რეალურ ქეისზე სვამ კითხვას — სპრინტის ფლენინგზე, დეფენდენსების მართვაზე, სტეიკჰოლდერებთან მოლოდინების გასწორებაზე თუ Scrum Master-ის რეალურ როლზე — სწორედ მაშინ ჩანს, რა არის „წიგნის ეჯაილი“ და რა მუშაობს რეალურ პროექტებში.
+
+თბილისში Agile ქომუნითის ასეთი შეხვედრები კარგად აჩვენებს, რომ ეჯაილი მხოლოდ ცერემონიების მექანიკურად ჩატარება არ არის. მთავარი ღირებულება ის კოლაბორაცია და ღიაობაა, სადაც სხვადასხვა კომპანიის Scrum Master-ები, Agile Coach-ები და პროდუქტის გუნდები ერთმანეთს პირდაპირ უზიარებენ როგორც წარმატებულ პრაქტიკებს, ისე რეალურ ბლოკერებს.
+
+შეხვედრის მოკლე კადრი მაშინ [LinkedIn-ზეც](https://www.linkedin.com/posts/anania-devsurashvili_agile-scrum-scrummaster-activity-7181716205567631361-lHeH) გავაზიარე — მსგავსი შეხვედრები ყოველთვის კარგ იმპულსს გაძლევს, რომ საკუთარ გუნდშიც გადახედო ფლოუს და დაალაგო ის დეტალები, რაც ყოველდღიურ რუტინაში ხშირად გეპარება.
+
 
 ## Model European Union Lisbon 2022: პორტუგალიის მინისტრის როლი Erasmus+-ის მოდელირებაზე
 
@@ -617,9 +675,38 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 
 - [Усі статті](https://ananiadevsurashvili.com/uk/blog/)
 - [Роль лідера-служителя в епоху штучного інтелекту](https://ananiadevsurashvili.com/uk/blog/servant-leader-in-the-age-of-ai/): Від Лео Германа Гессе до команд, які працюють із AI: як Scrum Master допомагає зберігати довіру, проходити через зміни й усувати системні перешкоди.
+- [Agile Meetup Tbilisi 2024: практичний досвід Scrum та Agile-команд Грузії](https://ananiadevsurashvili.com/uk/blog/agile-meetup-tbilisi-2024/): Підсумки Agile Meetup 2024 у Тбілісі (29 березня 2024), організованого Agile Mentor у просторі aPeople за участі команд TBC, Unijobs.ge, Space та aPeople напередодні AgileXchange Vol. 3.
 - [Successful R&I in Europe 2025 у Дюссельдорфі: висновки з європейської екосистеми досліджень і стартапів](https://ananiadevsurashvili.com/uk/blog/successful-ri-in-europe-2025-dusseldorf/): Два дні в Дюссельдорфі на 12-му брокерському заході Horizon Europe: пітчі Cluster 4 з цифрових та індустріальних технологій, двосторонні зустрічі й поєднання академічних грантів зі швидкістю стартапів.
 - [Crypto Expo Dubai 2023: від гранту до Web3-продуктів і першого грузинського підручника з блокчейну](https://ananiadevsurashvili.com/uk/blog/crypto-expo-dubai-2023-web3-academic-grant/): Участь у Crypto Expo Dubai 2023 за дослідницьким грантом Alte University: відсіювання Web3-хайпу, розмови з розробниками й перетворення індустріальних інсайтів на грузиномовний підручник.
 - [Model European Union Lisbon 2022: представляючи Португалію в симуляції ЄС за програмою Erasmus+](https://ananiadevsurashvili.com/uk/blog/model-european-union-lisbon-2022-erasmus/): Тиждень у Лісабоні на Erasmus+ Model European Union 2022: роль міністра Португалії в Раді ЄС, переговори щодо CBAM і міграційних правил та чому дипломатія схожа на Agile-лідерство.
+
+## Agile Meetup Tbilisi 2024: практичний досвід Scrum та Agile-команд Грузії
+
+- [Agile Meetup Tbilisi 2024: практичний досвід Scrum та Agile-команд Грузії](https://ananiadevsurashvili.com/uk/blog/agile-meetup-tbilisi-2024/)
+
+> Підсумки Agile Meetup 2024 у Тбілісі (29 березня 2024), організованого Agile Mentor у просторі aPeople за участі команд TBC, Unijobs.ge, Space та aPeople напередодні AgileXchange Vol. 3.
+
+29 березня 2024 року в Тбілісі, у будівлі **aPeople** (Adjarabet) на вулиці Чубінашвілі, 55, відбувся **Agile Meetup 2024**, організований спільнотою **Agile Mentor**. Зустріч об’єднала Scrum-майстрів, Agile-коучів і практиків продакт-делівері та стала живою передподією перед головним міжнародним Agile-самітом Грузії — [AgileXchange](https://agilexchange.org/) Vol. 3 (26 квітня 2024 року, готель The Biltmore Tbilisi).
+
+## Чому локальні Agile-мітапи справді корисні
+
+Прочитати гайд зі Scrum чи опис фреймворків можна будь-коли. Але найбільшу практичну цінність дає жива розмова з колегами з інших компаній — коли бачиш, що реально працює в локальному техсекторі, а де процеси починають гальмувати.
+
+На цьому мітапі своїм досвідом поділилися представники чотирьох організацій різного масштабу та динаміки:
+
+- **TBC** — масштабна Agile-трансформація та координація великої кількості команд;
+- **Space** — швидкі ітерації цифрового продукту та кросфункціональна взаємодія;
+- **aPeople** — інженерна культура делівері та гостинний майданчик події;
+- **Unijobs.ge** — більш компактна продуктова команда та прагматичні процеси.
+
+## Жива дискусія та Q&A
+
+Найцінніша частина таких зустрічей — це завжди відкрита сесія запитань і відповідей. Коли береш мікрофон і розбираєш конкретний робочий кейс — планування спринтів, залежності між командами, узгодження очікувань зі стейкхолдерами чи реальну роль Scrum-майстра — теорія з підручників одразу поступається практичним рішенням.
+
+Подібні зустрічі добре показують, як росте Agile-спільнота в Тбілісі: замість формального виконання церемоній практики відкрито діляться і вдалими підходами, і реальними блокерами.
+
+Короткий момент із вечора я тоді опублікував у [LinkedIn](https://www.linkedin.com/posts/anania-devsurashvili_agile-scrum-scrummaster-activity-7181716205567631361-lHeH). Такі живі обговорення завжди допомагають свіжим поглядом оцінити власний флоу та навести лад у деталях, які губляться в щоденній рутині.
+
 
 ## Model European Union Lisbon 2022: представляючи Португалію в симуляції ЄС за програмою Erasmus+
 
