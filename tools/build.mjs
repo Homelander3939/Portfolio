@@ -244,7 +244,7 @@ function page(p, project, body, blog, extra) {
           <a class="contact-profile" href="${escape(p.linkedIn)}" target="_blank" rel="noopener">${escape(p.labels.profileLink)} ${icon('upRight')}</a>
         </div>
       </div>
-      <div class="foot-bottom">© <span data-year>2026</span> ${escape(name)}<a href="${prefix}${localePath(lang)}privacy/">${escape(p.privacy.title)}</a><a href="#top">${escape(p.labels.backToTop)} ${icon('up')}</a></div>
+      <div class="foot-bottom"><span>© <span data-year>2026</span> ${escape(name)}</span><a href="${prefix}${localePath(lang)}privacy/">${escape(p.privacy.title)}</a><a href="#top">${escape(p.labels.backToTop)} ${icon('up')}</a></div>
     </div>
   </footer>
 </body>

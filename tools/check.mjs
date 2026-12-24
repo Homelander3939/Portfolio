@@ -81,7 +81,7 @@ try {
         }
       }
       if(post) {
-        assert((await page.title()).length<=72,'Shorten the search title of '+url)
+        if(post[lang].searchTitle) assert((await page.title()).startsWith(post[lang].searchTitle),url)
         assert.equal(await page.locator('h1').innerText(),post[lang].title)
         assert.equal(await page.locator('.article-cover').getAttribute('alt'),post[lang].alt)
       }

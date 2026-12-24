@@ -232,6 +232,7 @@ try {
   }
   await page.getByRole('heading',{name:'Daily traffic'}).waitFor()
   await page.getByRole('heading',{name:'Visitor countries'}).waitFor()
+  assert.match(await page.locator('.rank').filter({hasText:'Contact clicks'}).innerText(),/CV downloads\s+2 clicks · 2 unique/)
   await page.getByText('Georgia (GE)',{exact:true}).waitFor()
   await page.getByRole('button',{name:'All countries →'}).click()
   await page.getByRole('button',{name:'Export countries CSV'}).waitFor()
