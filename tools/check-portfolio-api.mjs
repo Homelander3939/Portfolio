@@ -2,16 +2,18 @@ import assert from 'node:assert/strict'
 import { execFile, spawn } from 'node:child_process'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { once } from 'node:events'
-import { mkdtemp, readFile, rm, symlink } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
+import { DatabaseSync } from 'node:sqlite'
 import { chromium } from 'playwright'
 import { base, email } from './content.mjs'
 import { languages, localePath, locales } from './locales.mjs'
 import { hashPassword } from './portfolio-auth.mjs'
+import { dailyBackup } from './portfolio-backup.mjs'
 
 const root = fileURLToPath(new URL('../',import.meta.url))
 const tempRoot = tmpdir()
@@ -60,6 +62,33 @@ try {
   assert.deepEqual(report.countries.map(({name,views,visitors})=>({name,views,visitors})),[
     {name:'GE',views:2,visitors:1},{name:'',views:1,visitors:1}
   ])
+  // Contact clicks: one per visitor and link within a few seconds, and only known links.
+  const click = {visitor:first,path:new URL(base).pathname,contact:'cv_download'}
+  await request('click',{body:click,expected:204})
+  await request('click',{body:click,expected:204})
+  await request('click',{body:{...click,visitor:randomUUID(),path:new URL('ka/privacy/',base).pathname},expected:204})
+  await request('click',{body:{...click,contact:'other'},expected:400})
+  assert.deepEqual((await request('analytics',{token})).clicks,[
+    {name:'cv_download',clicks:2,visitors:2},{name:'linkedin_click',clicks:0,visitors:0},{name:'email_click',clicks:0,visitors:0}
+  ])
+  await request('backup',{expected:401})
+  const saved = await request('backup',{token})
+  assert.equal(saved.views.length,3)
+  assert.equal(saved.clicks.length,2)
+  assert(!JSON.stringify(saved).includes('digest'))
+  const today = new Date().toISOString().slice(0,10)
+  const nightly = new DatabaseSync(join(fixture,'data','backups','portfolio-'+today+'.sqlite'),{readOnly:true})
+  assert.equal(nightly.prepare('SELECT count(*) AS n FROM views').get().n,0)
+  nightly.close()
+  const sample = join(fixture,'backup-sample'), source = new DatabaseSync(':memory:')
+  source.exec('CREATE TABLE views(n INTEGER)')
+  await mkdir(join(sample,'drafts'),{recursive:true})
+  await writeFile(join(sample,'drafts','one.json'),'{}')
+  for (let i=1; i<=16; i++) await dailyBackup(source,sample,new Date(Date.UTC(2026,0,i)))
+  source.close()
+  const kept = await readdir(join(sample,'backups'))
+  assert.equal(kept.length,28)
+  assert(kept.includes('portfolio-2026-01-16.sqlite') && kept.includes('drafts-2026-01-03') && !kept.includes('drafts-2026-01-02'))
   const traffic = await request('keys',{token,body:{label:'Analytics test',scope:'analytics:read',days:1},expected:201})
   const draft = await request('keys',{token,body:{label:'Draft test',scope:'blog:draft',days:1},expected:201})
   await request('analytics',{token:traffic.token})
@@ -79,6 +108,13 @@ try {
   const invalid=structuredClone(copy)
   invalid.en.projects[0].url='javascript:alert(1)'
   await request('copy',{token,body:{copy:invalid,expected:copy,confirmed:true},expected:400})
+  // A lock held by a running process blocks publishing. One left by a stopped process does not.
+  const lockFile = join(fixture,'data','publish.lock')
+  await writeFile(lockFile,String(process.pid))
+  await request('copy',{token,body:{copy:edited,expected:copy,confirmed:true},expected:400})
+  const stopped = spawn(process.execPath,['-e',''])
+  await once(stopped,'exit')
+  await writeFile(lockFile,String(stopped.pid))
   const update = await request('copy',{token,body:{copy:edited,expected:copy,confirmed:true}})
   assert.equal(update.status,'pushed')
   assert.equal((await request('copy',{token})).en.contactHeading,edited.en.contactHeading)

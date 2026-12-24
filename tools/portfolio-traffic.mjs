@@ -5,8 +5,12 @@ const view = z.object({
   visitor:z.string().uuid(),path:z.string().max(250),
   referrer:z.string().max(253).regex(/^[a-z0-9.-]*$/i).default('')
 }).strict()
+export const contacts = ['cv_download','linkedin_click','email_click']
+const click = z.object({
+  visitor:z.string().uuid(),path:z.string().max(250),contact:z.enum(contacts)
+}).strict()
 const isoDay = value=>value.toISOString().slice(0,10)
-const viewPath = /^\/(?:(?:ka|uk)\/)?(?:(?:blog|work)\/(?:[a-z0-9-]+\/)?)?$/
+const viewPath = /^\/(?:(?:ka|uk)\/)?(?:privacy\/|(?:blog|work)\/(?:[a-z0-9-]+\/)?)?$/
 
 export function traffic(db,salt,site) {
   db.exec(`CREATE TABLE IF NOT EXISTS views (
@@ -18,17 +22,37 @@ export function traffic(db,salt,site) {
   if (!db.prepare('PRAGMA table_info(views)').all().some(c=>c.name==='browser')) {
     db.exec("ALTER TABLE views ADD COLUMN browser TEXT NOT NULL DEFAULT 'Unknown'")
   }
+  db.exec(`CREATE TABLE IF NOT EXISTS clicks (
+    occurred INTEGER NOT NULL, visitor TEXT NOT NULL, path TEXT NOT NULL, contact TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS clicks_time ON clicks(occurred);`)
+  const addClick = db.prepare('INSERT INTO clicks(occurred,visitor,path,contact) VALUES (?,?,?,?)')
+  const latestClick = db.prepare('SELECT 1 FROM clicks WHERE visitor=? AND contact=? AND occurred>=? LIMIT 1')
   const add = db.prepare('INSERT INTO views(occurred,visitor,path,referrer,device,country,browser) VALUES (?,?,?,?,?,?,?)')
   const latest = db.prepare('SELECT 1 FROM views WHERE visitor=? AND path=? AND occurred>=? LIMIT 1')
   const parsed = new URL(site)
+  const automated = agent => !agent || /bot|spider|crawler|headless|curl|preview|lighthouse/i.test(agent)
+  function pagePath(path) {
+    if (!path.startsWith(parsed.pathname)) throw Error('Unknown portfolio page.')
+    const suffix = '/'+path.slice(parsed.pathname.length).replace(/index\.html$/,'')
+    return viewPath.test(suffix) ? suffix : null
+  }
+  const visitorKey = id => createHmac('sha256',salt).update(id).digest('hex')
   return {
+    collectClick(data,agent) {
+      const item = click.parse(data)
+      const suffix = pagePath(item.path)
+      if (automated(agent) || !suffix) return
+      const visitor = visitorKey(item.visitor)
+      const now = Math.floor(Date.now()/1000)
+      if (latestClick.get(visitor,item.contact,now-6)) return
+      addClick.run(now,visitor,suffix,item.contact)
+    },
     collect(data,agent,countryHeader='') {
       const item = view.parse(data)
-      if (/bot|spider|crawler|headless|curl|preview|lighthouse/i.test(agent) || !agent) return
-      if (!item.path.startsWith(parsed.pathname)) throw Error('Unknown portfolio page.')
-      const suffix = '/'+item.path.slice(parsed.pathname.length).replace(/index\.html$/,'')
-      if (!viewPath.test(suffix)) return
-      const visitor = createHmac('sha256',salt).update(item.visitor).digest('hex')
+      const suffix = pagePath(item.path)
+      if (automated(agent) || !suffix) return
+      const visitor = visitorKey(item.visitor)
       const now = Math.floor(Date.now()/1000)
       if (latest.get(visitor,suffix,now-6)) return
       const device = /tablet|ipad/i.test(agent)?'Tablet':/mobi|iphone|android/i.test(agent)?'Mobile':'Desktop'
@@ -65,10 +89,13 @@ export function traffic(db,salt,site) {
         return db.prepare(`SELECT ${column} AS name,${counters} FROM views ${condition}
           ${filter} GROUP BY ${column} ORDER BY views DESC,name LIMIT ${limit}`).all(from,to)
       }
+      const clicked = new Map(db.prepare(`SELECT contact AS name,count(*) AS clicks,count(DISTINCT visitor) AS visitors
+        FROM clicks ${condition} GROUP BY contact`).all(from,to).map(row=>[row.name,row]))
       const previous = db.prepare(`SELECT ${counters} FROM views ${condition}`).get(from-(to-from),from)
       const firstView = db.prepare("SELECT date(min(occurred),'unixepoch') AS date FROM views").get().date
       const hours = breakdown("strftime('%H',occurred,'unixepoch')",'',24)
       return {from:start,to:end,timezone:'UTC',...total,days,previous,firstView,
+        clicks:contacts.map(name=>clicked.get(name)||{name,clicks:0,visitors:0}),
         hours:Array.from({length:24},(_,i)=>{
           const name = String(i).padStart(2,'0')
           return hours.find(row=>row.name===name)||{name,views:0,visitors:0}
@@ -80,7 +107,9 @@ export function traffic(db,salt,site) {
           "AND (path LIKE '/blog/_%/' OR path LIKE '/__/blog/_%/')",1000)}
     },
     retain() {
-      db.prepare('DELETE FROM views WHERE occurred<?').run(Math.floor(Date.now()/1000)-366*86400)
+      const oldest = Math.floor(Date.now()/1000)-366*86400
+      db.prepare('DELETE FROM views WHERE occurred<?').run(oldest)
+      db.prepare('DELETE FROM clicks WHERE occurred<?').run(oldest)
     }
   }
 }

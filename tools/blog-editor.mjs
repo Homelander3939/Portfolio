@@ -148,6 +148,13 @@ export async function drafts(live=[]) {
   })).sort((a,b)=>b.saved.localeCompare(a.saved))
 }
 
+// Complete private drafts, uploaded covers included, for the owner's backup.
+export async function draftRecords() {
+  await mkdir(draftDir,{recursive:true})
+  const names = (await readdir(draftDir)).filter(name=>name.endsWith('.json'))
+  return (await Promise.all(names.map(name=>readDraftRecord(basename(name,'.json'))))).filter(Boolean)
+}
+
 export async function deleteDraft(slug, revision) {
   const draft = await readDraftRecord(slug)
   if (!draft) return {status:'already-deleted'}
@@ -350,20 +357,50 @@ export async function draftImage(slug) {
   return Buffer.from(draft.coverData,'base64')
 }
 
+// A publish takes well under this long, and each step has its own timeout.
+const abandonedAfter = 15*60_000
+async function abandoned(lockPath) {
+  try {
+    const [text,{mtimeMs}] = await Promise.all([readFile(lockPath,'utf8'),stat(lockPath)])
+    if (Date.now()-mtimeMs>abandonedAfter) return true
+    const pid = Number(text)
+    if (!Number.isInteger(pid) || pid<=0) return false
+    // A lock with this process's own number was left by an earlier process.
+    if (pid===process.pid) return !publishing
+    try { process.kill(pid,0) } catch (error) { return error.code==='ESRCH' }
+    return false
+  } catch (error) {
+    if (error.code==='ENOENT') return true
+    throw error
+  }
+}
+let publishing = false
+export async function takeLock(lockPath) {
+  for (const retry of [true,false]) {
+    try {
+      const lock = await open(lockPath,'wx')
+      publishing = true
+      await lock.writeFile(String(process.pid))
+      return lock
+    } catch (error) {
+      if (error.code!=='EEXIST') throw error
+      if (!retry || !await abandoned(lockPath)) throw Error('A publish is already running. Check the editor before retrying.')
+      await rm(lockPath,{force:true})
+    }
+  }
+}
+
 async function withPublish(repo,action) {
   await mkdir(dataDir,{recursive:true})
   const lockPath = join(dataDir,'publish.lock')
-  let lock
-  try { lock = await open(lockPath,'wx') }
-  catch (error) {
-    if (error.code==='EEXIST') throw Error('A publish is already running. Check the editor before retrying.')
-    throw error
-  }
+  const lock = await takeLock(lockPath)
   let workspace
   let worktree
   let checkedOut = false
   try {
     await refreshMain(repo)
+    // Forget checkouts whose temporary folders are gone after an interrupted publish.
+    await git(repo,'worktree','prune')
     workspace = await mkdtemp(join(tmpdir(),'portfolio-publish-'))
     worktree = join(workspace,'checkout')
     await git(repo,'worktree','add','--detach',worktree,remote+'/'+branch)
@@ -392,6 +429,7 @@ async function withPublish(repo,action) {
       }
       if (workspace) await rmdir(workspace)
     } finally {
+      publishing = false
       await lock.close()
       await rm(lockPath,{force:true})
     }
@@ -458,7 +496,7 @@ export async function publishCopy({copy,expected}, repo=root) {
     if (text(value)===text(current)) return {status:'already-published'}
     if (text(previous)!==text(current)) throw Error('Someone updated the site text. Reload and review their changes.')
     await writeFile(join(worktree,'site-copy.json'),text(value))
-    const stage = ['site-copy.json','index.html','work','ka','uk','blog','llms.txt','llms-full.txt']
+    const stage = ['site-copy.json','index.html','work','privacy','ka','uk','blog','llms.txt','llms-full.txt']
     return {status:'pushed',commit:await push(stage,'Update portfolio site copy')}
   })
 }

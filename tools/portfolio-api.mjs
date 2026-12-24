@@ -6,7 +6,8 @@ import { z } from 'zod'
 import { base, email } from './content.mjs'
 import { blogOrderSchema, languages, renderMarkdown, slugField } from './blog-content.mjs'
 import { localePath } from './locales.mjs'
-import { articleSummary, dataDir, deleteDraft, deletePublishedArticle, DraftError, draftImage, draftMedia, drafts, getDraft, imageChoices, mediaLimit, previewDraft, publishBlogOrder, publishCopy, publishDraft, publishedBlogOrder, publishedCopy, publishedPosts, root, saveArticleMedia, saveDraft, urlsFor } from './blog-editor.mjs'
+import { articleSummary, dataDir, deleteDraft, deletePublishedArticle, DraftError, draftImage, draftMedia, draftRecords, drafts, getDraft, imageChoices, mediaLimit, previewDraft, publishBlogOrder, publishCopy, publishDraft, publishedBlogOrder, publishedCopy, publishedPosts, root, saveArticleMedia, saveDraft, urlsFor } from './blog-editor.mjs'
+import { backupData, dailyBackup } from './portfolio-backup.mjs'
 import { digest, newToken, verifyPassword } from './portfolio-auth.mjs'
 import { traffic } from './portfolio-traffic.mjs'
 
@@ -56,6 +57,9 @@ const purge = ()=>{
 }
 purge()
 setInterval(purge,60_000).unref()
+const backup = ()=>dailyBackup(db,dataDir).catch(error=>console.error('Backup failed',error.code||error.message))
+await backup()
+setInterval(backup,3_600_000).unref()
 
 function limit(bucket,key,minutes,max) {
   let count = bucket.get(key)
@@ -86,7 +90,8 @@ const server = createServer(async(req,res)=>{
   const route = url.pathname
   const method = req.method
   const origin = req.headers.origin
-  // nginx overwrites X-Real-IP. This service binds only to loopback.
+  // nginx sets X-Real-IP to the visitor's address and trusts Cloudflare's header only from Cloudflare.
+  // This service binds only to loopback.
   const client = String(req.headers['x-real-ip']||'loopback').slice(0,64)
   res.setHeader('Vary','Origin')
   res.setHeader('Cache-Control','no-store')
@@ -111,9 +116,15 @@ const server = createServer(async(req,res)=>{
       metrics.collect(await unpack(req,2500),String(req.headers['user-agent']||''),req.headers['cf-ipcountry'])
       return send(204)
     }
+    if (method==='POST' && route==='/click') {
+      if (!origin) return send(403,{error:'An allowed portfolio origin is required.'})
+      if (!limit(hits,client,1,90)) return send(429,{error:'Try again shortly.'})
+      metrics.collectClick(await unpack(req,2500),String(req.headers['user-agent']||''))
+      return send(204)
+    }
     if (method==='POST' && route==='/login') {
       if (!origin) return send(403,{error:'Open the portfolio admin page to sign in.'})
-      if (checkingPassword || !limit(attempts,client,15,8) || !limit(attempts,'total',15,60)) {
+      if (checkingPassword || !limit(attempts,client,15,8) || !limit(attempts,'total',15,300)) {
         return send(429,{error:'Too many attempts. Try again later.'})
       }
       const input = accounts.parse(await unpack(req,2048))
@@ -141,6 +152,7 @@ const server = createServer(async(req,res)=>{
     if (route==='/analytics' && method==='GET' && (owner||entry.scope==='analytics:read')) {
       return send(200,metrics.report(url.searchParams))
     }
+    if (route==='/backup' && method==='GET' && owner) return send(200,await backupData(db,await draftRecords()))
     if (route==='/keys' && owner) {
       if (method==='GET') return send(200,db.prepare("SELECT id,label,scope,created,expires FROM access WHERE scope!='session' ORDER BY created DESC").all())
       if (method==='POST') {

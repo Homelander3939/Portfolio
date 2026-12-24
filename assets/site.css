@@ -278,7 +278,7 @@ footer{background:#101012;border-top:1px solid var(--line)}
 .email{display:inline-flex;align-items:center;gap:.75em;padding-bottom:9px;border-bottom:1px solid #505053;font:550 clamp(18px,1.85vw,28px)/1.5 var(--display);letter-spacing:-.035em}
 .email .icon,.foot-bottom .icon{color:var(--orange)}
 .foot-bottom,.next{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #303033}
-.foot-bottom{font-size:14px;color:#adadb3;padding:24px 0}
+.foot-bottom{font-size:14px;color:#adadb3;padding:24px 0;gap:12px 24px;flex-wrap:wrap}
 .foot-bottom .icon{margin-left:8px}
 
 /* Case studies */
@@ -292,7 +292,10 @@ footer{background:#101012;border-top:1px solid var(--line)}
 .kicker{font:14px/1.5 var(--mono);color:var(--orange)}
 .story section{display:grid;grid-template-columns:1fr 1.9fr;align-items:start;padding-block:40px;border-top:1px solid var(--line)}
 .story h2{font-size:clamp(24px,2.05vw,30px)}
-.story p{font-size:clamp(17px,1.4vw,21px);max-width:60ch;line-height:1.7;color:#cdcdcf}
+.story :is(p,li){font-size:clamp(17px,1.4vw,21px);max-width:60ch;line-height:1.7;color:#cdcdcf}
+.story ul{padding-inline-start:1.2em}
+.story li+li{margin-top:.55em}
+.story li::marker{color:var(--orange)}
 .next{padding-block:40px;font-size:16px}
 .next strong{font:600 24px var(--display)}
 .next .icon{color:var(--orange);margin-left:8px}
@@ -572,7 +575,7 @@ html.js[data-theme="light"] nav.open{background:var(--panel);border-color:var(--
 [data-theme="light"] .hero::before{opacity:.055}
 [data-theme="light"] .hero::after{background:radial-gradient(ellipse 48% 78% at 77% 53%,#df744e24,transparent 89%)}
 [data-theme="light"] :is(nav a,.identity span+span,.social,.coordinates,.local,.project-info span,.project-info a,
-  .preview-links a,.position .role,.position .date,.foot-bottom,.story p,.post-meta,
+  .preview-links a,.position .role,.position .date,.foot-bottom,.story p,.story li,.post-meta,
   .article-copy p,.article-copy li,.walkthrough figcaption,.contact-profile){color:var(--gray)}
 [data-theme="light"] :is(.status,.identity,nav a:hover,nav a[aria-current]){color:var(--paper)}
 [data-theme="light"] nav a[aria-current]{font-weight:650}

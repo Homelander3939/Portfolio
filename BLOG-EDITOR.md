@@ -8,6 +8,23 @@ Country reports use the country code supplied by Cloudflare when available. Visi
 
 The traffic report counts browser page views and first-party browser IDs by UTC date, along with paths, article views, page languages, referral domains, browser families and devices. It respects Do Not Track and Global Privacy Control. Counts start when collection is enabled and depend on browser storage and JavaScript. The database stores derived identifiers for up to 366 days. Unique visitor counts across dates can’t be added together to calculate period uniques.
 
+**Contact clicks** counts clicks on the CV, LinkedIn and email links with the same browser IDs. Google Analytics receives the same clicks as `cv_download`, `linkedin_click` and `email_click`.
+
+## Backups
+
+The admin API saves the visitor database and private drafts to `backups` in its data folder once a day and keeps the last 14 days. Unpublished inline uploads aren't included. **Analytics > Download backup** saves the statistics and drafts to your computer, which protects them if the server is lost. Keep that file private.
+
+## Updating the server
+
+The public site updates by itself. The admin API, nginx and the publishing script change only when you run these on the server:
+
+```sh
+sudo -u portfolio-admin git -C /var/lib/portfolio-admin/repo pull --ff-only
+sudo bash /var/lib/portfolio-admin/repo/ops/update-server.sh
+```
+
+The script keeps the files it replaces in `/var/backups/portfolio-server` and restores them when nginx or the API fails its check.
+
 ## Hosted workspace
 
 **Dashboard** combines traffic with the latest published stories and unpublished drafts. **Analytics** includes the full date range, hourly detail for a single UTC day, a downloadable daily CSV and article counts across all languages. Views from the same browser on the same page within six seconds count once.
@@ -53,4 +70,4 @@ Each publish updates the latest three posts shown on each homepage, the blog ind
 
 The production host is [ananiadevsurashvili.com](https://ananiadevsurashvili.com/). The [GitHub Pages preview](https://homelander3939.github.io/Portfolio/) uses production canonical URLs and is tagged `noindex`. Its admin URL opens the production editor. Use `https://ananiadevsurashvili.com/portfolio-api/` for new integrations. The original API address remains available for existing agents.
 
-Oracle’s `portfolio-site-sync.timer` checks `main` and atomically switches to the newest verified public snapshot. The deployed commit is available at [portfolio-revision.txt](https://ananiadevsurashvili.com/portfolio-revision.txt). Cloudflare serves the edge certificate for the apex and `www` and uses Full (strict) TLS to validate Oracle’s Let’s Encrypt certificate. The production [sitemap](https://ananiadevsurashvili.com/sitemap.xml) includes English, Georgian and Ukrainian alternates. The [crawler policy](https://ananiadevsurashvili.com/robots.txt) makes public pages available to search and AI crawlers. The [LLM index](https://ananiadevsurashvili.com/llms.txt) points to canonical pages and the expanded multilingual text.
+Oracle’s `portfolio-site-sync.timer` checks `main` and atomically switches to the newest verified public snapshot. Articles and site copy go live at once. When code changed, the timer waits until the Test workflow passes for that commit and keeps the current version if it fails. If GitHub gives no result for an hour, it publishes without one. The deployed commit is available at [portfolio-revision.txt](https://ananiadevsurashvili.com/portfolio-revision.txt). Cloudflare serves the edge certificate for the apex and `www` and uses Full (strict) TLS to validate Oracle’s Let’s Encrypt certificate. The production [sitemap](https://ananiadevsurashvili.com/sitemap.xml) includes English, Georgian and Ukrainian alternates. The [crawler policy](https://ananiadevsurashvili.com/robots.txt) makes public pages available to search and AI crawlers. The [LLM index](https://ananiadevsurashvili.com/llms.txt) points to canonical pages and the expanded multilingual text.

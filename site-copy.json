@@ -134,7 +134,13 @@
         "problem": "One story can have a finished English article, an incomplete translation and a social post still waiting to go out. A single “published” status hides that distinction.",
         "action": "I defined separate checks for research, drafting, translation and distribution. I set rules for when an AI agent should pause for review and when it can continue to the next step.",
         "outcome": "TechNewsList publishes in five languages. I can check which edition or translation needs attention and review reader traffic separately from automated visits.",
-        "alt": "TechNewsList technology news homepage"
+        "alt": "TechNewsList technology news homepage",
+        "highlights": [
+          "Seven sections cover AI, crypto, fintech, hardware, software, robotics and gaming.",
+          "Every article comes with a short summary and key points, so readers can decide whether to go deeper.",
+          "Readers can search the site, follow trending stories or subscribe to the daily email.",
+          "RSS, Atom and JSON feeds and a plain-text copy of each article let other apps and AI tools read the news."
+        ]
       },
       {
         "slug": "smartbookly",
@@ -150,7 +156,12 @@
         "problem": "A booking creates more work than a calendar entry. Someone has to find the client record, assign the next task and check whether it happened.",
         "action": "I built SmartBookly around the appointment. I connected bookings, customer records, tasks and team chat, then added an assistant that can find a record or create a task from a request.",
         "outcome": "A team can take an online booking, schedule a follow-up and review activity in the same workspace. The assistant is available in chat, by phone and through Telegram.",
-        "alt": "SmartBookly monthly calendar with sample bookings"
+        "alt": "SmartBookly monthly calendar with sample bookings",
+        "highlights": [
+          "One workspace brings together the calendar, client records, tasks, email campaigns, analytics and team chat.",
+          "A business can place its booking form on its own website.",
+          "Eight modules cover work that small teams often spread across five or more separate tools."
+        ]
       },
       {
         "slug": "devsolabs",
@@ -166,7 +177,13 @@
         "problem": "A founder may know what their customers need without knowing what to ask a development team for. A single price gives them little help deciding which features can wait.",
         "action": "I created Devso Labs so visitors can start with a business problem, choose a type of product and try different combinations of features. I included an AI advisor for people who need help defining the first version.",
         "outcome": "Visitors can see how features and timing change the estimate. They can bring that shortlist to the first conversation and discuss the trade-offs with a developer.",
-        "alt": "Devso Labs project planning website"
+        "alt": "Devso Labs project planning website",
+        "highlights": [
+          "The estimator starts from seven project types, from a landing page to an AI product.",
+          "Visitors add features such as payments, bookings or an AI assistant and see the hours change.",
+          "Design level, expected scale and delivery speed adjust the price range, and the estimate can be saved as a PDF.",
+          "After-launch options show what three months of support or a year-long partnership would add."
+        ]
       },
       {
         "slug": "hrhubly",
@@ -182,7 +199,13 @@
         "problem": "Recruiters need to know which candidates have taken a test, how they scored and who needs a follow-up. Separate forms and spreadsheets make that difficult to see.",
         "action": "I built a test editor for timed assessments with text, images and multiple-choice questions. I connected test assignments and results to the candidate pipeline.",
         "outcome": "Recruiters can assign assessments in bulk, compare scores and export reports for hiring managers. The hiring team makes the final decision.",
-        "alt": "HRHubly recruitment platform homepage"
+        "alt": "HRHubly recruitment platform homepage",
+        "highlights": [
+          "One board follows candidates through six hiring stages and can hold any number of open roles.",
+          "Timed tests can mix text, images and multiple-choice questions.",
+          "Automated scoring puts results next to each application, so candidates can be compared side by side.",
+          "Reports can be exported and shared with hiring managers."
+        ]
       },
       {
         "slug": "sportsbriefly",
@@ -198,7 +221,13 @@
         "problem": "A match result has a short shelf life. A delayed video or social post can hold up an otherwise complete edition if every format shares the same deadline and status.",
         "action": "I designed the daily workflow around separate article, social and video steps. Each has its own checks, so I can tell what was drafted, what was sent and what actually went live.",
         "outcome": "Readers can scan scores, fixtures and the day’s main stories in a short briefing. I can investigate an incomplete video or post without resending the whole edition.",
-        "alt": "SportsBriefly scoreboard and fixtures"
+        "alt": "SportsBriefly scoreboard and fixtures",
+        "highlights": [
+          "Eleven sections cover football, basketball, tennis, MMA, motorsports, boxing, esports and more.",
+          "Live scores, results and upcoming events sit next to the day’s stories.",
+          "Subscribers can choose their favorite sports for the daily email.",
+          "Every article comes with a short summary, key points and a plain-text copy for AI tools."
+        ]
       },
       {
         "slug": "front-line",
@@ -214,7 +243,13 @@
         "problem": "A strategy campaign asks players to track a map, manage resources and make decisions over many sessions. The challenge was to fit all of that into a browser on different devices.",
         "action": "I worked on the link between the map, headquarters, treasury and commander progression. The game adjusts visual effects to the device and saves each commander’s progress.",
         "outcome": "Players can open a link, start a fictional campaign on a real map and return to their saved decisions in another session. The leaderboard gives them a way to compare progress.",
-        "alt": "Front Line browser strategy game"
+        "alt": "Front Line browser strategy game",
+        "highlights": [
+          "The scenarios are fictional and take place on the real geography of Ukraine.",
+          "Players defend towns against drone, infantry and armored assaults, then push the line back.",
+          "Forces include drones, artillery and infantry.",
+          "There is nothing to install: the game runs in the browser on a computer or a phone."
+        ]
       }
     ],
     "summaryNote": "I’ve helped a team of interns deliver two internal platforms. I also build business software and automate publishing workflows.",
@@ -333,7 +368,8 @@
       "copied": "Copied",
       "selected": "Email selected",
       "social": "LinkedIn",
-      "additionalCertifications": "Additional & AI / Tooling Certifications"
+      "additionalCertifications": "Additional & AI / Tooling Certifications",
+      "highlights": "What it includes"
     },
     "additionalCredentials": [
       {
@@ -358,7 +394,38 @@
       "linkLabel": "View Udemy instructor profile",
       "url": "https://www.udemy.com/user/anania-devsurashvili/"
     },
-    "academicTitle": "Associate Professor at Alte University"
+    "academicTitle": "Associate Professor at Alte University",
+    "privacy": {
+      "title": "Privacy",
+      "description": "What this website records about visits, why, how long it is kept and how to opt out.",
+      "updated": "Last updated: December 24, 2026",
+      "sections": [
+        {
+          "title": "Who runs this site",
+          "text": "Anania Devsurashvili runs this portfolio from Tbilisi, Georgia. For any question about your data, use the email address at the bottom of this page."
+        },
+        {
+          "title": "Visitor statistics on my server",
+          "text": "Each page view is recorded with the page, time, referring site, country, browser family and device type. A random ID in your browser’s storage shows whether views come from the same browser. The ID is replaced after 90 days, my server keeps only a coded version of it, and records are deleted after 366 days. The statistics do not include your name or IP address. Clicks on the CV, LinkedIn and email links are counted the same way."
+        },
+        {
+          "title": "Google Analytics",
+          "text": "Google Analytics also measures visits and those clicks. Visitors in the European Economic Area, the United Kingdom and Switzerland are asked first and can change their answer with the cookie settings button at the bottom of the page. Google handles this data under its own privacy policy."
+        },
+        {
+          "title": "Hosting and embedded videos",
+          "text": "Cloudflare delivers and protects this site and processes technical data, including IP addresses, to do so. Some articles include videos from YouTube or Vimeo, which may collect data when the video loads."
+        },
+        {
+          "title": "How to opt out",
+          "text": "Turn on Global Privacy Control or Do Not Track in your browser, and neither my server nor Google Analytics counts your visit. You can also delete this site’s data in your browser settings."
+        },
+        {
+          "title": "Your rights",
+          "text": "You can ask what is stored about your visits or ask me to delete it. The statistics hold no names, so I may need the random ID from your browser to find your records."
+        }
+      ]
+    }
   },
   "ka": {
     "intro": "ალტე უნივერსიტეტის ასოცირებული პროფესორი ვარ. IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში.",
@@ -495,7 +562,13 @@
         "problem": "ერთი სტატიის ინგლისური ვერსია შეიძლება უკვე მზად იყოს, თარგმანი კი ჯერ დაუმთავრებელი. სოციალური ქსელის პოსტიც შეიძლება თავის რიგს ელოდებოდეს. ერთი სტატუსით ამ ყველაფერს ვერ დაინახავ.",
         "action": "კვლევის, ტექსტის მომზადების, თარგმნისა და გავრცელების ეტაპებისთვის ცალ-ცალკე განვსაზღვრე შემოწმების წესები. გავწერე, როდის უნდა დაელოდოს AI აგენტი ადამიანის შეფასებას და როდის შეუძლია მუშაობის გაგრძელება.",
         "outcome": "TechNewsList ხუთ ენაზე ქვეყნდება. ვხედავ, რომელ გამოშვებას ან თარგმანს სჭირდება გადამოწმება. მკითხველების ვიზიტებს ბოტების აქტივობისგან ცალკე ვაანალიზებ.",
-        "alt": "TechNewsList-ის ტექნოლოგიური სიახლეების გვერდი"
+        "alt": "TechNewsList-ის ტექნოლოგიური სიახლეების გვერდი",
+        "highlights": [
+          "შვიდი განყოფილება მოიცავს ხელოვნურ ინტელექტს, კრიპტოს, ფინტექს, აპარატურას, პროგრამულ უზრუნველყოფას, რობოტიკასა და გეიმინგს.",
+          "ყველა სტატიას ახლავს მოკლე შეჯამება და მთავარი პუნქტები, რომ მკითხველმა მარტივად გადაწყვიტოს, გააგრძელოს თუ არა კითხვა.",
+          "მკითხველს შეუძლია საიტზე ძებნა, პოპულარული ამბების ნახვა და ყოველდღიური წერილის გამოწერა.",
+          "RSS, Atom და JSON არხები და თითოეული სტატიის ტექსტური ასლი სხვა აპებსა და AI ინსტრუმენტებს სიახლეების წაკითხვის საშუალებას აძლევს."
+        ]
       },
       {
         "slug": "smartbookly",
@@ -511,7 +584,12 @@
         "problem": "ჯავშნის კალენდარში დამატების შემდეგ თანამშრომელმა კლიენტის მონაცემები უნდა მოძებნოს, შემდეგი დავალება გადაანაწილოს და მის შესრულებას ადევნოს თვალი.",
         "action": "SmartBookly-ში ჯავშანს დავუკავშირე კლიენტის მონაცემები, დავალებები და გუნდის ჩატი. შემდეგ დავამატე ასისტენტი, რომელიც მოთხოვნის მიხედვით პოულობს ჩანაწერს ან ქმნის დავალებას.",
         "outcome": "გუნდს ერთ სივრცეში შეუძლია ონლაინ ჯავშნის მიღება, მომდევნო ვიზიტის დაგეგმვა და აქტივობის ნახვა. ასისტენტთან დაკავშირება შესაძლებელია ჩატით, ტელეფონით და Telegram-ით.",
-        "alt": "SmartBookly-ის კალენდარი ჯავშნების მაგალითებით"
+        "alt": "SmartBookly-ის კალენდარი ჯავშნების მაგალითებით",
+        "highlights": [
+          "ერთ სამუშაო სივრცეშია კალენდარი, კლიენტების ჩანაწერები, დავალებები, ელფოსტის კამპანიები, ანალიტიკა და გუნდის ჩატი.",
+          "ბიზნესს შეუძლია ჯავშნის ფორმა საკუთარ საიტზე განათავსოს.",
+          "რვა მოდული აერთიანებს სამუშაოს, რომელსაც მცირე გუნდები ხშირად ხუთ ან მეტ ცალკეულ ინსტრუმენტში ანაწილებენ."
+        ]
       },
       {
         "slug": "devsolabs",
@@ -527,7 +605,13 @@
         "problem": "დამფუძნებელმა ხშირად იცის, რა სჭირდება მომხმარებელს, მაგრამ უჭირს ტექნიკური მოთხოვნების ჩამოყალიბება. მხოლოდ საბოლოო ფასით ვერ გადაწყვეტს, რომელი ფუნქცია შეიძლება მოგვიანებით დაემატოს.",
         "action": "Devso Labs-ში მომხმარებელს შეუძლია აღწეროს ამოცანა, აირჩიოს პროდუქტის ტიპი და სცადოს ფუნქციების სხვადასხვა კომბინაცია. დავამატე AI მრჩეველი, რომელიც პირველი ვერსიის დაგეგმვაში ეხმარება.",
         "outcome": "მომხმარებელი ხედავს, როგორ იცვლება სავარაუდო ფასი ფუნქციებისა და ვადების მიხედვით. პირველივე შეხვედრაზე შეუძლია დეველოპერთან კონკრეტული ვარიანტები განიხილოს.",
-        "alt": "Devso Labs-ის პროექტის დაგეგმვის გვერდი"
+        "alt": "Devso Labs-ის პროექტის დაგეგმვის გვერდი",
+        "highlights": [
+          "კალკულატორი შვიდი ტიპის პროექტით იწყება, სადესანტო გვერდიდან AI პროდუქტამდე.",
+          "ვიზიტორი ამატებს ფუნქციებს, მაგალითად გადახდებს, ჯავშნებს ან AI ასისტენტს, და ხედავს, როგორ იცვლება საათების რაოდენობა.",
+          "დიზაინის დონე, მოსალოდნელი მასშტაბი და შესრულების სისწრაფე ცვლის ფასის დიაპაზონს, შეფასება კი PDF ფაილად ინახება.",
+          "გაშვების შემდგომი ვარიანტები აჩვენებს, რას დაამატებს სამთვიანი მხარდაჭერა ან ერთწლიანი თანამშრომლობა."
+        ]
       },
       {
         "slug": "hrhubly",
@@ -543,7 +627,13 @@
         "problem": "რეკრუტერს უნდა შეეძლოს სწრაფად გაარკვიოს, ვინ გაიარა ტესტი, რა ქულა მიიღო და ვისთან არის საჭირო დაკავშირება. ცალკეულ ფორმებსა და ცხრილებში ამის მოძიება რთულია.",
         "action": "შევქმენი დროში შეზღუდული ტესტების რედაქტორი ტექსტური, სურათიანი და არჩევითპასუხიანი კითხვებისთვის. ტესტების გაგზავნა და შედეგები კანდიდატის პროფილს დავუკავშირე.",
         "outcome": "რეკრუტერებს შეუძლიათ ტესტების ერთდროულად გაგზავნა, ქულების შედარება და ანგარიშების ექსპორტი. საბოლოო გადაწყვეტილებას შერჩევის გუნდი იღებს.",
-        "alt": "HRHubly-ის მთავარი გვერდი"
+        "alt": "HRHubly-ის მთავარი გვერდი",
+        "highlights": [
+          "ერთი დაფა კანდიდატს დაქირავების ექვს ეტაპზე მიჰყვება და ნებისმიერი რაოდენობის ვაკანსიას იტევს.",
+          "დროში შეზღუდულ ტესტებში შეიძლება ტექსტის, სურათებისა და არჩევითი პასუხების შერწყმა.",
+          "ავტომატური შეფასება შედეგს თითოეული განაცხადის გვერდით აჩვენებს, რაც კანდიდატების შედარებას ამარტივებს.",
+          "ანგარიშების ექსპორტი და დამქირავებელ მენეჯერებთან გაზიარება შესაძლებელია."
+        ]
       },
       {
         "slug": "sportsbriefly",
@@ -559,7 +649,13 @@
         "problem": "მატჩის შედეგი სწრაფად ძველდება. თუ ყველა ფორმატს საერთო ვადა და სტატუსი აქვს, დაგვიანებულმა ვიდეომ ან პოსტმა შეიძლება მთელი გამოშვება შეაფერხოს.",
         "action": "სტატიების, სოციალური პოსტებისა და ვიდეოების მომზადება ერთმანეთისგან გავმიჯნე. თითოეულ ეტაპზე ცალკე ვამოწმებ, რა მომზადდა, რა გაიგზავნა და რა გამოქვეყნდა.",
         "outcome": "მკითხველი მოკლე მიმოხილვაში ნახულობს ანგარიშებს, განრიგსა და დღის მთავარ ამბებს. შემიძლია ცალკე შევამოწმო შეფერხებული ვიდეო ან პოსტი მთელი გამოშვების ხელახლა გაგზავნის გარეშე.",
-        "alt": "SportsBriefly-ის შედეგები და მატჩების განრიგი"
+        "alt": "SportsBriefly-ის შედეგები და მატჩების განრიგი",
+        "highlights": [
+          "თერთმეტი განყოფილება მოიცავს ფეხბურთს, კალათბურთს, ჩოგბურთს, MMA-ს, ავტოსპორტს, კრივს, კიბერსპორტსა და სხვა სახეობებს.",
+          "მიმდინარე ანგარიში, შედეგები და მომავალი მატჩები დღის ამბების გვერდითაა.",
+          "გამომწერს შეუძლია ყოველდღიური წერილისთვის საყვარელი სპორტის სახეობები აირჩიოს.",
+          "ყველა სტატიას ახლავს მოკლე შეჯამება, მთავარი პუნქტები და ტექსტური ასლი AI ინსტრუმენტებისთვის."
+        ]
       },
       {
         "slug": "front-line",
@@ -575,7 +671,13 @@
         "problem": "სტრატეგიულ თამაშში მოთამაშე რუკას აკვირდება, რესურსებს მართავს და თამაშს რამდენიმე სესიად აგრძელებს. ამოცანა იყო, ეს ყველაფერი სხვადასხვა მოწყობილობის ბრაუზერში მოგვექცია.",
         "action": "ვიმუშავე რუკის, შტაბის, ბიუჯეტისა და მეთაურის განვითარების სისტემების ერთმანეთთან დაკავშირებაზე. თამაში გრაფიკულ ეფექტებს მოწყობილობის შესაძლებლობებს არგებს და თითოეული მეთაურის პროგრესს ინახავს.",
         "outcome": "მოთამაშეს შეუძლია ბმულიდან გახსნას თამაში, რეალურ რუკაზე დაიწყოს გამოგონილი კამპანია და მოგვიანებით შენახული ადგილიდან გააგრძელოს. შედეგების შედარება რეიტინგის ცხრილშიც შეუძლია.",
-        "alt": "Front Line-ის სტრატეგიული თამაში ბრაუზერში"
+        "alt": "Front Line-ის სტრატეგიული თამაში ბრაუზერში",
+        "highlights": [
+          "სცენარები გამოგონილია და უკრაინის რეალურ გეოგრაფიაზე ვითარდება.",
+          "მოთამაშე ქალაქებს დრონების, ქვეითებისა და ჯავშანტექნიკის შეტევებისგან იცავს, შემდეგ კი ფრონტის ხაზს უკან სწევს.",
+          "მოთამაშის ძალებში შედის დრონები, არტილერია და ქვეითი ჯარი.",
+          "ინსტალაცია საჭირო არ არის: თამაში ბრაუზერში მუშაობს, კომპიუტერზეც და ტელეფონზეც."
+        ]
       }
     ],
     "summaryNote": "სტაჟიორების გუნდს ორი შიდა პლატფორმის შექმნაში დავეხმარე. ასევე ვქმნი ბიზნესპროგრამებს და ვმუშაობ საგამომცემლო პროცესების ავტომატიზაციაზე.",
@@ -694,7 +796,8 @@
       "copied": "დაკოპირდა",
       "selected": "მონიშნულია",
       "social": "LinkedIn",
-      "additionalCertifications": "დამატებითი და AI / ინსტრუმენტების სერტიფიკატები"
+      "additionalCertifications": "დამატებითი და AI / ინსტრუმენტების სერტიფიკატები",
+      "highlights": "რას მოიცავს"
     },
     "additionalCredentials": [
       {
@@ -719,7 +822,38 @@
       "linkLabel": "Udemy-ის ავტორის პროფილი",
       "url": "https://www.udemy.com/user/anania-devsurashvili/"
     },
-    "academicTitle": "ალტე უნივერსიტეტის ასოცირებული პროფესორი"
+    "academicTitle": "ალტე უნივერსიტეტის ასოცირებული პროფესორი",
+    "privacy": {
+      "title": "კონფიდენციალურობა",
+      "description": "რას ინახავს ეს საიტი ვიზიტების შესახებ, რატომ, რამდენ ხანს და როგორ შეგიძლიათ უარის თქმა.",
+      "updated": "ბოლო განახლება: 2026 წლის 24 დეკემბერი",
+      "sections": [
+        {
+          "title": "ვინ მართავს ამ საიტს",
+          "text": "ამ პორტფოლიოს თბილისიდან, საქართველოდან, ანანია დევსურაშვილი მართავს. თქვენს მონაცემებთან დაკავშირებული კითხვებისთვის გამოიყენეთ ამ გვერდის ბოლოს მითითებული ელფოსტა."
+        },
+        {
+          "title": "ვიზიტების სტატისტიკა ჩემს სერვერზე",
+          "text": "გვერდის ყოველი ნახვისას ინახება გვერდი, დრო, გადმომყვანი საიტი, ქვეყანა, ბრაუზერის სახეობა და მოწყობილობის ტიპი. თქვენს ბრაუზერში შენახული შემთხვევითი იდენტიფიკატორი აჩვენებს, ერთი და იმავე ბრაუზერიდან მოდის თუ არა ნახვები. ის 90 დღის შემდეგ იცვლება, ჩემი სერვერი მხოლოდ მის დაშიფრულ ვერსიას ინახავს, ჩანაწერები კი 366 დღის შემდეგ იშლება. სტატისტიკა არ შეიცავს თქვენს სახელს ან IP მისამართს. CV-ის, LinkedIn-ისა და ელფოსტის ბმულებზე დაჭერა იმავე წესით ითვლება."
+        },
+        {
+          "title": "Google Analytics",
+          "text": "ვიზიტებსა და ამ დაჭერებს Google Analytics-იც ითვლის. ევროპის ეკონომიკური ზონის, გაერთიანებული სამეფოსა და შვეიცარიის ვიზიტორებს ჯერ ნებართვას ვთხოვთ. პასუხის შეცვლა გვერდის ბოლოს, ქუქიების პარამეტრების ღილაკით შეგიძლიათ. Google ამ მონაცემებს საკუთარი კონფიდენციალურობის პოლიტიკით ამუშავებს."
+        },
+        {
+          "title": "ჰოსტინგი და ჩაშენებული ვიდეოები",
+          "text": "საიტის მიწოდებასა და დაცვას Cloudflare უზრუნველყოფს და ამისთვის ტექნიკურ მონაცემებს, მათ შორის IP მისამართებს, ამუშავებს. ზოგ სტატიაში YouTube-ის ან Vimeo-ს ვიდეოა, რომელმაც ჩატვირთვისას შეიძლება მონაცემები შეაგროვოს."
+        },
+        {
+          "title": "როგორ თქვათ უარი",
+          "text": "ჩართეთ ბრაუზერში Global Privacy Control ან Do Not Track და თქვენს ვიზიტს არც ჩემი სერვერი დაითვლის და არც Google Analytics. ასევე შეგიძლიათ ამ საიტის მონაცემები ბრაუზერის პარამეტრებიდან წაშალოთ."
+        },
+        {
+          "title": "თქვენი უფლებები",
+          "text": "შეგიძლიათ მკითხოთ, რა ინახება თქვენი ვიზიტების შესახებ, ან მთხოვოთ მისი წაშლა. სტატისტიკაში სახელები არ არის, ამიტომ თქვენი ჩანაწერების მოსაძებნად შეიძლება ბრაუზერში შენახული შემთხვევითი იდენტიფიკატორი დამჭირდეს."
+        }
+      ]
+    }
   },
   "uk": {
     "intro": "Я доцент університету Alte. Маю 8 років досвіду в ІТ, з них 6 років керую командами розробки й допомагаю їм розвиватися.",
@@ -856,7 +990,13 @@
         "problem": "Для однієї новини англійська стаття може бути готова, переклад ще редагують, а допис у соцмережі очікує публікації. Спільний статус приховує цю різницю.",
         "action": "Визначив окремі перевірки для пошуку джерел, написання, перекладу й поширення. Налаштував правила, за якими агент продовжує роботу або чекає на редактора.",
         "outcome": "TechNewsList публікує матеріали п’ятьма мовами. Можу бачити, які версії потребують уваги, й аналізувати читачів окремо від автоматизованих відвідувань.",
-        "alt": "Головна сторінка технологічних новин TechNewsList"
+        "alt": "Головна сторінка технологічних новин TechNewsList",
+        "highlights": [
+          "Сім розділів охоплюють AI, криптовалюти, фінтех, обладнання, програмне забезпечення, робототехніку та ігри.",
+          "Кожна стаття має короткий підсумок і ключові тези, тож читач може вирішити, чи читати далі.",
+          "Можна шукати на сайті, стежити за популярними матеріалами або підписатися на щоденний лист.",
+          "Стрічки RSS, Atom і JSON та текстова копія кожної статті дають змогу іншим застосункам і AI-інструментам читати новини."
+        ]
       },
       {
         "slug": "smartbookly",
@@ -872,7 +1012,12 @@
         "problem": "Після бронювання хтось має знайти картку клієнта, призначити наступну дію і перевірити, чи її виконали.",
         "action": "Поєднав бронювання, картки клієнтів, завдання й командний чат. Асистент може за запитом знайти запис або створити завдання.",
         "outcome": "Команда приймає онлайн-бронювання, призначає наступні дії й бачить історію в одному місці. Асистент доступний у чаті, телефоном і в Telegram.",
-        "alt": "Місячний календар SmartBookly із прикладами бронювань"
+        "alt": "Місячний календар SmartBookly із прикладами бронювань",
+        "highlights": [
+          "В одному робочому просторі зібрано календар, картки клієнтів, завдання, email-кампанії, аналітику та командний чат.",
+          "Бізнес може розмістити форму бронювання на власному сайті.",
+          "Вісім модулів охоплюють роботу, яку малі команди часто розподіляють між п’ятьма чи більше окремими інструментами."
+        ]
       },
       {
         "slug": "devsolabs",
@@ -888,7 +1033,13 @@
         "problem": "Засновник може знати потреби клієнтів, але ще не знати, що замовляти команді розробки. Одна цифра мало допомагає вирішити, які функції можуть зачекати.",
         "action": "У Devso Labs відвідувачі починають із бізнес-задачі, обирають тип продукту й перевіряють різні набори функцій. AI-порадник допомагає описати першу версію.",
         "outcome": "Можна побачити, як функції й терміни впливають на оцінку, і принести короткий список до першої розмови з розробником.",
-        "alt": "Сайт планування проєктів Devso Labs"
+        "alt": "Сайт планування проєктів Devso Labs",
+        "highlights": [
+          "Калькулятор починається з семи типів проєктів, від лендингу до AI-продукту.",
+          "Відвідувач додає функції, як-от платежі, бронювання чи AI-асистента, і бачить, як змінюється кількість годин.",
+          "Рівень дизайну, очікуваний масштаб і швидкість виконання змінюють діапазон ціни, а оцінку можна зберегти у PDF.",
+          "Варіанти після запуску показують, скільки додадуть три місяці підтримки або річна співпраця."
+        ]
       },
       {
         "slug": "hrhubly",
@@ -904,7 +1055,13 @@
         "problem": "Рекрутерам потрібно бачити, хто вже пройшов тест, як його склав і з ким необхідно зв’язатися. Розрізнені форми й таблиці ускладнюють це.",
         "action": "Створив редактор тестів з обмеженням часу, текстом, зображеннями й варіантами відповідей. Пов’язав призначення тестів і результати з етапами найму.",
         "outcome": "Рекрутери можуть групово призначати тести, порівнювати бали й експортувати звіти. Остаточне рішення приймає команда найму.",
-        "alt": "Головна сторінка рекрутингової платформи HRHubly"
+        "alt": "Головна сторінка рекрутингової платформи HRHubly",
+        "highlights": [
+          "Одна дошка веде кандидатів через шість етапів найму та вміщує будь-яку кількість вакансій.",
+          "Тести з обмеженням часу можуть поєднувати текст, зображення та питання з варіантами відповідей.",
+          "Автоматичне оцінювання показує результати поруч із кожною заявкою, тож кандидатів легко порівняти.",
+          "Звіти можна експортувати й передати менеджерам, які наймають."
+        ]
       },
       {
         "slug": "sportsbriefly",
@@ -920,7 +1077,13 @@
         "problem": "Результати матчів швидко втрачають актуальність. Якщо в усіх форматів спільні термін і статус, затримане відео може зупинити готовий випуск.",
         "action": "Розділив щоденний процес на статті, соцмережі й відео. Кожен етап має свої перевірки, тому видно, що підготували, що надіслали й що опублікували.",
         "outcome": "Читачі швидко переглядають рахунки, розклад і головні новини. Якщо допис або відео не вийшли, можна перевірити їх окремо від випуску.",
-        "alt": "Результати матчів і розклад у SportsBriefly"
+        "alt": "Результати матчів і розклад у SportsBriefly",
+        "highlights": [
+          "Одинадцять розділів охоплюють футбол, баскетбол, теніс, MMA, автоспорт, бокс, кіберспорт та інші види.",
+          "Рахунок наживо, результати й майбутні події розміщено поруч із новинами дня.",
+          "Підписники можуть вибрати улюблені види спорту для щоденного листа.",
+          "Кожна стаття має короткий підсумок, ключові тези й текстову копію для AI-інструментів."
+        ]
       },
       {
         "slug": "front-line",
@@ -936,7 +1099,13 @@
         "problem": "У стратегічній кампанії гравці стежать за картою, керують ресурсами й ухвалюють рішення протягом багатьох сеансів. Усе це мало працювати в браузерах на різних пристроях.",
         "action": "Працював над зв’язком між картою, штабом, скарбницею та розвитком командира. Гра підлаштовує графічні ефекти під пристрій і зберігає прогрес.",
         "outcome": "За посиланням можна почати вигадану кампанію на реальній карті й продовжити пізніше. Рейтинг допомагає порівняти прогрес.",
-        "alt": "Браузерна стратегія Front Line"
+        "alt": "Браузерна стратегія Front Line",
+        "highlights": [
+          "Сценарії вигадані й розгортаються на реальній географії України.",
+          "Гравці захищають міста від атак дронів, піхоти й бронетехніки, а потім відсувають лінію фронту.",
+          "Серед сил гравця є дрони, артилерія та піхота.",
+          "Нічого не потрібно встановлювати: гра працює у браузері на комп’ютері або телефоні."
+        ]
       }
     ],
     "summaryNote": "Допоміг команді стажерів створити дві внутрішні платформи. Також розробляю бізнес-застосунки й автоматизую публікації.",
@@ -1055,7 +1224,8 @@
       "copied": "Скопійовано",
       "selected": "Адресу вибрано",
       "social": "LinkedIn",
-      "additionalCertifications": "Додаткові сертифікації та сертифікації з AI й інструментів"
+      "additionalCertifications": "Додаткові сертифікації та сертифікації з AI й інструментів",
+      "highlights": "Що всередині"
     },
     "additionalCredentials": [
       {
@@ -1080,6 +1250,37 @@
       "linkLabel": "Переглянути профіль автора на Udemy",
       "url": "https://www.udemy.com/user/anania-devsurashvili/"
     },
-    "academicTitle": "Доцент університету Alte"
+    "academicTitle": "Доцент університету Alte",
+    "privacy": {
+      "title": "Конфіденційність",
+      "description": "Що цей сайт записує про відвідування, навіщо, як довго зберігає та як відмовитися.",
+      "updated": "Останнє оновлення: 24 грудня 2026 року",
+      "sections": [
+        {
+          "title": "Хто веде цей сайт",
+          "text": "Це портфоліо з Тбілісі, Грузія, веде Ананія Девсурашвілі. Якщо маєте запитання про свої дані, скористайтеся адресою електронної пошти внизу цієї сторінки."
+        },
+        {
+          "title": "Статистика відвідувань на моєму сервері",
+          "text": "Для кожного перегляду записуються сторінка, час, сайт, з якого ви перейшли, країна, тип браузера та пристрою. Випадковий ідентифікатор у сховищі вашого браузера показує, чи належать перегляди одному браузеру. Він замінюється через 90 днів, мій сервер зберігає лише його закодовану версію, а записи видаляються через 366 днів. Статистика не містить вашого імені чи IP-адреси. Натискання на посилання CV, LinkedIn та електронної пошти рахуються так само."
+        },
+        {
+          "title": "Google Analytics",
+          "text": "Відвідування й ці натискання також рахує Google Analytics. Відвідувачів із Європейської економічної зони, Великої Британії та Швейцарії спершу запитують про згоду. Змінити відповідь можна кнопкою налаштувань cookie внизу сторінки. Google обробляє ці дані за власною політикою конфіденційності."
+        },
+        {
+          "title": "Хостинг і вбудовані відео",
+          "text": "Cloudflare доставляє та захищає цей сайт і для цього обробляє технічні дані, зокрема IP-адреси. Деякі статті містять відео з YouTube або Vimeo, які можуть збирати дані під час завантаження відео."
+        },
+        {
+          "title": "Як відмовитися",
+          "text": "Увімкніть у браузері Global Privacy Control або Do Not Track, і ні мій сервер, ні Google Analytics не рахуватимуть ваше відвідування. Ви також можете видалити дані цього сайту в налаштуваннях браузера."
+        },
+        {
+          "title": "Ваші права",
+          "text": "Ви можете запитати, що зберігається про ваші відвідування, або попросити це видалити. Статистика не містить імен, тому для пошуку ваших записів може знадобитися випадковий ідентифікатор із вашого браузера."
+        }
+      ]
+    }
   }
 }

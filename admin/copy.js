@@ -1,7 +1,7 @@
 let baseline, copyLocale='all', group='Homepage', catalogue=[]
 const copyEdits=new Map()
 const readField=(obj,path)=>path.split('.').reduce((v,k)=>v[k],obj)
-const groups=['Homepage','Navigation','About','Teaching','Education','Certifications','Consulting','Experience','Projects','Blog','Contact','Search & sharing','Accessibility']
+const groups=['Homepage','Navigation','About','Teaching','Education','Certifications','Consulting','Experience','Projects','Blog','Contact','Privacy','Search & sharing','Accessibility']
 const names={
   first:'First name',last:'Last name',intro:'Introduction',role:'Role',coach:'Coaching title',interest:'Interest',
   aboutLead:'About heading',aboutBody:'About paragraph',contactHeading:'Contact heading',contactBody:'Contact message',
@@ -13,7 +13,7 @@ const names={
 const locationByKey={
   Homepage:'intro first last role coach interest available city coordinates viewProjects workWithMe downloadCV social',
   Navigation:'home projects experience about blog contact backToTop',
-  Projects:'filterProjects liveSite visit desktop mobile problem contribution result tools nextProject walkthrough chooseView',
+  Projects:'filterProjects liveSite visit desktop mobile problem contribution result tools nextProject walkthrough chooseView highlights',
   Experience:'workExperience earlierRoles',
   About:'aboutLead aboutBody aboutMe availabilityNote languages skills spokenLanguages',
   Teaching:'teaching teachingYears teachingYearsLabel courseHours courseHoursLabel universityTeaching',
@@ -26,7 +26,8 @@ const locationByKey={
 function describe(path) {
   const [root,index,key,item]=path.split('.')
   const label=k=>names[k]||k[0].toUpperCase()+k.slice(1).replace(/[A-Z]/g,m=>' '+m.toLowerCase())
-  if(root==='projects')return ['Projects',baseline.en.projects[index].name,label(key)]
+  if(root==='projects')return ['Projects',baseline.en.projects[index].name,key==='highlights'?'What it includes '+(+item+1):label(key)]
+  if(root==='privacy')return ['Privacy',index==='sections'?baseline.en.privacy.sections[key].title:'Privacy page',label(item||index)]
   if(root==='jobs')return ['Experience',baseline.en.jobs[index].company,label(key)]
   if(root==='education')return ['Education','Degree '+(+index+1),['Degree','University','Dates'][key]]
   if(root==='credentials')return ['Certifications',baseline.en.credentials[index][0],['Abbreviation','Name','Issuer'][key]]
