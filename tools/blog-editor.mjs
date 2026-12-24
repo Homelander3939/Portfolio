@@ -357,16 +357,17 @@ export async function draftImage(slug) {
   return Buffer.from(draft.coverData,'base64')
 }
 
-// A publish takes well under this long, and each step has its own timeout.
-const abandonedAfter = 15*60_000
+// Each step of a publish has its own timeout, and together they stay under this.
+const abandonedAfter = 30*60_000
+let held
 async function abandoned(lockPath) {
   try {
     const [text,{mtimeMs}] = await Promise.all([readFile(lockPath,'utf8'),stat(lockPath)])
     if (Date.now()-mtimeMs>abandonedAfter) return true
-    const pid = Number(text)
+    const pid = Number(text.split(' ')[0])
     if (!Number.isInteger(pid) || pid<=0) return false
-    // A lock with this process's own number was left by an earlier process.
-    if (pid===process.pid) return !publishing
+    // An earlier process can have had this process's number.
+    if (pid===process.pid) return text!==held
     try { process.kill(pid,0) } catch (error) { return error.code==='ESRCH' }
     return false
   } catch (error) {
@@ -374,26 +375,41 @@ async function abandoned(lockPath) {
     throw error
   }
 }
-let publishing = false
-export async function takeLock(lockPath) {
-  for (const retry of [true,false]) {
-    try {
-      const lock = await open(lockPath,'wx')
-      publishing = true
-      await lock.writeFile(String(process.pid))
-      return lock
-    } catch (error) {
-      if (error.code!=='EEXIST') throw error
-      if (!retry || !await abandoned(lockPath)) throw Error('A publish is already running. Check the editor before retrying.')
-      await rm(lockPath,{force:true})
-    }
+async function createLock(lockPath) {
+  const token = process.pid+' '+randomUUID()
+  const file = await open(lockPath,'wx')
+  try {
+    held = token
+    await file.writeFile(token)
+  } finally { await file.close() }
+  return async()=>{
+    // Another publish may have replaced a lock that looked abandoned. Remove only this one.
+    if (await readFile(lockPath,'utf8').catch(()=>'')===token) await rm(lockPath,{force:true})
   }
+}
+// Returns a function that releases the lock.
+export async function takeLock(lockPath) {
+  const busy = Error('A publish is already running. Check the editor before retrying.')
+  const unlessTaken = error=>{ throw error.code==='EEXIST' ? busy : error }
+  try { return await createLock(lockPath) }
+  catch (error) { if (error.code!=='EEXIST') throw error }
+  if (!await abandoned(lockPath)) throw busy
+  // One request at a time may replace an abandoned lock. It checks again once it has the turn.
+  const turn = lockPath+'.recovery'
+  const age = await stat(turn).then(info=>Date.now()-info.mtimeMs,()=>0)
+  if (age>60_000) await rm(turn,{force:true})
+  await (await open(turn,'wx').catch(unlessTaken)).close()
+  try {
+    if (!await abandoned(lockPath)) throw busy
+    await rm(lockPath,{force:true})
+    return await createLock(lockPath).catch(unlessTaken)
+  } finally { await rm(turn,{force:true}) }
 }
 
 async function withPublish(repo,action) {
   await mkdir(dataDir,{recursive:true})
   const lockPath = join(dataDir,'publish.lock')
-  const lock = await takeLock(lockPath)
+  const release = await takeLock(lockPath)
   let workspace
   let worktree
   let checkedOut = false
@@ -429,9 +445,7 @@ async function withPublish(repo,action) {
       }
       if (workspace) await rmdir(workspace)
     } finally {
-      publishing = false
-      await lock.close()
-      await rm(lockPath,{force:true})
+      await release()
     }
   }
 }

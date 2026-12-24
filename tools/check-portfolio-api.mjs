@@ -13,6 +13,7 @@ import { chromium } from 'playwright'
 import { base, email } from './content.mjs'
 import { languages, localePath, locales } from './locales.mjs'
 import { hashPassword } from './portfolio-auth.mjs'
+import { takeLock } from './blog-editor.mjs'
 import { dailyBackup } from './portfolio-backup.mjs'
 
 const root = fileURLToPath(new URL('../',import.meta.url))
@@ -115,6 +116,15 @@ try {
   const stopped = spawn(process.execPath,['-e',''])
   await once(stopped,'exit')
   await writeFile(lockFile,String(stopped.pid))
+  const sampleLock = join(fixture,'sample.lock')
+  await writeFile(sampleLock,String(stopped.pid))
+  const attempts = await Promise.allSettled(Array.from({length:6},()=>takeLock(sampleLock)))
+  const winners = attempts.filter(attempt=>attempt.status==='fulfilled')
+  assert.equal(winners.length,1,'Exactly one publish may replace an abandoned lock.')
+  await assert.rejects(takeLock(sampleLock),/already running/)
+  await writeFile(sampleLock,process.ppid+' another')
+  await winners[0].value()
+  assert.equal(await readFile(sampleLock,'utf8'),process.ppid+' another')
   const update = await request('copy',{token,body:{copy:edited,expected:copy,confirmed:true}})
   assert.equal(update.status,'pushed')
   assert.equal((await request('copy',{token})).en.contactHeading,edited.en.contactHeading)

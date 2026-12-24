@@ -72,7 +72,7 @@ install_file "$repo/ops/portfolio-site.nginx.conf" "$site_conf" 0644
 
 nginx -t || fail 'nginx rejected its new configuration.'
 systemctl daemon-reload
-systemctl restart portfolio-admin.service
+systemctl restart portfolio-admin.service || fail 'The admin API did not restart.' api
 healthy=no
 for _ in $(seq 20); do
     if curl -fsS --max-time 3 http://127.0.0.1:4328/health >/dev/null 2>&1; then healthy=yes; break; fi
