@@ -23,6 +23,8 @@ sudo -u portfolio-admin git -C /var/lib/portfolio-admin/repo pull --ff-only
 sudo bash /var/lib/portfolio-admin/repo/ops/update-server.sh
 ```
 
+When an update adds a new top-level folder, the publishing script skips the revision that is already live, so the folder appears with the next commit to `main`.
+
 The script keeps the files it replaces in `/var/backups/portfolio-server` and restores them when nginx or the API fails its check.
 
 ## Hosted workspace
