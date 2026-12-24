@@ -218,6 +218,8 @@ const sourceNames=[
   ['ChatGPT',/(^|\.)(chatgpt|openai)\.com$|^chatgpt$/],
   ['Claude',/(^|\.)claude\.ai$|^claude$/],
   ['Perplexity',/(^|\.)perplexity\.ai$|^perplexity$/],
+  ['CV',/^cv$/],
+  ['Email',/^email$/],
   ['Direct link or unknown',/^direct$/]
 ]
 function visitSources(rows,deep) {
@@ -243,6 +245,43 @@ function visitSources(rows,deep) {
     block.append(line)
   }
   block.append(el('small','A visit is an arrival from outside this site. '+number(inside)+' other page views were clicks between your own pages, or direct visits from before December 24, 2026.'))
+  return block
+}
+// Links that already carry the tag which visitSources() reads.
+const shareTargets={LinkedIn:'linkedin',Facebook:'facebook',X:'x',Telegram:'telegram',WhatsApp:'whatsapp',Email:'email',CV:'cv'}
+function shareLinks(posts) {
+  const block=panel('Share links','share')
+  const page=el('select'), language=el('select'), link=el('input')
+  page.setAttribute('aria-label','Page to share')
+  language.setAttribute('aria-label','Language to share')
+  link.setAttribute('aria-label','Link to share')
+  link.readOnly=true
+  link.hidden=true
+  page.append(new Option('Home page',''),...posts.map(post=>new Option(post.title,post.slug)))
+  const urls=()=>posts.find(post=>post.slug===page.value)?.urls||
+    Object.fromEntries(Object.entries(portfolioAdmin.locales).map(([code,{prefix}])=>[code,portfolioAdmin.site+prefix]))
+  const status=el('small','Choose a page, then where you will post it. The link is copied and the visits are counted under that name.')
+  status.setAttribute('role','status')
+  page.onchange=()=>{
+    const chosen=language.value
+    language.replaceChildren(...Object.keys(urls()).map(code=>new Option(portfolioAdmin.locales[code].label,code)))
+    if(urls()[chosen])language.value=chosen
+    link.hidden=true
+  }
+  language.onchange=()=>{link.hidden=true}
+  page.onchange()
+  const targets=el('div',undefined,'actions')
+  for(const [name,tag] of Object.entries(shareTargets)) targets.append(action(name,async()=>{
+    const url=new URL(urls()[language.value])
+    url.searchParams.set('utm_source',tag)
+    link.value=url.href
+    link.hidden=false
+    try { await navigator.clipboard.writeText(link.value); status.textContent=name+' link copied. Paste it into your post.' }
+    catch { link.select(); status.textContent='Copy the selected '+name+' link.' }
+  }))
+  const choices=el('div',undefined,'actions')
+  choices.append(page,language)
+  block.append(choices,targets,link,status)
   return block
 }
 const contactNames={cv_download:'CV downloads',linkedin_click:'LinkedIn clicks',email_click:'Email clicks'}
@@ -329,7 +368,7 @@ async function renderTraffic() {
     host.append(grid)
   } else {
     host.append(blogReads(state.published,data,year,false))
-    host.append(visitSources(data.sources,false))
+    host.append(visitSources(data.sources,false),shareLinks(state.published))
     if(data.clicks)host.append(contactClicks(data.clicks))
     host.append(countryRanking(data.countries||[],false))
     const recent=panel('Latest articles','latest')

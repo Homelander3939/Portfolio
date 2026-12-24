@@ -102,6 +102,9 @@ summary{font-size:16px;font-weight:600}
 table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;margin-top:14px}
 td,th{padding:9px 4px;border-bottom:1px solid var(--line)}
 .reports .reads{grid-column:1/-1}
+.share>:not(header){margin-top:14px}
+.share select:first-child{flex:1 1 220px;width:100%}
+.share input{width:100%}
 .reads td:first-child{overflow-wrap:anywhere}
 .reads :is(td,th):not(:first-child){text-align:right;padding-left:12px;white-space:nowrap}
 .reads small{margin-top:14px}
