@@ -108,6 +108,7 @@ form.addEventListener('submit',event=>{
       tags:fields.tags.value.split(',').map(tag=>tag.trim().replace(/^#/,'')).filter(Boolean),publishedVersion}
     for (const [lang,inputs] of Object.entries(editions)) {
       const values = Object.fromEntries(inputs.map(el=>[el.dataset.field,el.value.trim()]))
+      if (!values.searchTitle) delete values.searchTitle
       if (Object.values(values).some(Boolean)) input[lang] = values
     }
     const file = fields.file.files[0]
