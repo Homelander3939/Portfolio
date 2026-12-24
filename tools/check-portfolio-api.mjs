@@ -63,19 +63,19 @@ try {
     {name:'GE',views:2,visitors:1},{name:'',views:1,visitors:1}
   ])
   // Contact clicks: one per visitor and link within a few seconds, and only known links.
-  const click = {visitor:first,path:new URL(base).pathname,contact:'cv_download'}
-  await request('click',{body:click,expected:204})
-  await request('click',{body:click,expected:204})
-  await request('click',{body:{...click,visitor:randomUUID(),path:new URL('ka/privacy/',base).pathname},expected:204})
-  await request('click',{body:{...click,contact:'other'},expected:400})
+  const contactClick = {visitor:first,path:new URL(base).pathname,contact:'cv_download'}
+  await request('click',{body:contactClick,expected:204})
+  await request('click',{body:contactClick,expected:204})
+  await request('click',{body:{...contactClick,visitor:randomUUID(),path:new URL('ka/privacy/',base).pathname},expected:204})
+  await request('click',{body:{...contactClick,contact:'other'},expected:400})
   assert.deepEqual((await request('analytics',{token})).clicks,[
     {name:'cv_download',clicks:2,visitors:2},{name:'linkedin_click',clicks:0,visitors:0},{name:'email_click',clicks:0,visitors:0}
   ])
   await request('backup',{expected:401})
-  const saved = await request('backup',{token})
-  assert.equal(saved.views.length,3)
-  assert.equal(saved.clicks.length,2)
-  assert(!JSON.stringify(saved).includes('digest'))
+  const exported = await request('backup',{token})
+  assert.equal(exported.views.length,3)
+  assert.equal(exported.clicks.length,2)
+  assert(!JSON.stringify(exported).includes('digest'))
   const today = new Date().toISOString().slice(0,10)
   const nightly = new DatabaseSync(join(fixture,'data','backups','portfolio-'+today+'.sqlite'),{readOnly:true})
   assert.equal(nightly.prepare('SELECT count(*) AS n FROM views').get().n,0)
