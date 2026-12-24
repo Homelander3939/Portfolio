@@ -183,7 +183,7 @@ async function showSection(name) {
   window.scrollTo(0,0)
   if (name==='overview'||name==='analytics') {
     $('#report-title').textContent=sections[name]
-    $('#export').hidden=name!=='analytics'
+    $('#export').hidden=$('#backup').hidden=name!=='analytics'
     $('#create').hidden=name==='analytics'
     await renderTraffic()
   }

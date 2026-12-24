@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="editor.css?v=6">
   <link rel="stylesheet" href="preview.css?v=2">
   <script defer src="config.js?v=2"></script>
-  <script defer src="dashboard.js?v=5"></script>
-  <script defer src="analytics.js?v=4"></script>
+  <script defer src="dashboard.js?v=6"></script>
+  <script defer src="analytics.js?v=5"></script>
   <script defer src="editor.js?v=7"></script>
   <script defer src="article-order.js?v=3"></script>
-  <script defer src="copy.js?v=5"></script>
+  <script defer src="copy.js?v=6"></script>
 </head>
 <body>
   <main>
@@ -61,6 +61,7 @@
           <p id="dashboard-status" role="status"></p>
           <section id="overview">
             <header class="row"><h1 id="report-title">Dashboard</h1><div class="actions">
+              <button id="backup" data-icon="save">Download backup</button>
               <button id="export" data-icon="download">Export CSV</button>
               <button class="primary" id="create" data-icon="plus">New article</button>
             </div></header>
@@ -192,7 +193,7 @@
               <li><code>DELETE draft?slug=example</code> removes a private draft. Add its <code>revision</code> to protect newer edits. The published article stays online.</li>
               <li><code>GET preview?slug=example&amp;lang=en</code> returns the draft for review.</li>
               <li><code>POST publish</code> takes the slug, <code>confirmed: true</code> and the preview revision. A successful push reports <code>action: created</code> or <code>action: updated</code>.</li>
-              <li><code>GET analytics?from=2026-12-01&amp;to=2026-12-31</code> returns daily and hourly views, distinct browser counts, top pages, article traffic, referrals, devices, browser families and languages. Both dates are inclusive in UTC.</li>
+              <li><code>GET analytics?from=2026-12-01&amp;to=2026-12-31</code> returns daily and hourly views, distinct browser counts, top pages, article traffic, referrals, devices, browser families and languages, plus clicks on the CV, LinkedIn and email links. Both dates are inclusive in UTC.</li>
             </ul>
           </div>
         </details>

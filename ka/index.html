@@ -42,8 +42,8 @@
   <link rel="icon" href="../assets/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
-  <link rel="stylesheet" href="../assets/site.css?v=ca4bb8e029">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <link rel="stylesheet" href="../assets/site.css?v=65d2695770">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -343,7 +343,7 @@
     }
   ]
 }</script>
-  <script defer src="../assets/site.js?v=5b164deef5"></script>
+  <script defer src="../assets/site.js?v=1605c8c41e" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">გადადით შინაარსზე</a>
@@ -671,7 +671,7 @@
           <a class="contact-profile" href="https://www.linkedin.com/in/anania-devsurashvili" target="_blank" rel="noopener">LinkedIn პროფილი <svg class="icon i-upRight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         </div>
       </div>
-      <div class="foot-bottom"><span>© <span data-year>2026</span> ანანია დევსურაშვილი</span><a href="#top">დასაწყისში <svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div>
+      <div class="foot-bottom"><span>© <span data-year>2026</span> ანანია დევსურაშვილი</span><a href="../ka/privacy/">კონფიდენციალურობა</a><a href="#top">დასაწყისში <svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div>
     </div>
   </footer>
 </body>

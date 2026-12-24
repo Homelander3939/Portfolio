@@ -24,9 +24,10 @@ if (themeSwitch) {
 }
 const apiEndpoint = document.querySelector('meta[name="portfolio-api"]')?.content
 const siteRoot = document.querySelector('meta[name="portfolio-root"]')?.content
+let report = ()=>{}
 if (apiEndpoint && siteRoot && location.href.startsWith(siteRoot) &&
     navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
-  const trackVisit = ()=>{
+  report = (route,details)=>{
     try {
       const idKey = 'portfolio-visitor-v1'
       const stored = JSON.parse(localStorage.getItem(idKey)||'null')
@@ -34,26 +35,28 @@ if (apiEndpoint && siteRoot && location.href.startsWith(siteRoot) &&
         id:crypto.randomUUID(),expires:Date.now()+90*86400000
       }
       localStorage.setItem(idKey,JSON.stringify(current))
-      const referrer = document.referrer ? new URL(document.referrer).hostname : ''
-      void fetch(new URL('view',apiEndpoint),{
-        method:'POST',body:JSON.stringify({visitor:current.id,path:location.pathname,referrer}),
+      void fetch(new URL(route,apiEndpoint),{
+        method:'POST',body:JSON.stringify({visitor:current.id,path:location.pathname,...details}),
         credentials:'omit',keepalive:true
       }).catch(()=>{})
     } catch { /* The portfolio stays usable if storage is disabled. */ }
   }
+  const trackVisit = ()=>report('view',{referrer:document.referrer ? new URL(document.referrer).hostname : ''})
   if (document.prerendering) document.addEventListener('prerenderingchange',trackVisit,{once:true})
   else trackVisit()
 }
 const year = document.querySelector('[data-year]')
 if (year) year.textContent = String(Math.max(2026,new Date().getFullYear()))
-// Report contact clicks to Google Analytics. Cloudflare Zaraz applies the visitor's cookie choice.
+// Count contact clicks in the dashboard and in Google Analytics, where Cloudflare Zaraz applies the visitor's cookie choice.
 document.addEventListener('click', event => {
   const target = event.target.closest?.('a[href],[data-copy]')
   const href = target?.getAttribute('href') || ''
   const contact = /\/Anania-Devsurashvili-CV-[A-Z]{2}\.pdf$/.test(href) ? 'cv_download'
     : /^https:\/\/(?:www\.)?linkedin\.com\//.test(href) ? 'linkedin_click'
     : href.startsWith('mailto:') || target?.matches('[data-copy]') ? 'email_click' : ''
-  if (contact) Promise.resolve(globalThis.zaraz?.track?.(contact)).catch(()=>{})
+  if (!contact) return
+  report('click',{contact})
+  Promise.resolve(globalThis.zaraz?.track?.(contact)).catch(()=>{})
 })
 // Make directory URLs work when the site is opened directly from disk.
 if (location.protocol === 'file:') {

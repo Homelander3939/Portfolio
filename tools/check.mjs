@@ -16,7 +16,7 @@ const toFile = url => {
 }
 const blogPosts=loadPosts(fileURLToPath(root))
 const displayOrder=orderBlogPosts(blogPosts,loadBlogOrder(fileURLToPath(root)))
-assert.equal(new Set(pages).size,languages.length*(profile('en').projects.length+3)+blogPosts.reduce((total,post)=>total+articleLanguages(post).length,0))
+assert.equal(new Set(pages).size,languages.length*(profile('en').projects.length+4)+blogPosts.reduce((total,post)=>total+articleLanguages(post).length,0))
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--disable-gpu']})
 const errors=[]
 try {
@@ -29,7 +29,7 @@ try {
       if(/^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]+/.test(url)) {
         return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Video preview</title>'})
       }
-      if(route.request().method()==='POST' && url.endsWith('/portfolio-api/view')) {
+      if(route.request().method()==='POST' && /\/portfolio-api\/(?:view|click)$/.test(url)) {
         return route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':new URL(base).origin}})
       }
       if(!url.startsWith(base)||!existsSync(toFile(url))){
@@ -45,6 +45,7 @@ try {
       const isHome=url===base+localePath(lang)
       const post=blogPosts.find(post=>url===base+blogRoute(lang,post.slug))
       const isBlog=url===base+blogRoute(lang)
+      const isPrivacy=url===base+localePath(lang)+'privacy/'
       const isWorks=url===base+localePath(lang)+'work/'
       await page.goto(url)
       const data=await page.evaluate(()=>({
@@ -66,11 +67,13 @@ try {
       }
       assert.equal(data.alternate.length,(post?articleLanguages(post).length:languages.length)+1)
       assert(data.alternate.every(link=>pages.includes(link)))
-      assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':post?'BlogPosting':isBlog||isWorks?'CollectionPage':'Article'))
+      assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':post?'BlogPosting':isBlog||isWorks?'CollectionPage':isPrivacy?'WebPage':'Article'))
       assert.equal(await page.locator('[data-year]').innerText(),js?String(Math.max(2026,new Date().getFullYear())):'2026')
       const sized=await page.evaluate(()=>[...document.querySelectorAll('img[srcset]')].flatMap(img=>
         img.getAttribute('srcset').split(', ').map(entry=>new URL(entry.split(' ')[0],location.href).href)))
       for(const image of sized) assert(existsSync(toFile(image)),image)
+      assert.equal(await page.locator('.foot-bottom a').first().innerText(),profile(lang).privacy.title)
+      if(isPrivacy) assert.deepEqual(await page.locator('.article-copy h2').allTextContents(),profile(lang).privacy.sections.map(section=>section.title))
       if(isWorks) {
         assert.deepEqual(await page.locator('.project h2').allTextContents(),profile(lang).projects.map(project=>project.name))
         for(const project of profile(lang).projects) {
@@ -156,7 +159,7 @@ try {
           if(bounds[0]>bounds[1] || bounds[2]>bounds[3])errors.push({url,width,js,bounds})
         }
       }
-      if(js&&(isHome||url.includes('smartbookly')||isBlog||isWorks||post)){
+      if(js&&(isHome||url.includes('smartbookly')||isBlog||isWorks||isPrivacy||post)){
         const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
         for(const v of result.violations) errors.push({url,rule:v.id,nodes:v.nodes.map(n=>n.target)})
         const theme=page.getByRole('switch')
@@ -258,6 +261,23 @@ try {
   await touchPage.touchscreen.tap(80,250)
   assert.equal(await touchPage.locator('.pointer-orb').count(),0)
   await touchPage.close()
+  // The page must not move when site.js arrives late, and the links must stay usable when it never does.
+  const slowPage=await browser.newPage({viewport:{width:390,height:844}})
+  let release
+  const held=new Promise(resolve=>{release=resolve})
+  await slowPage.route('**/site.js*',async route=>{await held;await route.continue()})
+  await slowPage.goto(new URL('../index.html',import.meta.url).href,{waitUntil:'commit'})
+  const mast=slowPage.locator('.mast')
+  await mast.waitFor()
+  const heightBefore=(await mast.boundingBox()).height
+  release()
+  await slowPage.locator('.menu').waitFor()
+  assert.equal((await mast.boundingBox()).height,heightBefore)
+  await slowPage.unroute('**/site.js*')
+  await slowPage.route('**/site.js*',route=>route.abort())
+  await slowPage.goto(new URL('../ka/index.html',import.meta.url).href)
+  await slowPage.locator('#nav a').first().waitFor()
+  await slowPage.close()
 } finally {await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
 else console.log('Local assets, anchors, metadata, layout, navigation, filters, CV downloads and sample accessibility checks passed.')

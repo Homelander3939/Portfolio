@@ -31,6 +31,16 @@ jobs:
           node tools/build.mjs
           git add --all --intent-to-add
           git diff --exit-code --stat
+      - name: Check the server files
+        run: |
+          bash -n ops/update-server.sh
+          bash -n ops/sync-portfolio-site.sh
+          live=/etc/letsencrypt/live/ananiadevsurashvili.com
+          sudo mkdir -p "$live" /etc/nginx/snippets
+          sudo openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=example.test -keyout "$live/privkey.pem" -out "$live/fullchain.pem"
+          sudo cp ops/portfolio-api.nginx.conf /etc/nginx/snippets/portfolio-api.conf
+          sudo cp ops/portfolio-site.nginx.conf /etc/nginx/conf.d/portfolio-site.conf
+          sudo nginx -t
       - name: Check every page
         run: npm test
       # These clone the checkout and publish to a private copy of its main branch.

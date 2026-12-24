@@ -167,6 +167,21 @@ function ranking(title,rows,format=s=>s,total=report.views) {
   }
   return block
 }
+const contactNames={cv_download:'CV downloads',linkedin_click:'LinkedIn clicks',email_click:'Email clicks'}
+function contactClicks(rows) {
+  const block=panel('Contact clicks','rank')
+  const most=Math.max(1,...rows.map(row=>row.clicks))
+  for(const {name,clicks,visitors} of rows) {
+    const line=el('div'), row=el('div',undefined,'row'), meter=el('progress')
+    row.append(el('span',contactNames[name]||name),el('small',number(clicks)+' clicks · '+number(visitors)+' unique'))
+    meter.max=most
+    meter.value=clicks
+    meter.setAttribute('aria-label',contactNames[name]||name)
+    line.append(row,meter)
+    block.append(line)
+  }
+  return block
+}
 const countryNames=new Intl.DisplayNames(['en'],{type:'region',fallback:'none'})
 function countryName(code) {
   return code?(countryNames.of(code)||code)+' ('+code+')':'Unknown'
@@ -226,11 +241,13 @@ async function renderTraffic() {
   if(deep){
     const grid=el('div',undefined,'reports')
     const titles=new Map(state.published.map(p=>['/blog/'+p.slug+'/',p.title]))
+    if(data.clicks)grid.append(contactClicks(data.clicks))
     grid.append(countryRanking(data.countries||[],true),ranking('Pages',data.pages),ranking('Article performance',data.articles,name=>titles.get(name)||name),
       ranking('Referral domains',data.sources,name=>name||'Direct or internal'),ranking('Browsers',data.browsers),
       ring('Page languages',data.languages),dailyTable())
     host.append(grid)
   } else {
+    if(data.clicks)host.append(contactClicks(data.clicks))
     host.append(countryRanking(data.countries||[],false))
     const recent=panel('Latest articles','latest')
     recent.firstChild.append(action('All articles →',()=>showSection('articles').catch(fail),'text'))
@@ -238,6 +255,14 @@ async function renderTraffic() {
     host.append(recent)
   }
 }
+$('#backup').onclick=()=>request('backup').then(data=>{
+  const link=el('a')
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+  link.download='portfolio-backup-'+data.created.slice(0,10)+'.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+  adminStatus.textContent='Backup saved. Keep the file private.'
+}).catch(fail)
 $('#export').onclick=()=>{
   if(!report)return
   const csv=['UTC date,Page views,Unique visitors',...report.days.map(d=>[d.date,d.views,d.visitors].join(','))]

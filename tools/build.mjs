@@ -28,6 +28,9 @@ const route = (lang, project) => localePath(lang) + (project ? 'work/' + project
 const cvFile = lang => `Anania-Devsurashvili-CV-${lang.toUpperCase()}.pdf`
 const absolute = (lang, project) => base + route(lang, project)
 const worksRoute = lang => localePath(lang) + 'work/'
+// Pages outside the profile, case studies and blog.
+const worksPageInfo = p => ({path:'work/',section:'projects',title:p.labels.projects,description:worksDescription(p),list:true})
+const privacyPageInfo = p => ({path:'privacy/',title:p.privacy.title,description:p.privacy.description})
 const worksDescription = p => p.t(
   'Six products by Anania Devsurashvili: AI publishing, booking software, recruitment tools and a browser game. Each page covers the problem, the work and the result.',
   'ანანია დევსურაშვილის ექვსი პროდუქტი: AI გამომცემლობა, ჯავშნების სისტემა, დასაქმების პროგრამა და ბრაუზერის თამაში. თითოეულ გვერდზე აღწერილია პრობლემა, სამუშაო და შედეგი.',
@@ -59,8 +62,8 @@ const social = p => `<a href="${escape(p.linkedIn)}" target="_blank" rel="noopen
 const heading = label => `<h2><i class="slashes" aria-hidden="true"></i>${escape(label)}</h2>`
 const cvLink = (p, prefix) => `<a class="button" download href="${prefix}assets/${cvFile(p.lang)}">${icon('download')}${escape(p.labels.downloadCV)}</a>`
 
-function schema(p, project, title, description, image, blog, works) {
-  const url = works ? base+worksRoute(p.lang) : blog ? base+blogRoute(p.lang,blog.post?.slug) : absolute(p.lang, project)
+function schema(p, project, title, description, image, blog, extra) {
+  const url = extra ? base+localePath(p.lang)+extra.path : blog ? base+blogRoute(p.lang,blog.post?.slug) : absolute(p.lang, project)
   const person = {
     '@type': 'Person', '@id': base + '#person', name: p.name,
     alternateName: p.labels.alternateName,
@@ -76,14 +79,14 @@ function schema(p, project, title, description, image, blog, works) {
     hasCredential: [...p.credentials.map(([short,name,issuer]) => ({'@type':'EducationalOccupationalCredential',name, alternateName:short, recognizedBy:{'@type':'Organization',name:issuer}})), ...p.additionalCredentials.map(({title,issuer,url})=>({'@type':'EducationalOccupationalCredential',name:title,recognizedBy:{'@type':'Organization',name:issuer.split(' · ')[0]},url}))]
   }
   const author = {'@id':person['@id']}
-  if (works) {
+  if (extra) {
     return JSON.stringify({'@context':'https://schema.org','@graph':[
       {'@type':'WebSite','@id':base+'#website',url:base,name:profiles[0].name,inLanguage:languages},person,
-      {'@type':'CollectionPage','@id':url+'#page',url,name:title,description,inLanguage:p.lang,image,author,isPartOf:{'@id':base+'#website'},
-        mainEntity:{'@type':'ItemList',itemListElement:p.projects.map((q,index)=>({'@type':'ListItem',position:index+1,name:q.name,url:absolute(p.lang,q)}))}},
+      {'@type':extra.list?'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:p.lang,image,author,isPartOf:{'@id':base+'#website'},
+        ...(extra.list?{mainEntity:{'@type':'ItemList',itemListElement:p.projects.map((q,index)=>({'@type':'ListItem',position:index+1,name:q.name,url:absolute(p.lang,q)}))}}:{})},
       {'@type':'BreadcrumbList',itemListElement:[
         {'@type':'ListItem',position:1,name:p.name,item:absolute(p.lang)},
-        {'@type':'ListItem',position:2,name:p.labels.projects,item:url}
+        {'@type':'ListItem',position:2,name:extra.title,item:url}
       ]}
     ]}).replaceAll('<','\\u003c')
   }
@@ -108,7 +111,7 @@ function schema(p, project, title, description, image, blog, works) {
     ...(project ? {
       headline:project.title, author, mainEntityOfPage:url,
       about:{'@type':'Thing',name:project.name,url:project.url},
-      articleBody:[project.problem, project.action, project.outcome].join(' ')
+      articleBody:[project.problem, project.action, project.outcome, ...project.highlights].join(' ')
     } : {
       mainEntity:author,
       hasPart:p.projects.map(q=>({'@type':'Article','@id':absolute(p.lang,q)+'#page',
@@ -135,26 +138,26 @@ function schema(p, project, title, description, image, blog, works) {
   ]},null,2).replaceAll('<','\\u003c')
 }
 
-function page(p, project, body, blog, works) {
+function page(p, project, body, blog, extra) {
   const {lang,t,name} = p
   const post = blog?.post
   const translation = post?.[lang]
-  const here = works ? worksRoute(lang) : blog ? blogRoute(lang,post?.slug) : route(lang,project)
+  const here = extra ? localePath(lang)+extra.path : blog ? blogRoute(lang,post?.slug) : route(lang,project)
   const url = base + here
   const prefix = '../'.repeat(here.split('/').length-1) || './'
-  const home = blog || project || works ? prefix+route(lang) : ''
+  const home = blog || project || extra ? prefix+route(lang) : ''
   // Google shows about 60 characters. Leave out the name when it would push the title past that.
   const searchTitle = translation && (translation.searchTitle || translation.title)
-  const title = works ? p.labels.projects + ' | ' + name
+  const title = extra ? extra.title + ' | ' + name
     : translation ? searchTitle + (searchTitle.length+name.length+3>60 ? '' : ' | '+name)
     : blog ? p.labels.blog + ' | ' + name
     : project ? project.name + ' — ' + project.field + ' | ' + name : p.title
-  const description = works ? worksDescription(p) : blog ? translation?.description ?? p.labels.blogDescription
+  const description = extra ? extra.description : blog ? translation?.description ?? p.labels.blogDescription
     : project ? project.title + '. ' + project.blurb : p.description
   const image = base + (post?.image ?? `assets/share-${project ? project.slug+'-' : ''}${lang}.jpg`)
   const alt = translation?.alt ?? (project ? project.name+' — '+project.title : name + ' — ' + p.role + ' · ' + p.coach + ' · ' + p.academicTitle)
   const equivalents = (post ? languages.filter(l=>post[l]) : languages)
-  const equivalent = l=>works ? worksRoute(l) : blog ? blogRoute(l,post && post[l]?post.slug:undefined) : route(l,project)
+  const equivalent = l=>extra ? localePath(l)+extra.path : blog ? blogRoute(l,post && post[l]?post.slug:undefined) : route(l,project)
   const defaultLanguage = equivalents.includes('en')?'en':equivalents[0]
   const nav = [
     ['home',p.labels.home], ['projects',p.labels.projects],
@@ -178,7 +181,7 @@ function page(p, project, body, blog, works) {
   <link rel="alternate" type="text/plain" title="${escape(name)}" href="${prefix}llms-full.txt">
   <link rel="alternate" type="text/plain" title="llms.txt" href="${prefix}llms.txt">
   <link rel="sitemap" type="application/xml" href="${prefix}sitemap.xml">
-  <meta property="og:type" content="${post || project?'article':blog || works?'website':'profile'}">
+  <meta property="og:type" content="${post || project?'article':blog || extra?'website':'profile'}">
   <meta property="og:site_name" content="${escape(profiles[0].name)}">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${escape(title)}">
@@ -201,10 +204,10 @@ function page(p, project, body, blog, works) {
   <link rel="icon" href="${prefix}assets/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png">
   <link rel="preload" href="${prefix}assets/fonts/${t('space-grotesk','noto-sans-georgian','geist')}.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">
-  <script type="application/ld+json">${schema(p,project,title,description,image,blog,works)}</script>
-  <script defer src="${prefix}assets/site.js?v=${jsVersion}"></script>
+  <script type="application/ld+json">${schema(p,project,title,description,image,blog,extra)}</script>
+  <script defer src="${prefix}assets/site.js?v=${jsVersion}" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body id="top"${project ? ' class="case-page"' : ''}>
   <a class="skip" href="#main">${escape(p.labels.skipToContent)}</a>
@@ -212,7 +215,7 @@ function page(p, project, body, blog, works) {
     <div class="wrap mast-row">
       <a class="brand" href="${home}#home" aria-label="${escape(name)}">${brandMark}</a>
       <nav id="nav" aria-label="${escape(p.labels.main)}">
-        ${nav.map(([id,label])=>`<a href="${home}#${id}"${!blog && id===(project || works?'projects':'home')?' aria-current="location"':''}>${escape(label)}</a>`).join('\n        ')}
+        ${nav.map(([id,label])=>`<a href="${home}#${id}"${!blog && id===(project?'projects':extra?extra.section:'home')?' aria-current="location"':''}>${escape(label)}</a>`).join('\n        ')}
         <a href="${prefix}${blogRoute(lang)}"${blog?' aria-current="location"':''}>${escape(p.labels.blog)}</a>
         <a href="#contact">${escape(p.labels.contact)}</a>
       </nav>
@@ -241,7 +244,7 @@ function page(p, project, body, blog, works) {
           <a class="contact-profile" href="${escape(p.linkedIn)}" target="_blank" rel="noopener">${escape(p.labels.profileLink)} ${icon('upRight')}</a>
         </div>
       </div>
-      <div class="foot-bottom"><span>© <span data-year>2026</span> ${escape(name)}</span><a href="#top">${escape(p.labels.backToTop)} ${icon('up')}</a></div>
+      <div class="foot-bottom"><span>© <span data-year>2026</span> ${escape(name)}</span><a href="${prefix}${localePath(lang)}privacy/">${escape(p.privacy.title)}</a><a href="#top">${escape(p.labels.backToTop)} ${icon('up')}</a></div>
     </div>
   </footer>
 </body>
@@ -296,6 +299,21 @@ function worksPage(p,prefix) {
     <p>${escape(worksDescription(p))}</p></div></div>
     ${gallery(p,prefix,'','h2')}
   </section>`
+}
+
+function privacyPage(p) {
+  return `<div class="wrap blog-article">
+    <article>
+      <header class="article-header">
+        <h1>${escape(p.privacy.title)}</h1>
+        <p class="article-deck">${escape(p.privacy.description)}</p>
+        <p class="post-meta">${escape(p.privacy.updated)}</p>
+      </header>
+      <div class="article-copy">
+        ${p.privacy.sections.map(({title,text})=>`<h2>${escape(title)}</h2>\n        <p>${escape(text)}</p>`).join('\n        ')}
+      </div>
+    </article>
+  </div>`
 }
 
 function home(p,prefix) {
@@ -441,6 +459,7 @@ ${q.url?`          <a class="button primary" href="${escape(q.url)}">${escape(p.
       ${projectWalkthrough(p,q,prefix)}
       <div class="story">
         ${[[p.labels.problem,q.problem],[p.labels.contribution,q.action],[p.labels.result,q.outcome],[p.labels.tools,q.tech]].map(([label,txt])=>`<section>${heading(label)}<p>${escape(txt)}</p></section>`).join('\n        ')}
+        <section>${heading(p.labels.highlights)}<ul>${q.highlights.map(item=>`<li>${escape(item)}</li>`).join('')}</ul></section>
       </div>
       <a href="../${next.slug}/" class="next">${escape(p.labels.nextProject)} <strong>${escape(next.name)} ${icon('arrow')}</strong></a>
     </article>
@@ -558,7 +577,9 @@ for (const p of profiles) {
     write(route(p.lang,project)+'index.html',page(p,project,prefix=>project?study(p,project,prefix):home(p,prefix)))
   }
   urls.push(base+worksRoute(p.lang))
-  write(worksRoute(p.lang)+'index.html',page(p,null,prefix=>worksPage(p,prefix),undefined,true))
+  write(worksRoute(p.lang)+'index.html',page(p,null,prefix=>worksPage(p,prefix),undefined,worksPageInfo(p)))
+  urls.push(base+localePath(p.lang)+'privacy/')
+  write(localePath(p.lang)+'privacy/index.html',page(p,null,()=>privacyPage(p),undefined,privacyPageInfo(p)))
   for (const post of [null,...localizedPosts(p.lang)]) {
     const path = blogRoute(p.lang,post?.slug)
     urls.push(base+path)
@@ -652,7 +673,7 @@ ${p.jobs.map(j=>`- ${j.company} — ${j.role} (${j.date}). ${j.text}`).join('\n'
 ## ${p.labels.projects}
 
 - [${p.labels.projects}](${base+worksRoute(p.lang)})
-${p.projects.map(q=>`- [${q.name}](${absolute(p.lang,q)}): ${q.blurb}${full?` ${q.role}. ${q.action} ${q.outcome}${q.url?' '+q.url:''}`:''}`).join('\n')}
+${p.projects.map(q=>`- [${q.name}](${absolute(p.lang,q)}): ${q.blurb}${full?` ${q.role}. ${q.action} ${q.outcome} ${q.highlights.join(' ')}${q.url?' '+q.url:''}`:''}`).join('\n')}
 
 ## ${p.labels.blog}
 
