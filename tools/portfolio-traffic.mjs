@@ -100,7 +100,7 @@ export function traffic(db,salt,site) {
           const name = String(i).padStart(2,'0')
           return hours.find(row=>row.name===name)||{name,views:0,visitors:0}
         }),
-        pages:breakdown('path'), sources:breakdown('referrer'), devices:breakdown('device'),
+        pages:breakdown('path'), sources:breakdown('referrer','',250), devices:breakdown('device'),
         browsers:breakdown('browser'), countries:breakdown('country','',250),
         languages:breakdown("CASE WHEN path LIKE '/ka/%' THEN 'Georgian' WHEN path LIKE '/uk/%' THEN 'Ukrainian' ELSE 'English' END"),
         articles:breakdown("CASE WHEN path LIKE '/__/blog/%' THEN substr(path,4) ELSE path END",

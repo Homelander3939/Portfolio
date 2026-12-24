@@ -41,7 +41,16 @@ if (apiEndpoint && siteRoot && location.href.startsWith(siteRoot) &&
       }).catch(()=>{})
     } catch { /* The portfolio stays usable if storage is disabled. */ }
   }
-  const trackVisit = ()=>report('view',{referrer:document.referrer ? new URL(document.referrer).hostname : ''})
+  // Apps often hide the referring site, so a utm_source tag or the platform's own link tag names it instead.
+  const visitSource = ()=>{
+    const params = new URLSearchParams(location.search)
+    const tag = params.get('utm_source') || ''
+    if (/^[a-z0-9.-]{1,60}$/i.test(tag)) return tag.toLowerCase()
+    if (document.referrer) return new URL(document.referrer).hostname
+    const tags = {gclid:'google.com',li_fat_id:'linkedin.com',fbclid:'facebook.com',igshid:'instagram.com',igsh:'instagram.com',twclid:'x.com',ttclid:'tiktok.com'}
+    return tags[Object.keys(tags).find(key=>params.has(key))] || 'direct'
+  }
+  const trackVisit = ()=>report('view',{referrer:visitSource()})
   if (document.prerendering) document.addEventListener('prerenderingchange',trackVisit,{once:true})
   else trackVisit()
 }

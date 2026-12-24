@@ -200,6 +200,29 @@ try {
   await request('publish',{token,body:{slug:'where-work-waits',confirmed:true}})
 
   browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'})
+  // The public page names where a visit came from. Every request stays in this test.
+  const visitContext=await browser.newContext()
+  const visitPage=await visitContext.newPage()
+  let sentView
+  await visitContext.route('**/*',async route=>{
+    const url=new URL(route.request().url())
+    if(url.pathname.endsWith('/portfolio-api/view')){
+      sentView(route.request().postDataJSON().referrer)
+      return route.fulfill({status:204})
+    }
+    if(url.origin===origin&&url.pathname==='/assets/site.js')return route.fulfill({path:join(repo,'assets','site.js')})
+    if(url.origin===origin&&url.pathname==='/')return route.fulfill({path:join(repo,'index.html')})
+    return route.abort()
+  })
+  for(const [query,referer,expected] of [
+    ['','https://www.google.com/','www.google.com'],['?fbclid=abc','','facebook.com'],['?utm_source=LinkedIn','https://t.co/','linkedin'],
+    ['?utm_source=not%20valid','','direct'],['','','direct']
+  ]){
+    const sent=new Promise((resolve,reject)=>{sentView=resolve;setTimeout(()=>reject(Error('No visit sent for '+query)),8000).unref()})
+    await visitPage.goto(base+query,referer?{referer}:{})
+    assert.equal(await sent,expected)
+  }
+  await visitContext.close()
   const context=await browser.newContext()
   page=await context.newPage()
   await page.setViewportSize({width:1440,height:980})
@@ -246,6 +269,7 @@ try {
   const reads=page.locator('.reads')
   await reads.getByRole('heading',{name:'Blog post reads'}).waitFor()
   assert(await reads.locator('tbody tr').count()<=5)
+  assert.match(await page.locator('.sources').innerText(),/Google\s+0 visits[\s\S]*LinkedIn\s+0 visits[\s\S]*Facebook\s+0 visits/)
   await page.getByText('Georgia (GE)',{exact:true}).waitFor()
   await page.getByRole('button',{name:'All countries →'}).click()
   await page.getByRole('button',{name:'Export countries CSV'}).waitFor()
@@ -268,7 +292,14 @@ try {
   for(const [visitor,path] of [[reader,'blog/'],[reader,'ka/blog/'],[randomUUID(),'blog/']]) {
     await request('view',{body:{visitor,path:new URL(path+readPost.slug+'/',base).pathname},expected:204})
   }
+  for(const referrer of ['www.google.com','google.com.ge','com.linkedin.android','lnkd.in','l.facebook.com','direct','news.example.test']) {
+    await request('view',{body:{visitor:randomUUID(),path:new URL(base).pathname,referrer},expected:204})
+  }
   await click('30 days')
+  const sources=page.locator('.reports .sources')
+  await sources.getByText('news.example.test',{exact:true}).waitFor()
+  assert.match(await sources.innerText(),/Google\s+2 visits · 29%[\s\S]*LinkedIn\s+2 visits · 29%[\s\S]*Facebook\s+1 visit · 14%/)
+  assert.match(await sources.innerText(),/Direct link or unknown\s+1 visit/)
   const postRow=reads.locator('tbody tr').filter({hasText:readPost.title})
   await postRow.locator('td').nth(1).filter({hasText:new RegExp('^'+(readsBefore+3)+'$')}).waitFor()
   assert.equal(await postRow.locator('td').nth(4).textContent(),String(readsBefore+3))

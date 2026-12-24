@@ -196,6 +196,55 @@ function blogReads(posts,data,year,deep) {
   block.append(table,el('small','A read is one opening of the post, in any language. Reads, Readers and Share follow the dates chosen above.'))
   return block
 }
+// One name for all the addresses, apps and link tags of a site. The first match counts.
+const sourceNames=[
+  ['Gmail',/^mail\.google\.com$|^com\.google\.android\.gm$/],
+  ['Gemini',/^gemini(\.google\.com)?$/],
+  ['Google',/(^|\.)google\.(com|[a-z]{2}|com?\.[a-z]{2})$|^com\.google\.android\.googlequicksearchbox$|^google$/],
+  ['LinkedIn',/(^|\.)linkedin\.com$|^lnkd\.in$|^com\.linkedin\.android$|^linkedin$/],
+  ['Facebook',/(^|\.)(facebook|messenger|fb)\.com$|^fb\.me$|^com\.facebook\.|^(facebook|fb|messenger)$/],
+  ['Instagram',/(^|\.)instagram\.com$|^com\.instagram\.android$|^(instagram|ig)$/],
+  ['X (Twitter)',/(^|\.)(twitter|x)\.com$|^t\.co$|^(twitter|x)$/],
+  ['YouTube',/(^|\.)youtube\.com$|^youtu\.be$|^youtube$/],
+  ['Telegram',/(^|\.)telegram\.org$|^t\.me$|^org\.telegram\.|^telegram$/],
+  ['WhatsApp',/(^|\.)whatsapp\.com$|^wa\.me$|^com\.whatsapp$|^whatsapp$/],
+  ['TikTok',/(^|\.)tiktok\.com$|^tiktok$/],
+  ['Reddit',/(^|\.)reddit\.com$|^reddit$/],
+  ['GitHub',/(^|\.)github\.com$|^github$/],
+  ['Bing',/(^|\.)bing\.com$|^bing$/],
+  ['DuckDuckGo',/(^|\.)duckduckgo\.com$|^duckduckgo$/],
+  ['Yahoo',/(^|\.)yahoo\.com$|^yahoo$/],
+  ['Yandex',/(^|\.)yandex\.[a-z]+$|^yandex$/],
+  ['ChatGPT',/(^|\.)(chatgpt|openai)\.com$|^chatgpt$/],
+  ['Claude',/(^|\.)claude\.ai$|^claude$/],
+  ['Perplexity',/(^|\.)perplexity\.ai$|^perplexity$/],
+  ['Direct link or unknown',/^direct$/]
+]
+function visitSources(rows,deep) {
+  const block=panel('Where visitors come from','rank sources')
+  const totals=new Map(['Google','LinkedIn','Facebook'].map(name=>[name,0]))
+  let inside=0
+  for(const {name,views} of rows) {
+    if(!name){inside+=views;continue}
+    const host=name.toLowerCase()
+    const source=sourceNames.find(([,pattern])=>pattern.test(host))?.[0]||host.replace(/^www\./,'')
+    totals.set(source,(totals.get(source)||0)+views)
+  }
+  const list=[...totals].sort((a,b)=>b[1]-a[1])
+  const total=list.reduce((sum,[,visits])=>sum+visits,0)
+  if(!deep)block.firstChild.append(action('All sources →',()=>showSection('analytics').catch(fail),'text'))
+  for(const [name,visits] of deep?list:list.slice(0,8)) {
+    const line=el('div'), row=el('div',undefined,'row'), meter=el('progress')
+    row.append(el('span',name),el('small',number(visits)+(visits===1?' visit':' visits')+' · '+share(visits,total)))
+    meter.max=Math.max(1,total)
+    meter.value=visits
+    meter.setAttribute('aria-label',name)
+    line.append(row,meter)
+    block.append(line)
+  }
+  block.append(el('small','A visit is an arrival from outside this site. '+number(inside)+' other page views were clicks between your own pages, or direct visits from before December 24, 2026.'))
+  return block
+}
 const contactNames={cv_download:'CV downloads',linkedin_click:'LinkedIn clicks',email_click:'Email clicks'}
 function contactClicks(rows) {
   const block=panel('Contact clicks','rank')
@@ -272,13 +321,15 @@ async function renderTraffic() {
   if(deep){
     const grid=el('div',undefined,'reports')
     grid.append(blogReads(state.published,data,year,true))
+    grid.append(visitSources(data.sources,true))
     if(data.clicks)grid.append(contactClicks(data.clicks))
     grid.append(countryRanking(data.countries||[],true),ranking('Pages',data.pages),
-      ranking('Referral domains',data.sources,name=>name||'Direct or internal'),ranking('Browsers',data.browsers),
+      ranking('Referral domains',data.sources,name=>name==='direct'?'Direct link or unknown':name||'Inside the site or earlier direct visits'),ranking('Browsers',data.browsers),
       ring('Page languages',data.languages),dailyTable())
     host.append(grid)
   } else {
     host.append(blogReads(state.published,data,year,false))
+    host.append(visitSources(data.sources,false))
     if(data.clicks)host.append(contactClicks(data.clicks))
     host.append(countryRanking(data.countries||[],false))
     const recent=panel('Latest articles','latest')
