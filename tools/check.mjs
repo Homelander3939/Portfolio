@@ -209,7 +209,7 @@ try {
         // Contact clicks reach Google Analytics through Zaraz without delaying the link.
         const contacts=await page.evaluate(()=>{
           const sent=[]
-          globalThis.zaraz={track:(name,data)=>{ sent.push([name,data.contact]) }}
+          globalThis.zaraz={track:name=>{ sent.push(name) }}
           const stop=event=>event.preventDefault()
           addEventListener('click',stop)
           for(const selector of ['.lead [download]','.contact-linkedin','.contact-email .email','#nav a']) document.querySelector(selector).click()
@@ -217,7 +217,7 @@ try {
           delete globalThis.zaraz
           return sent
         })
-        assert.deepEqual(contacts,[['contact_click','cv'],['contact_click','linkedin'],['contact_click','email']])
+        assert.deepEqual(contacts,['cv_download','linkedin_click','email_click'])
         const downloading=page.waitForEvent('download',{timeout:4000})
         await page.locator('.lead [download]').click()
         assert((await downloading).suggestedFilename().endsWith(lang.toUpperCase()+'.pdf'))
