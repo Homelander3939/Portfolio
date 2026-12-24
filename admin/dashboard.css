@@ -101,6 +101,10 @@ progress::-webkit-progress-value{background:var(--mint);border-radius:8px}
 summary{font-size:16px;font-weight:600}
 table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;margin-top:14px}
 td,th{padding:9px 4px;border-bottom:1px solid var(--line)}
+.reports .reads{grid-column:1/-1}
+.reads td:first-child{overflow-wrap:anywhere}
+.reads :is(td,th):not(:first-child){text-align:right;padding-left:12px;white-space:nowrap}
+.reads small{margin-top:14px}
 .key-form{display:grid;grid-template-columns:1.2fr 1.5fr .7fr auto;gap:14px;align-items:end}
 .issued,.key-list li{display:flex;align-items:end;gap:12px;padding:14px;background:var(--panel);border-radius:10px;overflow-wrap:anywhere}
 .issued label,.key-list div{flex:1}
@@ -150,6 +154,9 @@ td,th{padding:9px 4px;border-bottom:1px solid var(--line)}
   #date-range button{padding:9px}
   .card{border-radius:12px}
   .plot{margin-left:22px}
+  .reads :is(td,th):nth-child(4){display:none}
+  .reads table{font-size:12px}
+  .reads :is(td,th):not(:first-child){padding-left:7px}
   .ring-card{gap:12px}
   .ring{width:95px}
   .tick{font-size:10px}

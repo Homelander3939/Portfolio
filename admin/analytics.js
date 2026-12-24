@@ -167,6 +167,35 @@ function ranking(title,rows,format=s=>s,total=report.views) {
   }
   return block
 }
+// Every published post, also those without reads, plus deleted posts that still have some.
+function blogReads(posts,data,year,deep) {
+  const block=panel('Blog post reads','reads')
+  const counts=source=>new Map(source.articles.map(row=>[row.name,row]))
+  const current=counts(data), yearly=year&&counts(year)
+  const titles=new Map(posts.map(post=>['/blog/'+post.slug+'/',post.title]))
+  const rows=[...new Set([...titles.keys(),...current.keys(),...(yearly?yearly.keys():[])])].map(name=>({
+    title:titles.get(name)||name,views:current.get(name)?.views||0,visitors:current.get(name)?.visitors||0,
+    year:yearly?yearly.get(name)?.views||0:null
+  })).sort((a,b)=>b.views-a.views||b.year-a.year||a.title.localeCompare(b.title))
+  const total=rows.reduce((sum,row)=>sum+row.views,0)
+  if(!deep)block.firstChild.append(action('All posts →',()=>showSection('analytics').catch(fail),'text'))
+  if(!rows.length){
+    block.append(el('p','No published posts yet.'))
+    return block
+  }
+  const table=el('table'), head=table.createTHead().insertRow(), body=table.createTBody()
+  for(const title of ['Post','Reads','Readers','Share','12 months']) {
+    const cell=el('th',title)
+    cell.scope='col'
+    head.append(cell)
+  }
+  for(const row of deep?rows:rows.slice(0,5)) {
+    const line=body.insertRow()
+    for(const value of [row.title,number(row.views),number(row.visitors),share(row.views,total),row.year===null?'—':number(row.year)]) line.insertCell().textContent=value
+  }
+  block.append(table,el('small','A read is one opening of the post, in any language. Reads, Readers and Share follow the dates chosen above.'))
+  return block
+}
 const contactNames={cv_download:'CV downloads',linkedin_click:'LinkedIn clicks',email_click:'Email clicks'}
 function contactClicks(rows) {
   const block=panel('Contact clicks','rank')
@@ -220,7 +249,9 @@ async function renderTraffic() {
   const revision=++reportRevision
   const host=$('#traffic-result')
   const params=new URLSearchParams(new FormData(range))
-  const [data,state]=await Promise.all([request('analytics?'+params),loadArticles()])
+  const yearParams=new URLSearchParams({from:daysAgo(365),to:daysAgo(0)})
+  const [data,state,year]=await Promise.all([request('analytics?'+params),loadArticles(),
+    request('analytics?'+yearParams).catch(()=>null)])
   if(revision!==reportRevision||!session)return
   report=data
   const deep=active==='analytics'
@@ -240,13 +271,14 @@ async function renderTraffic() {
   host.replaceChildren(stats,charts,info)
   if(deep){
     const grid=el('div',undefined,'reports')
-    const titles=new Map(state.published.map(p=>['/blog/'+p.slug+'/',p.title]))
+    grid.append(blogReads(state.published,data,year,true))
     if(data.clicks)grid.append(contactClicks(data.clicks))
-    grid.append(countryRanking(data.countries||[],true),ranking('Pages',data.pages),ranking('Article performance',data.articles,name=>titles.get(name)||name),
+    grid.append(countryRanking(data.countries||[],true),ranking('Pages',data.pages),
       ranking('Referral domains',data.sources,name=>name||'Direct or internal'),ranking('Browsers',data.browsers),
       ring('Page languages',data.languages),dailyTable())
     host.append(grid)
   } else {
+    host.append(blogReads(state.published,data,year,false))
     if(data.clicks)host.append(contactClicks(data.clicks))
     host.append(countryRanking(data.countries||[],false))
     const recent=panel('Latest articles','latest')
