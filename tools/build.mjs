@@ -204,10 +204,10 @@ function page(p, project, body, blog, extra) {
   <link rel="icon" href="${prefix}assets/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png">
   <link rel="preload" href="${prefix}assets/fonts/${t('space-grotesk','noto-sans-georgian','geist')}.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">
   <script type="application/ld+json">${schema(p,project,title,description,image,blog,extra)}</script>
-  <script defer src="${prefix}assets/site.js?v=${jsVersion}"></script>
+  <script defer src="${prefix}assets/site.js?v=${jsVersion}" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body id="top"${project ? ' class="case-page"' : ''}>
   <a class="skip" href="#main">${escape(p.labels.skipToContent)}</a>

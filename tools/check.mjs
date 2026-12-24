@@ -261,6 +261,23 @@ try {
   await touchPage.touchscreen.tap(80,250)
   assert.equal(await touchPage.locator('.pointer-orb').count(),0)
   await touchPage.close()
+  // The page must not move when site.js arrives late, and the links must stay usable when it never does.
+  const slowPage=await browser.newPage({viewport:{width:390,height:844}})
+  let release
+  const held=new Promise(resolve=>{release=resolve})
+  await slowPage.route('**/site.js*',async route=>{await held;await route.continue()})
+  await slowPage.goto(new URL('../index.html',import.meta.url).href,{waitUntil:'commit'})
+  const mast=slowPage.locator('.mast')
+  await mast.waitFor()
+  const heightBefore=(await mast.boundingBox()).height
+  release()
+  await slowPage.locator('.menu').waitFor()
+  assert.equal((await mast.boundingBox()).height,heightBefore)
+  await slowPage.unroute('**/site.js*')
+  await slowPage.route('**/site.js*',route=>route.abort())
+  await slowPage.goto(new URL('../ka/index.html',import.meta.url).href)
+  await slowPage.locator('#nav a').first().waitFor()
+  await slowPage.close()
 } finally {await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
 else console.log('Local assets, anchors, metadata, layout, navigation, filters, CV downloads and sample accessibility checks passed.')
