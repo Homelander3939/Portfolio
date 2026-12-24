@@ -16,7 +16,7 @@ const toFile = url => {
 }
 const blogPosts=loadPosts(fileURLToPath(root))
 const displayOrder=orderBlogPosts(blogPosts,loadBlogOrder(fileURLToPath(root)))
-assert.equal(new Set(pages).size,languages.length*(profile('en').projects.length+2)+blogPosts.reduce((total,post)=>total+articleLanguages(post).length,0))
+assert.equal(new Set(pages).size,languages.length*(profile('en').projects.length+3)+blogPosts.reduce((total,post)=>total+articleLanguages(post).length,0))
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--disable-gpu']})
 const errors=[]
 try {
@@ -45,6 +45,7 @@ try {
       const isHome=url===base+localePath(lang)
       const post=blogPosts.find(post=>url===base+blogRoute(lang,post.slug))
       const isBlog=url===base+blogRoute(lang)
+      const isWorks=url===base+localePath(lang)+'work/'
       await page.goto(url)
       const data=await page.evaluate(()=>({
         lang:document.documentElement.lang,
@@ -65,8 +66,19 @@ try {
       }
       assert.equal(data.alternate.length,(post?articleLanguages(post).length:languages.length)+1)
       assert(data.alternate.every(link=>pages.includes(link)))
-      assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':post?'BlogPosting':isBlog?'CollectionPage':'Article'))
+      assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':post?'BlogPosting':isBlog||isWorks?'CollectionPage':'Article'))
+      assert.equal(await page.locator('[data-year]').innerText(),js?String(Math.max(2026,new Date().getFullYear())):'2026')
+      const sized=await page.evaluate(()=>[...document.querySelectorAll('img[srcset]')].flatMap(img=>
+        img.getAttribute('srcset').split(', ').map(entry=>new URL(entry.split(' ')[0],location.href).href)))
+      for(const image of sized) assert(existsSync(toFile(image)),image)
+      if(isWorks) {
+        assert.deepEqual(await page.locator('.project h2').allTextContents(),profile(lang).projects.map(project=>project.name))
+        for(const project of profile(lang).projects) {
+          assert.equal(await page.locator('.project-link[href="'+project.slug+'/"]').count(),1,url)
+        }
+      }
       if(post) {
+        assert((await page.title()).length<=72,'Shorten the search title of '+url)
         assert.equal(await page.locator('h1').innerText(),post[lang].title)
         assert.equal(await page.locator('.article-cover').getAttribute('alt'),post[lang].alt)
       }
@@ -144,7 +156,7 @@ try {
           if(bounds[0]>bounds[1] || bounds[2]>bounds[3])errors.push({url,width,js,bounds})
         }
       }
-      if(js&&(isHome||url.includes('smartbookly')||isBlog||post)){
+      if(js&&(isHome||url.includes('smartbookly')||isBlog||isWorks||post)){
         const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
         for(const v of result.violations) errors.push({url,rule:v.id,nodes:v.nodes.map(n=>n.target)})
         const theme=page.getByRole('switch')
@@ -194,6 +206,18 @@ try {
           await page.locator('[data-filter="'+key+'"]').click()
           assert.equal(await page.locator('.project:visible').count(),n)
         }
+        // Contact clicks reach Google Analytics through Zaraz without delaying the link.
+        const contacts=await page.evaluate(()=>{
+          const sent=[]
+          globalThis.zaraz={track:(name,data)=>{ sent.push([name,data.contact]) }}
+          const stop=event=>event.preventDefault()
+          addEventListener('click',stop)
+          for(const selector of ['.lead [download]','.contact-linkedin','.contact-email .email','#nav a']) document.querySelector(selector).click()
+          removeEventListener('click',stop)
+          delete globalThis.zaraz
+          return sent
+        })
+        assert.deepEqual(contacts,[['contact_click','cv'],['contact_click','linkedin'],['contact_click','email']])
         const downloading=page.waitForEvent('download',{timeout:4000})
         await page.locator('.lead [download]').click()
         assert((await downloading).suggestedFilename().endsWith(lang.toUpperCase()+'.pdf'))

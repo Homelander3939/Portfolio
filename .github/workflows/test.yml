@@ -1,0 +1,42 @@
+name: Test
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm ci
+      - name: Check that the committed pages match their source
+        run: |
+          node tools/build.mjs
+          git add --all --intent-to-add
+          git diff --exit-code --stat
+      - name: Check every page
+        run: npm test
+      # These clone the checkout and publish to a private copy of its main branch.
+      - name: Check the admin API
+        run: |
+          git checkout -B main
+          npm run test:api
+      - name: Check the article editor
+        run: npm run test:editor
