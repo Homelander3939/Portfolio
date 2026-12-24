@@ -23,6 +23,8 @@ export function orderBlogPosts(newestFirst, order) {
 
 export const translation = z.object({
   title: z.string().trim().min(3).max(110),
+  // A shorter title for search results. The article keeps its full headline.
+  searchTitle: z.string().trim().min(3).max(70).optional(),
   description: z.string().trim().min(20).max(220),
   alt: z.string().trim().min(4).max(200),
   body: z.string().trim().min(60).max(50000)

@@ -14,7 +14,7 @@
   <script defer src="config.js?v=2"></script>
   <script defer src="dashboard.js?v=5"></script>
   <script defer src="analytics.js?v=4"></script>
-  <script defer src="editor.js?v=6"></script>
+  <script defer src="editor.js?v=7"></script>
   <script defer src="article-order.js?v=3"></script>
   <script defer src="copy.js?v=5"></script>
 </head>
@@ -232,6 +232,7 @@
   <template id="edition">
     <section class="edition stack">
       <label>Title<input data-field="title" placeholder="Article title" maxlength="110"></label>
+      <label>Search title (optional, up to 60 characters)<input data-field="searchTitle" placeholder="Shorter title for Google" maxlength="70"></label>
       <label>Search description<textarea data-field="description" rows="3" maxlength="220" placeholder="What will the reader learn?"></textarea></label>
       <label>Cover alternative text<input data-field="alt" maxlength="200" placeholder="Describe the image"></label>
       <div><div class="format"></div><textarea aria-label="Article body in Markdown" data-field="body" rows="15" maxlength="50000" placeholder="Write your article in Markdown…"></textarea>

@@ -3,7 +3,10 @@
   "private": true,
   "scripts": {
     "build": "node tools/build.mjs && node tools/exports.mjs",
+    "images": "node tools/images.mjs",
     "test": "node tools/check.mjs",
+    "test:api": "node tools/check-portfolio-api.mjs",
+    "test:editor": "node tools/check-blog-editor.mjs",
     "blog:admin": "node tools/blog-admin.mjs",
     "blog:mcp": "node tools/blog-mcp.mjs"
   },

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn, execFile } from 'node:child_process'
-import { mkdtemp, rm, symlink } from 'node:fs/promises'
+import { mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -31,6 +31,10 @@ try {
   await git('git',['clone','--bare','--local',checkout,remote])
   await git('git',['clone',remote,repo])
   await symlink(join(checkout,'node_modules'),join(repo,'node_modules'),'junction')
+  // Use newest first in the fixture. A saved order places new articles after the ordered ones.
+  await writeFile(join(repo,'blog-order.json'),'[]\n')
+  await git('git',['-C',repo,'-c','user.name=Test','-c','user.email=test@example.com','commit','--allow-empty','-am','Use newest first'])
+  await git('git',['-C',repo,'push','origin','HEAD:main'])
   await client.connect(new StdioClientTransport({
     command:process.execPath,args:[join(repo,'tools','blog-mcp.mjs')],env
   }))

@@ -61,6 +61,7 @@ I work with companies on defined projects, from a focused assessment to hands-on
 
 ## Projects
 
+- [Projects](https://ananiadevsurashvili.com/work/)
 - [TechNewsList](https://ananiadevsurashvili.com/work/technewslist/): An AI-assisted newsroom with editorial checks across five languages.
 - [SmartBookly](https://ananiadevsurashvili.com/work/smartbookly/): A booking calendar, CRM and AI assistant for small teams.
 - [Devso Labs](https://ananiadevsurashvili.com/work/devsolabs/): A project estimator and AI advisor for planning software builds.

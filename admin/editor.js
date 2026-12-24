@@ -186,7 +186,9 @@ function changeLang(code){
   for(const [key,edition] of Object.entries(editions))edition.hidden=key!==lang
 }
 function values(edition) {
-  return Object.fromEntries([...edition.querySelectorAll('[data-field]')].map(input=>[input.dataset.field,input.value.trim()]))
+  const record=Object.fromEntries([...edition.querySelectorAll('[data-field]')].map(input=>[input.dataset.field,input.value.trim()]))
+  if(!record.searchTitle)delete record.searchTitle
+  return record
 }
 function updateMediaSource() {
   const upload=mediaForm.elements.source.value==='upload'
@@ -264,11 +266,11 @@ mediaForm.onsubmit=async event=>{
   finally{uploadingMedia=button.disabled=$('#cancel-media').disabled=false}
 }
 function updateEdition(edition) {
-  const {body,title,description,alt}=values(edition)
+  const {body,title,searchTitle,description,alt}=values(edition)
   const words=body?body.split(/\s+/).length:0
   edition.querySelector('.reading').textContent=`${words} words · ${Math.ceil(words/210)} min read · ${description.length}/220 description characters`
   edition.querySelector('.snippet small').textContent=site+portfolioAdmin.locales[edition.lang].prefix+'blog/'+(fields.slug.value||'…')+'/'
-  edition.querySelector('.snippet strong').textContent=title||'Article title'
+  edition.querySelector('.snippet strong').textContent=searchTitle||title||'Article title'
   edition.querySelector('.snippet p').textContent=description||'Your search description will appear here.'
   const problems=[title.length<3&&'title (3+ characters)',description.length<20&&'description (20+)',alt.length<4&&'image description (4+)',body.length<60&&'body (60+)'].filter(Boolean)
   edition.querySelector('.checks').textContent=problems.length?'Still needed for this language — '+problems.join(', '):'✓ Title, description, image text and body meet the length requirements.'

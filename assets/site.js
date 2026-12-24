@@ -44,6 +44,17 @@ if (apiEndpoint && siteRoot && location.href.startsWith(siteRoot) &&
   if (document.prerendering) document.addEventListener('prerenderingchange',trackVisit,{once:true})
   else trackVisit()
 }
+const year = document.querySelector('[data-year]')
+if (year) year.textContent = String(Math.max(2026,new Date().getFullYear()))
+// Report contact clicks to Google Analytics. Cloudflare Zaraz applies the visitor's cookie choice.
+document.addEventListener('click', event => {
+  const target = event.target.closest?.('a[href],[data-copy]')
+  const href = target?.getAttribute('href') || ''
+  const contact = /\/Anania-Devsurashvili-CV-[A-Z]{2}\.pdf$/.test(href) ? 'cv_download'
+    : /^https:\/\/(?:www\.)?linkedin\.com\//.test(href) ? 'linkedin_click'
+    : href.startsWith('mailto:') || target?.matches('[data-copy]') ? 'email_click' : ''
+  if (contact) Promise.resolve(globalThis.zaraz?.track?.(contact)).catch(()=>{})
+})
 // Make directory URLs work when the site is opened directly from disk.
 if (location.protocol === 'file:') {
   for (const link of document.links) {
