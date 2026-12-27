@@ -15,7 +15,9 @@ const show = (revision,path) => { try { return git('show',revision+':'+path) } c
 const visible = html => html && [/<title>.*?<\/title>/s,/<meta name="description".*?>/s,/<main.*<\/main>/s].map(part=>html.match(part)?.[0]).join('\n')
 
 export function changedPages(before, after) {
-  const urls = [...show(after,'sitemap.xml').matchAll(/<loc>(.+?)<\/loc>/g)].map(match=>match[1])
+  // The earlier sitemap still lists deleted pages, so search engines hear about removals too.
+  const urls = [...new Set([before,after].flatMap(revision=>
+    [...(show(revision,'sitemap.xml')||'').matchAll(/<loc>(.+?)<\/loc>/g)].map(match=>match[1])))]
   return folders.flatMap(folder=>{
     const first = !show(before,keyFile(folder))
     const urlList = urls.filter(url=>{
