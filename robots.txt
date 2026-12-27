@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /portfolio-api/
+Disallow: /cdn-cgi/
 
 Sitemap: https://ananiadevsurashvili.com/sitemap.xml

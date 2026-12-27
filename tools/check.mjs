@@ -17,6 +17,8 @@ const toFile = url => {
 const blogPosts=loadPosts(fileURLToPath(root))
 const displayOrder=orderBlogPosts(blogPosts,loadBlogOrder(fileURLToPath(root)))
 assert.equal(new Set(pages).size,languages.length*(profile('en').projects.length+4)+blogPosts.reduce((total,post)=>total+articleLanguages(post).length,0))
+// Cloudflare adds its own scripts under /cdn-cgi/. Crawlers should skip those and the private paths, and nothing else.
+assert.deepEqual([...readFileSync(new URL('robots.txt',root),'utf8').matchAll(/^Disallow: (.*)$/gm)].map(m=>m[1]),['/admin/','/portfolio-api/','/cdn-cgi/'])
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--disable-gpu']})
 const errors=[]
 try {
@@ -68,6 +70,7 @@ try {
       assert.equal(data.alternate.length,(post?articleLanguages(post).length:languages.length)+1)
       assert(data.alternate.every(link=>pages.includes(link)))
       assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':post?'BlogPosting':isBlog||isWorks?'CollectionPage':isPrivacy?'WebPage':'Article'))
+      assert.equal(data.nodes.includes('BreadcrumbList'),!isHome,url)
       assert.equal(await page.locator('[data-year]').innerText(),js?String(Math.max(2026,new Date().getFullYear())):'2026')
       const sized=await page.evaluate(()=>[...document.querySelectorAll('img[srcset]')].flatMap(img=>
         img.getAttribute('srcset').split(', ').map(entry=>new URL(entry.split(' ')[0],location.href).href)))

@@ -103,7 +103,12 @@ function schema(p, project, title, description, image, blog, extra) {
         '@type':'ListItem',position:index+1,name:entry[p.lang].title,url:base+blogRoute(p.lang,entry.slug)
       }))
     }}
-    return JSON.stringify({'@context':'https://schema.org','@graph':[website,person,pageNode]}).replaceAll('<','\\u003c')
+    const breadcrumbs = {'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:p.name,item:absolute(p.lang)},
+      {'@type':'ListItem',position:2,name:p.labels.blog,item:base+blogRoute(p.lang)},
+      ...(post?[{'@type':'ListItem',position:3,name:post[p.lang].title,item:url}]:[])
+    ]}
+    return JSON.stringify({'@context':'https://schema.org','@graph':[website,person,pageNode,breadcrumbs]}).replaceAll('<','\\u003c')
   }
   const webpage = {
     '@type': project ? 'Article' : 'ProfilePage', '@id':url+'#page', url, name:title,
@@ -619,6 +624,7 @@ write('robots.txt',`User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /portfolio-api/
+Disallow: /cdn-cgi/
 
 Sitemap: ${base}sitemap.xml`)
 write('admin/config.js','globalThis.portfolioAdmin = '+JSON.stringify({api:apiBase,site:base,locales})+';')
