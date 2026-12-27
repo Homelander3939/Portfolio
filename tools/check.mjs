@@ -5,6 +5,7 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { base, profile } from './content.mjs'
 import { articleLanguages, blogRoute, loadBlogOrder, loadPosts, orderBlogPosts } from './blog-content.mjs'
+import { consultingPath, consultingText } from './consulting-page.mjs'
 import { languages, localePath } from './locales.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -16,7 +17,7 @@ const toFile = url => {
 }
 const blogPosts=loadPosts(fileURLToPath(root))
 const displayOrder=orderBlogPosts(blogPosts,loadBlogOrder(fileURLToPath(root)))
-assert.equal(new Set(pages).size,languages.length*(profile('en').projects.length+4)+blogPosts.reduce((total,post)=>total+articleLanguages(post).length,0))
+assert.equal(new Set(pages).size,languages.length*(profile('en').projects.length+5)+blogPosts.reduce((total,post)=>total+articleLanguages(post).length,0))
 // Cloudflare adds its own scripts under /cdn-cgi/. Crawlers should skip those and the private paths, and nothing else.
 assert.deepEqual([...readFileSync(new URL('robots.txt',root),'utf8').matchAll(/^Disallow: (.*)$/gm)].map(m=>m[1]),['/admin/','/portfolio-api/','/cdn-cgi/'])
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--disable-gpu']})
@@ -48,6 +49,7 @@ try {
       const post=blogPosts.find(post=>url===base+blogRoute(lang,post.slug))
       const isBlog=url===base+blogRoute(lang)
       const isPrivacy=url===base+localePath(lang)+'privacy/'
+      const isConsulting=url===base+localePath(lang)+consultingPath
       const isWorks=url===base+localePath(lang)+'work/'
       await page.goto(url)
       const data=await page.evaluate(()=>({
@@ -69,7 +71,7 @@ try {
       }
       assert.equal(data.alternate.length,(post?articleLanguages(post).length:languages.length)+1)
       assert(data.alternate.every(link=>pages.includes(link)))
-      assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':post?'BlogPosting':isBlog||isWorks?'CollectionPage':isPrivacy?'WebPage':'Article'))
+      assert(data.nodes.includes('Person')&&data.nodes.includes(isHome?'ProfilePage':post?'BlogPosting':isBlog||isWorks?'CollectionPage':isPrivacy||isConsulting?'WebPage':'Article'))
       assert.equal(data.nodes.includes('BreadcrumbList'),!isHome,url)
       assert.equal(await page.locator('[data-year]').innerText(),js?String(Math.max(2026,new Date().getFullYear())):'2026')
       const sized=await page.evaluate(()=>[...document.querySelectorAll('img[srcset]')].flatMap(img=>
@@ -77,6 +79,15 @@ try {
       for(const image of sized) assert(existsSync(toFile(image)),image)
       assert.equal(await page.locator('.foot-bottom a').first().innerText(),profile(lang).privacy.title)
       if(isPrivacy) assert.deepEqual(await page.locator('.article-copy h2').allTextContents(),profile(lang).privacy.sections.map(section=>section.title))
+      assert.equal(await page.locator('.foot-bottom a[href$="'+consultingPath+'"]').count(),1,url)
+      if(isConsulting) {
+        const copy=profile(lang), {management,ai}=copy.consulting
+        assert.equal(await page.locator('h1').innerText(),consultingText(lang).title)
+        assert.equal(data.nodes.filter(type=>type==='Service').length,2)
+        assert.deepEqual(await page.locator('.article-copy h2').allTextContents(),[management.title,ai.title,consultingText(lang).process,consultingText(lang).questions])
+        for(const item of [...management.deliverables,...ai.deliverables]) assert.equal(await page.locator('.article-copy li').getByText(item,{exact:true}).count(),1,item)
+        assert.equal(await page.locator('#process li').count(),4)
+      }
       if(isWorks) {
         assert.deepEqual(await page.locator('.project h2').allTextContents(),profile(lang).projects.map(project=>project.name))
         for(const project of profile(lang).projects) {
@@ -113,7 +124,8 @@ try {
         assert.deepEqual(await page.locator('#consulting h4').allTextContents(),[copy.consulting.ai.title,copy.consulting.management.title])
         assert.deepEqual(await page.locator('.consulting-services section').evaluateAll(services=>services.map(service=>service.querySelectorAll('li').length)),[5,5])
         assert.deepEqual(await page.locator('.lang > *').allTextContents(),['EN','KA','UK'])
-        assert.equal(await page.locator('#consulting a').getAttribute('href'),'#contact')
+        assert.equal(await page.locator('#consulting .button').getAttribute('href'),'#contact')
+        assert.equal(await page.locator('.consulting-more').getAttribute('href'),consultingPath)
         assert.equal(await page.locator('.lead .primary').getAttribute('href'),'#consulting')
         assert.equal(data.cards,6)
         assert.deepEqual(await page.locator('.project h3').allTextContents(),['TechNewsList','SmartBookly','Devso Labs','HRHubly','SportsBriefly','Front Line'])
@@ -162,7 +174,7 @@ try {
           if(bounds[0]>bounds[1] || bounds[2]>bounds[3])errors.push({url,width,js,bounds})
         }
       }
-      if(js&&(isHome||url.includes('smartbookly')||isBlog||isWorks||isPrivacy||post)){
+      if(js&&(isHome||url.includes('smartbookly')||isBlog||isWorks||isPrivacy||isConsulting||post)){
         const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
         for(const v of result.violations) errors.push({url,rule:v.id,nodes:v.nodes.map(n=>n.target)})
         const theme=page.getByRole('switch')

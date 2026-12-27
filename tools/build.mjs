@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { base, profile } from './content.mjs'
 import { localePath, locales } from './locales.mjs'
 import { portraitWidths, screenWidths, srcset } from './image-sizes.mjs'
+import { consultingPath, consultingText } from './consulting-page.mjs'
 import { blogRoute, escapeHtml, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown } from './blog-content.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -31,6 +32,10 @@ const worksRoute = lang => localePath(lang) + 'work/'
 // Pages outside the profile, case studies and blog.
 const worksPageInfo = p => ({path:'work/',section:'projects',title:p.labels.projects,description:worksDescription(p),list:true})
 const privacyPageInfo = p => ({path:'privacy/',title:p.privacy.title,description:p.privacy.description})
+const consultingPageInfo = p => {
+  const {title,searchTitle,description} = consultingText(p.lang)
+  return {path:consultingPath,title,searchTitle,description,services:true}
+}
 const worksDescription = p => p.t(
   'Six products by Anania Devsurashvili: AI publishing, booking software, recruitment tools and a browser game. Each page covers the problem, the work and the result.',
   'ანანია დევსურაშვილის ექვსი პროდუქტი: AI გამომცემლობა, ჯავშნების სისტემა, დასაქმების პროგრამა და ბრაუზერის თამაში. თითოეულ გვერდზე აღწერილია პრობლემა, სამუშაო და შედეგი.',
@@ -87,7 +92,11 @@ function schema(p, project, title, description, image, blog, extra) {
       {'@type':'BreadcrumbList',itemListElement:[
         {'@type':'ListItem',position:1,name:p.name,item:absolute(p.lang)},
         {'@type':'ListItem',position:2,name:extra.title,item:url}
-      ]}
+      ]},
+      ...(extra.services?['ai','management'].map(key=>({
+        '@type':'Service','@id':url+'#'+key,url:url+'#'+key,provider:author,areaServed:['Georgia','Europe'],
+        name:p.consulting[key].title,description:p.consulting[key].description
+      })):[])
     ]}).replaceAll('<','\\u003c')
   }
   if (blog) {
@@ -153,7 +162,7 @@ function page(p, project, body, blog, extra) {
   const home = blog || project || extra ? prefix+route(lang) : ''
   // Google shows about 60 characters. Leave out the name when it would push the title past that.
   const searchTitle = translation && (translation.searchTitle || translation.title)
-  const title = extra ? extra.title + ' | ' + name
+  const title = extra ? (extra.searchTitle || extra.title) + ' | ' + name
     : translation ? searchTitle + (searchTitle.length+name.length+3>60 ? '' : ' | '+name)
     : blog ? p.labels.blog + ' | ' + name
     : project ? project.name + ' — ' + project.field + ' | ' + name : p.title
@@ -249,7 +258,7 @@ function page(p, project, body, blog, extra) {
           <a class="contact-profile" href="${escape(p.linkedIn)}" target="_blank" rel="noopener">${escape(p.labels.profileLink)} ${icon('upRight')}</a>
         </div>
       </div>
-      <div class="foot-bottom"><span>© <span data-year>2026</span> ${escape(name)}</span><a href="${prefix}${localePath(lang)}privacy/">${escape(p.privacy.title)}</a><a href="#top">${escape(p.labels.backToTop)} ${icon('up')}</a></div>
+      <div class="foot-bottom"><span>© <span data-year>2026</span> ${escape(name)}</span><a href="${prefix}${localePath(lang)}privacy/">${escape(p.privacy.title)}</a><a href="${prefix}${localePath(lang)}${consultingPath}">${escape(consultingText(lang).link)}</a><a href="#top">${escape(p.labels.backToTop)} ${icon('up')}</a></div>
     </div>
   </footer>
 </body>
@@ -316,6 +325,60 @@ function privacyPage(p) {
       </header>
       <div class="article-copy">
         ${p.privacy.sections.map(({title,text})=>`<h2>${escape(title)}</h2>\n        <p>${escape(text)}</p>`).join('\n        ')}
+      </div>
+    </article>
+  </div>`
+}
+
+function consultingPage(p,prefix) {
+  const copy = consultingText(p.lang)
+  const list = items => `<ul>${items.map(item=>`<li>${item}</li>`).join('')}</ul>`
+  const project = slug => {
+    const q = p.projects.find(item=>item.slug===slug)
+    return `<a href="../${slug}/">${escape(q.name)}</a>: ${escape(q.blurb)}`
+  }
+  const job = j => `<strong>${escape(j.company)}</strong> (${escape(j.date)}): ${escape(j.text)}`
+  const evidence = {
+    ai:[project('technewslist'),project('smartbookly')],
+    management:p.jobs.slice(0,2).map(job)
+  }
+  const service = key => `<section id="${key}">
+          <h2>${escape(p.consulting[key].title)}</h2>
+          <p>${escape(p.consulting[key].description)}</p>
+          <h3>${escape(copy.signs)}</h3>
+          ${list(copy[key].map(escape))}
+          <h3>${escape(copy.deliverables)}</h3>
+          ${list(p.consulting[key].deliverables.map(escape))}
+          <h3>${escape(copy.evidence)}</h3>
+          ${list(evidence[key])}
+        </section>`
+  return `<div class="wrap blog-article">
+    <a class="back" href="${prefix+route(p.lang)}#consulting">${icon('back')} ${escape(p.consulting.heading)}</a>
+    <article>
+      <header class="article-header">
+        <h1>${escape(copy.title)}</h1>
+        <p class="article-deck">${escape(copy.lead)}</p>
+        <p class="post-meta">${escape(p.city)} <span aria-hidden="true">·</span> ${escape(p.available)}</p>
+      </header>
+      <div class="article-copy">
+        ${service('management')}
+        ${service('ai')}
+        <section id="process">
+          <h2>${escape(copy.process)}</h2>
+          <ol>${copy.steps.map(([name,detail])=>`<li><strong>${escape(name)}.</strong> ${escape(detail)}</li>`).join('')}</ol>
+        </section>
+        <section id="questions">
+          <h2>${escape(copy.questions)}</h2>
+          <h3>${escape(copy.where)}</h3>
+          <p>${escape(p.labels.availabilityNote)}</p>
+          <h3>${escape(copy.languages)}</h3>
+          <p>${escape(p.languages)}</p>
+          <h3>${escape(copy.roles)}</h3>
+          <p>${escape(p.available)}</p>
+          <h3>${escape(copy.qualifications)}</h3>
+          ${list(p.credentials.map(([short,label,issuer])=>`${escape(label)} (${escape(short)}), ${escape(issuer)}`))}
+          <p><a href="#contact">${escape(copy.contact)}</a></p>
+        </section>
       </div>
     </article>
   </div>`
@@ -436,6 +499,7 @@ function about(p) {
         </section>`
         }).join('')}
       </div>
+      <a class="consulting-more" href="${consultingPath}">${escape(consultingText(p.lang).link)} ${icon('arrow')}</a>
     </section>
   </section>`
 }
@@ -583,6 +647,8 @@ for (const p of profiles) {
   }
   urls.push(base+worksRoute(p.lang))
   write(worksRoute(p.lang)+'index.html',page(p,null,prefix=>worksPage(p,prefix),undefined,worksPageInfo(p)))
+  urls.push(base+localePath(p.lang)+consultingPath)
+  write(localePath(p.lang)+consultingPath+'index.html',page(p,null,prefix=>consultingPage(p,prefix),undefined,consultingPageInfo(p)))
   urls.push(base+localePath(p.lang)+'privacy/')
   write(localePath(p.lang)+'privacy/index.html',page(p,null,()=>privacyPage(p),undefined,privacyPageInfo(p)))
   for (const post of [null,...localizedPosts(p.lang)]) {
@@ -666,6 +732,7 @@ ${p.skills.map(skill=>`- ${skill.title} · ${skill.detail}`).join('\n')}
 
 ${p.consulting.intro}
 
+- [${consultingText(p.lang).title}](${base+localePath(p.lang)+consultingPath}) — ${consultingText(p.lang).lead}
 ${['ai','management'].map(key=>{
   const service = p.consulting[key]
   return `- [${service.title}](${absolute(p.lang)}#consulting-${key}) — ${service.description}\n${service.deliverables.map(item=>'  - '+item).join('\n')}`
