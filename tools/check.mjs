@@ -5,6 +5,7 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { base, profile } from './content.mjs'
 import { articleLanguages, blogRoute, loadBlogOrder, loadPosts, orderBlogPosts } from './blog-content.mjs'
+import { changedPages, folders, key, keyFile } from './indexnow.mjs'
 import { consultingPath, consultingText } from './consulting-page.mjs'
 import { languages, localePath } from './locales.mjs'
 
@@ -20,6 +21,8 @@ const displayOrder=orderBlogPosts(blogPosts,loadBlogOrder(fileURLToPath(root)))
 assert.equal(new Set(pages).size,languages.length*(profile('en').projects.length+5)+blogPosts.reduce((total,post)=>total+articleLanguages(post).length,0))
 // Cloudflare adds its own scripts under /cdn-cgi/. Crawlers should skip those and the private paths, and nothing else.
 assert.deepEqual([...readFileSync(new URL('robots.txt',root),'utf8').matchAll(/^Disallow: (.*)$/gm)].map(m=>m[1]),['/admin/','/portfolio-api/','/cdn-cgi/'])
+for(const folder of folders) assert.equal(readFileSync(new URL(keyFile(folder),root),'utf8'),key)
+assert.deepEqual(changedPages('HEAD','HEAD'),[])
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--disable-gpu']})
 const errors=[]
 try {
