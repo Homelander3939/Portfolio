@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { base, profile } from './content.mjs'
 import { localePath, locales } from './locales.mjs'
 import { portraitWidths, screenWidths, srcset } from './image-sizes.mjs'
+import { folders, key, keyFile } from './indexnow.mjs'
 import { consultingPath, consultingText } from './consulting-page.mjs'
 import { blogRoute, escapeHtml, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown } from './blog-content.mjs'
 
@@ -693,6 +694,7 @@ Disallow: /portfolio-api/
 Disallow: /cdn-cgi/
 
 Sitemap: ${base}sitemap.xml`)
+for (const folder of folders) writeFileSync(root+keyFile(folder),key)
 write('admin/config.js','globalThis.portfolioAdmin = '+JSON.stringify({api:apiBase,site:base,locales})+';')
 
 
