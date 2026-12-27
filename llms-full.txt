@@ -45,6 +45,7 @@ I help teams make decisions sooner and get software out the door. When a release
 
 I work with companies on defined projects, from a focused assessment to hands-on implementation with their teams.
 
+- [Agile coaching and AI consulting](https://ananiadevsurashvili.com/work/consulting/) — I help companies find where work gets stuck, then fix it with better delivery habits, a well-chosen AI tool or both.
 - [AI transformation and automation](https://ananiadevsurashvili.com/#consulting-ai) — Find a workflow worth improving, test an AI solution with the people who do the work, and measure what changes.
   - Audit repetitive work and prioritize AI use cases by value, effort and risk.
   - Prototype assistants and agents for tasks such as finding records, drafting content or assigning follow-ups.
@@ -342,6 +343,7 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 
 კომპანიებთან ვმუშაობ კონკრეტულ პროექტებზე, პროცესების შეფასებიდან მათ გუნდებთან ერთად ცვლილებების დანერგვამდე.
 
+- [Agile ქოუჩინგი და AI კონსულტაცია](https://ananiadevsurashvili.com/ka/work/consulting/) — კომპანიებს ვეხმარები იპოვონ, სად ფერხდება სამუშაო, და გამოასწორონ ეს უკეთესი პროცესით, სწორად შერჩეული AI ინსტრუმენტით ან ორივეთი.
 - [AI ტრანსფორმაცია და ავტომატიზაცია](https://ananiadevsurashvili.com/ka/#consulting-ai) — ვარჩევთ გასაუმჯობესებელ პროცესს, გუნდთან ერთად ვცდით AI გადაწყვეტას და ვზომავთ შედეგს.
   - განმეორებადი სამუშაოს შეფასება და AI-ის გამოყენების შემთხვევების შერჩევა სარგებლის, ძალისხმევისა და რისკის მიხედვით.
   - ასისტენტებისა და აგენტების პროტოტიპები ჩანაწერების მოძიებისთვის, ტექსტის მოსამზადებლად და შემდგომი ამოცანების გასანაწილებლად.
@@ -641,6 +643,7 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 
 Працюю з компаніями над конкретними проєктами, від оцінки процесу до впровадження змін разом із командою.
 
+- [Agile-коучинг і AI-консалтинг](https://ananiadevsurashvili.com/uk/work/consulting/) — Допомагаю компаніям знайти, де застрягає робота, і виправити це завдяки кращим процесам, вдало обраному AI-інструменту або обом.
 - [Трансформація з AI й автоматизація](https://ananiadevsurashvili.com/uk/#consulting-ai) — Обираємо процес, який варто покращити, випробовуємо рішення на реальних завданнях і вимірюємо результат.
   - Аудит повторюваної роботи й відбір сценаріїв застосування AI за користю, витратами та ризиком.
   - Прототипи асистентів і агентів для пошуку записів, підготовки матеріалів і призначення наступних дій.

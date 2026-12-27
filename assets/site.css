@@ -268,6 +268,7 @@ details[open]>summary::after{content:"−"}
 .consulting-services li{margin-top:6px;color:var(--gray)}
 .consulting-services ul{margin-top:12px;padding-inline-start:19px}
 .consulting-services li::marker{color:var(--orange)}
+.consulting-more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:22px;color:var(--paper);text-decoration:underline;text-underline-offset:.25em}
 .foot-main{display:grid;grid-template-columns:1fr .95fr;gap:10%}
 footer{background:#101012;border-top:1px solid var(--line)}
 .foot-main{align-items:center;padding:84px 0}
@@ -523,10 +524,13 @@ footer{background:#101012;border-top:1px solid var(--line)}
 .article-deck{margin:18px 0;font-size:clamp(17px,1.8vw,22px);text-wrap:pretty}
 .article-cover{width:min(100%,960px);aspect-ratio:1.9;object-fit:cover;object-position:top;margin:auto;border-radius:12px;background:#181819}
 .article-copy{padding-block:34px;font-size:17px;line-height:1.8;overflow-wrap:anywhere}
-.article-copy>*+*{margin-top:1.1em}
+.article-copy>*+*,.article-copy section>*+*{margin-top:1.1em}
 .article-copy :is(p,li){color:#c8c8cc}
 .article-copy h2,.article-copy h3{display:block;margin-top:1.5em;line-height:1.25;font-size:clamp(22px,3vw,31px);letter-spacing:-.032em}
 .article-copy ul,.article-copy ol{padding-inline-start:1.4em}
+.article-copy section+section{margin-top:46px;padding-top:34px;border-top:1px solid var(--line)}
+.article-copy section h2{margin-top:0}
+.article-copy section h3{font-size:19px;letter-spacing:-.015em}
 .article-copy a,.article-header a{color:#ff9c78;text-decoration:underline;text-underline-offset:.2em}
 .article-copy pre{max-width:100%;overflow:auto;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 .article-copy blockquote{margin-inline:0;padding-inline-start:1em;border-inline-start:2px solid var(--orange)}
