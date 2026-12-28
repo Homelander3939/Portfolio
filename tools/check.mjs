@@ -91,6 +91,8 @@ try {
         assert.deepEqual(await page.locator('.article-copy h2').allTextContents(),[management.title,ai.title,consultingText(lang).process,consultingText(lang).questions])
         for(const item of [...management.deliverables,...ai.deliverables]) assert.equal(await page.locator('.article-copy li').getByText(item,{exact:true}).count(),1,item)
         assert.equal(await page.locator('#process li').count(),4)
+        // Full-time work is mentioned only in this answer, not on the home page.
+        assert.equal(await page.locator('#questions').getByText(consultingText(lang).rolesAnswer,{exact:true}).count(),1)
       }
       if(isWorks) {
         assert.deepEqual(await page.locator('.project h2').allTextContents(),profile(lang).projects.map(project=>project.name))

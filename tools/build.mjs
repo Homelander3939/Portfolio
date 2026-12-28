@@ -376,7 +376,7 @@ function consultingPage(p,prefix) {
           <h3>${escape(copy.languages)}</h3>
           <p>${escape(p.languages)}</p>
           <h3>${escape(copy.roles)}</h3>
-          <p>${escape(p.available)}</p>
+          <p>${escape(copy.rolesAnswer)}</p>
           <h3>${escape(copy.qualifications)}</h3>
           ${list(p.credentials.map(([short,label,issuer])=>`${escape(label)} (${escape(short)}), ${escape(issuer)}`))}
           <p><a href="#contact">${escape(copy.contact)}</a></p>
