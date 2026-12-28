@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import { fileURLToPath } from 'node:url'
 import { base, profile } from './content.mjs'
+import { consultingPath } from './consulting-page.mjs'
 import { escapeHtml } from './blog-content.mjs'
 import { languages as siteLanguages, localePath } from './locales.mjs'
 
@@ -23,6 +24,17 @@ try {
     `})
     await page.evaluate(()=>document.fonts.ready)
     await page.screenshot({path:out+'share-'+lang+'.jpg',quality:92})
+    await page.goto(new URL(`../${localePath(lang)}${consultingPath}index.html`,import.meta.url).href)
+    await page.addStyleTag({content:`
+      :root{--wrap:1060px}
+      .mast,footer,.section,.back,.jump,.offer .actions{display:none}
+      .offer{padding:0;height:630px;border:0}
+      .offer-layout{height:630px;padding:0}
+      .offer h1{font-size:${lang==='en'?70:56}px}
+      .offer-lead::after{content:${JSON.stringify(p.name)};display:block;margin-top:34px;font-size:22px;color:var(--paper)}
+    `})
+    await page.evaluate(()=>document.fonts.ready)
+    await page.screenshot({path:out+'share-consulting-'+lang+'.jpg',quality:90})
     for (const project of p.projects) {
       await page.goto(new URL(`../${localePath(lang)}work/${project.slug}/index.html`,import.meta.url).href)
       await page.addStyleTag({content:`

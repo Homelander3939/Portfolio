@@ -510,7 +510,7 @@ export async function publishCopy({copy,expected}, repo=root) {
     if (text(value)===text(current)) return {status:'already-published'}
     if (text(previous)!==text(current)) throw Error('Someone updated the site text. Reload and review their changes.')
     await writeFile(join(worktree,'site-copy.json'),text(value))
-    const stage = ['site-copy.json','index.html','work','privacy','ka','uk','blog','llms.txt','llms-full.txt']
+    const stage = ['site-copy.json','index.html','consulting','work','privacy','ka','uk','blog','llms.txt','llms-full.txt']
     return {status:'pushed',commit:await push(stage,'Update portfolio site copy')}
   })
 }
