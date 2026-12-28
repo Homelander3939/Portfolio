@@ -1,10 +1,10 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { base, profile } from './content.mjs'
 import { localePath, locales } from './locales.mjs'
-import { portraitWidths, screenWidths, srcset } from './image-sizes.mjs'
+import { coverWidths, phoneWidths, portraitWidths, screenWidths, sized, srcset } from './image-sizes.mjs'
 import { folders, key, keyFile } from './indexnow.mjs'
 import { consultingPath, consultingText, oldConsultingPath } from './consulting-page.mjs'
 import { caseStudy, knowsAbout, labText, productRoles, youtube } from './positioning.mjs'
@@ -20,7 +20,10 @@ const localizedPosts = lang => posts.filter(post=>post[lang])
 const publicBlogPosts = orderBlogPosts(posts,loadBlogOrder(root))
 const localizedBlogOrder = lang => publicBlogPosts.filter(post=>post[lang])
 const version = file => createHash('sha256').update(readFileSync(root + 'assets/' + file,'utf8').replaceAll('\r\n','\n')).digest('hex').slice(0,10)
-const cssVersion = version('site.css')
+// Put the styles in each page, so the first visit needs no second request before anything shows.
+const css = readFileSync(root+'assets/site.css','utf8').replace(/\/\*.*?\*\//gs,'').replace(/\s+/g,' ')
+  .replace(/ ?([{};,]) ?/g,'$1').replaceAll(';}','}').trim()
+const inlineCss = prefix => css.replace(/url\((?!["']?(?:data|https?):)/g,'url('+prefix+'assets/')
 const jsVersion = version('site.js')
 function write(path, body) {
   mkdirSync(dirname(root + path), {recursive: true})
@@ -67,7 +70,7 @@ const brandMark = readFileSync(root+'assets/mark.svg','utf8')
   .replace('fill="#fafafa"', 'fill="currentColor" width="64" height="36" aria-hidden="true"')
   .replace(/<title>.*?<\/title>/, '')
   .trim()
-const social = p => `<a href="${escape(p.linkedIn)}" target="_blank" rel="noopener">${icon('linkedIn')}${escape(p.labels.social)}</a>`
+const social = p => `<a href="${escape(p.linkedIn)}" target="_blank" rel="noopener" aria-label="${escape(p.labels.messageLinkedIn)}">${icon('linkedIn')}${escape(p.labels.social)}</a>`
 const heading = label => `<h2><i class="slashes" aria-hidden="true"></i>${escape(label)}</h2>`
 const cvLink = (p, prefix) => `<a class="button" download href="${prefix}assets/${cvFile(p.lang)}">${icon('download')}${escape(p.labels.downloadCV)}</a>`
 
@@ -238,7 +241,8 @@ function page(p, project, body, blog, extra) {
   <link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png">
   <link rel="preload" href="${prefix}assets/fonts/${t('space-grotesk','noto-sans-georgian','geist')}.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
-  <link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">
+  <style>${inlineCss(prefix)}</style>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\\\.*"}},{"not":{"href_matches":"/admin/*"}}]},"eagerness":"moderate"}]}</script>
   <script type="application/ld+json">${schema(p,project,title,description,image,blog,extra)}</script>
   <script defer src="${prefix}assets/site.js?v=${jsVersion}" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
@@ -269,12 +273,11 @@ function page(p, project, body, blog, extra) {
           <p>${escapeHtml(p.contactBody)}</p>
         </div>
         <div class="reach">
-          <a class="contact-linkedin" href="${escape(p.linkedInMessage)}" target="_blank" rel="noopener">${icon('linkedIn')}<strong>${escape(p.labels.messageLinkedIn)}</strong>${icon('upRight')}</a>
+          <a class="contact-linkedin" href="${escape(p.linkedInMessage)}" target="_blank" rel="noopener">${icon('linkedIn')}<strong>${escape(p.labels.profileLink)}</strong>${icon('upRight')}</a>
           <div class="contact-email">
             <!--email_off--><a class="email" href="mailto:${escape(p.email)}">${escape(p.email)}</a><!--/email_off-->
             <button class="button" hidden data-copied="${escape(p.labels.copied)}" data-selected="${escape(p.labels.selected)}" data-copy="${p.email}">${icon('copy')}<span aria-live="polite">${escape(p.labels.copyEmail)}</span></button>
           </div>
-          <a class="contact-profile" href="${escape(p.linkedIn)}" target="_blank" rel="noopener">${escape(p.labels.profileLink)} ${icon('upRight')}</a>
         </div>
       </div>
       <div class="foot-bottom"><span>© <span data-year>2026</span> ${escape(name)}</span><a href="${prefix}${localePath(lang)}privacy/">${escape(p.privacy.title)}</a><a href="${prefix}${localePath(lang)}${consultingPath}">${escape(consultingText(lang).link)}</a><a href="#top">${escape(p.labels.backToTop)} ${icon('up')}</a></div>
@@ -292,7 +295,7 @@ function artwork(p, prefix) {
       <div class="marks"><i></i><i></i><i></i><i></i></div>
       <div class="coordinates">${escape(p.coordinates).replace('   ',' &nbsp; ')}</div>
     </div>
-    <img class="photo" fetchpriority="high" src="${prefix}assets/anania-devsurashvili.webp" srcset="${srcset(prefix+'assets/anania-devsurashvili.webp',portraitWidths,1122)}" sizes="(max-width: 850px) 92vw, 48vw" alt="${escape(p.name)}" width="1122" height="1402">
+    <img class="photo" fetchpriority="high" src="${prefix}assets/anania-devsurashvili.webp" srcset="${srcset(prefix+'assets/anania-devsurashvili.webp',portraitWidths,1122)}" sizes="(max-width: 740px) min(86vw, 441px), 50vw" alt="${escape(p.name)}" width="1122" height="1402">
     <div class="local">${icon('location')}${escape(p.city)}<span hidden data-clock></span></div>
     <button type="button" class="motion" hidden aria-label="${escape(p.labels.pauseRings)}" data-resume="${escape(p.labels.resumeRings)}">${icon('pause')}${icon('play')}</button>
   </div>`
@@ -306,7 +309,7 @@ function cover(q, prefix, eager=false) {
       <div class="browser-bar" aria-hidden="true"><i></i>${new URL(q.url).hostname.replace(/^www\./,'')}</div>
       <img class="screen" src="${src}.webp" srcset="${srcset(src+'.webp',screenWidths,q.slug==='smartbookly'?1360:1440)}" sizes="(max-width: 850px) 74vw, 38vw" width="1440" height="900" ${load} decoding="async" alt="${escape(q.alt)}">
     </div>
-    <img class="phone-shot" src="${src}-mobile.webp" width="420" height="860" ${load} decoding="async" alt="">
+    <img class="phone-shot" src="${src}-mobile.webp" srcset="${srcset(src+'-mobile.webp',phoneWidths,420)}" sizes="(max-width: 740px) 19vw, 10vw" width="420" height="860" ${load} decoding="async" alt="">
   </div>`
 }
 
@@ -580,7 +583,8 @@ ${q.url?`          <a class="button primary" href="${escape(q.url)}">${escape(p.
       </div>
       ${projectWalkthrough(p,q,prefix)}
       <div class="story">
-        ${[[p.labels.problem,q.problem],[p.labels.contribution,q.action],[p.labels.result,q.outcome],[p.labels.tools,q.tech]].map(([label,txt])=>`<section>${heading(label)}<p>${escape(txt)}</p></section>`).join('\n        ')}
+        ${[[p.labels.problem,q.problem],[p.labels.contribution,q.action],[p.labels.result,q.outcome]].map(([label,txt])=>`<section>${heading(label)}<p>${escape(txt)}</p></section>`).join('\n        ')}
+        <section>${heading(p.labels.tools)}<ul class="tags">${q.tech.split(', ').map(tool=>`<li>${escape(tool)}</li>`).join('')}</ul></section>
         <section>${heading(p.labels.highlights)}<ul>${q.highlights.map(item=>`<li>${escape(item)}</li>`).join('')}</ul></section>
       </div>
       <a href="../${next.slug}/" class="next">${escape(p.labels.nextProject)} <strong>${escape(next.name)} ${icon('arrow')}</strong></a>
@@ -625,12 +629,17 @@ const seriesLabel = (p,key) => ({
 })[key]
 const dateStamp = (lang,date) => `<time datetime="${escape(date)}">${new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(date))}</time>`
 
+function coverSet(prefix,image,sizes) {
+  const widths = coverWidths.filter(width=>existsSync(root+sized(image,width)))
+  return widths.length ? ` srcset="${srcset(prefix+image,widths,1200)}" sizes="${sizes}"` : ''
+}
+
 function postGrid(p,prefix,entries) {
   return `<div class="post-grid">${entries.map(post=>{
     const entry = post[p.lang]
     return `<article class="post-card">
       <a href="${prefix+blogRoute(p.lang,post.slug)}">
-        <img src="${prefix+post.image}" decoding="async" loading="lazy" alt="">
+        <img src="${prefix+post.image}"${coverSet(prefix,post.image,'(max-width: 540px) 92vw, (max-width: 780px) 46vw, 30vw')} width="1200" height="630" decoding="async" loading="lazy" alt="">
         <span class="post-meta">${escape(seriesLabel(p,post.series))} <span aria-hidden="true">·</span> ${dateStamp(p.lang,post.published)}</span>
         <h3>${escapeHtml(entry.title)}</h3>
         <p>${escapeHtml(entry.description)}</p>
@@ -659,7 +668,7 @@ function blogPage(p,prefix,post) {
     ${postGrid(p,prefix,localizedBlogOrder(p.lang))}
   </section>`
   const entry = post[p.lang]
-  const related = localizedPosts(p.lang).filter(item=>item.slug!==post.slug).slice(0,2)
+  const related = localizedPosts(p.lang).filter(item=>item.slug!==post.slug).slice(0,3)
   return `<div class="wrap blog-article">
     <a class="back" href="${prefix+blogRoute(p.lang)}">${icon('back')} ${escape(p.labels.blog)}</a>
     <article>
@@ -668,10 +677,10 @@ function blogPage(p,prefix,post) {
         <h1>${escapeHtml(entry.title)}</h1>
         <p class="article-deck">${escapeHtml(entry.description)}</p>
         <div class="post-meta"><a href="${prefix+route(p.lang)}#about">${escapeHtml(p.name)}</a><span aria-hidden="true">·</span>${dateStamp(p.lang,post.published)}
-          ${post.updated!==post.published?`<span>· ${escape(p.labels.updated)} ${dateStamp(p.lang,post.updated)}</span>`:''}
+          ${post.updated.slice(0,10)!==post.published.slice(0,10)?`<span>· ${escape(p.labels.updated)} ${dateStamp(p.lang,post.updated)}</span>`:''}
         </div>
       </header>
-      <img class="article-cover" src="${prefix+post.image}" alt="${escapeHtml(entry.alt)}" fetchpriority="high">
+      <img class="article-cover" src="${prefix+post.image}"${coverSet(prefix,post.image,'(max-width: 960px) 92vw, 960px')} width="1200" height="630" alt="${escapeHtml(entry.alt)}" fetchpriority="high">
       <div class="article-copy">${renderMarkdown(entry.body.replaceAll('{{site}}',prefix+route(p.lang)),{assetBase:prefix})}
         ${post.tags.length?`<ul class="post-tags" aria-label="${escape(p.labels.topics)}">${post.tags.map(tag=>`<li>#${escapeHtml(tag)}</li>`).join('')}</ul>`:''}
       </div>

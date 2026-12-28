@@ -3,7 +3,8 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { profile } from './content.mjs'
-import { portraitWidths, screenWidths, sized } from './image-sizes.mjs'
+import { loadPosts } from './blog-content.mjs'
+import { coverWidths, phoneWidths, portraitWidths, screenWidths, sized } from './image-sizes.mjs'
 
 const assets = fileURLToPath(new URL('../assets/',import.meta.url))
 async function resize(name,widths) {
@@ -13,7 +14,14 @@ async function resize(name,widths) {
   }
 }
 await resize('anania-devsurashvili.webp',portraitWidths)
-for (const {slug} of profile('en').projects) await resize(slug+'.webp',screenWidths)
+for (const {slug} of profile('en').projects) {
+  await resize(slug+'.webp',screenWidths)
+  await resize(slug+'-mobile.webp',phoneWidths)
+}
+// Article covers uploaded in the editor get these sizes when the article is published.
+for (const {image} of loadPosts(fileURLToPath(new URL('../',import.meta.url)))) {
+  if (image.startsWith('assets/blog/')) await resize(image.slice('assets/'.length),coverWidths)
+}
 
 const mark = readFileSync(assets+'mark.svg')
 const icon = async size => {
