@@ -7,6 +7,7 @@ import { localePath, locales } from './locales.mjs'
 import { portraitWidths, screenWidths, srcset } from './image-sizes.mjs'
 import { folders, key, keyFile } from './indexnow.mjs'
 import { consultingPath, consultingText } from './consulting-page.mjs'
+import { knowsAbout, labText, youtube } from './positioning.mjs'
 import { blogRoute, escapeHtml, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown } from './blog-content.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -73,11 +74,11 @@ function schema(p, project, title, description, image, blog, extra) {
   const person = {
     '@type': 'Person', '@id': base + '#person', name: p.name,
     alternateName: p.labels.alternateName,
-    url: absolute(p.lang), image: base + 'assets/anania-devsurashvili.webp',
-    jobTitle: [p.role, p.coach, p.jobs.find(j=>j.id==='alte').role], sameAs: [p.linkedIn,p.udemyTeaching.url], email: 'mailto:' + p.email,
+    url: base, image: base + 'assets/anania-devsurashvili.webp',
+    jobTitle: [p.role, p.coach, p.interest, p.jobs.find(j=>j.id==='alte').role], sameAs: [p.linkedIn,p.udemyTeaching.url,youtube], email: 'mailto:' + p.email,
     description: p.summary, homeLocation: {'@type':'Place', name:p.city},
     knowsLanguage: ['ka', 'en', 'ru'],
-    knowsAbout: ['Scrum', 'Kanban', 'Agile coaching', 'Jira', 'AI automation', 'Product management',
+    knowsAbout: [...knowsAbout,
       p.consulting.ai.title, p.consulting.management.title],
     worksFor: {'@type':'Organization', name:p.jobs[0].company},
     affiliation: {'@type':'CollegeOrUniversity', name:p.jobs.find(j=>j.id==='alte').company},
@@ -170,7 +171,7 @@ function page(p, project, body, blog, extra) {
   const description = extra ? extra.description : blog ? translation?.description ?? p.labels.blogDescription
     : project ? project.title + '. ' + project.blurb : p.description
   const image = base + (post?.image ?? `assets/share-${project ? project.slug+'-' : ''}${lang}.jpg`)
-  const alt = translation?.alt ?? (project ? project.name+' — '+project.title : name + ' — ' + p.role + ' · ' + p.coach + ' · ' + p.academicTitle)
+  const alt = translation?.alt ?? (project ? project.name+' — '+project.title : name + ' — ' + p.role + ' · ' + p.coach + ' · ' + p.interest)
   const equivalents = (post ? languages.filter(l=>post[l]) : languages)
   const equivalent = l=>extra ? localePath(l)+extra.path : blog ? blogRoute(l,post && post[l]?post.slug:undefined) : route(l,project)
   const defaultLanguage = equivalents.includes('en')?'en':equivalents[0]
@@ -417,6 +418,7 @@ function home(p,prefix) {
           ${Object.entries(categories).map(([id,label])=>`<button data-filter="${id}" aria-pressed="${id==='all'}">${escape(label)}</button>`).join('\n          ')}
         </div>
       </div>
+      <p class="lab-note">${escape(labText(p.lang))}</p>
       ${gallery(p,prefix,'work/')}
     </section>
     ${about(p)}
@@ -746,6 +748,8 @@ ${p.jobs.map(j=>`- ${j.company} — ${j.role} (${j.date}). ${j.text}`).join('\n'
 `:''}
 
 ## ${p.labels.projects}
+
+${labText(p.lang)}
 
 - [${p.labels.projects}](${base+worksRoute(p.lang)})
 ${p.projects.map(q=>`- [${q.name}](${absolute(p.lang,q)}): ${q.blurb}${full?` ${q.role}. ${q.action} ${q.outcome} ${q.highlights.join(' ')}${q.url?' '+q.url:''}`:''}`).join('\n')}

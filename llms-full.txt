@@ -1,10 +1,10 @@
 # Anania Devsurashvili
 
-> I’m an Associate Professor at Alte University with 8 years of IT experience, including 6 years leading and coaching software teams. I’ve helped a team of interns deliver two internal platforms. I also build business software and automate publishing workflows.
+> I’m a Senior Scrum Master and Agile Coach with 8+ years of IT experience, including 6+ years leading and coaching software teams. I’m also an Associate Professor at Alte University. I’ve helped a team of interns deliver two internal platforms. I also build business software and automate publishing workflows.
 
-- [Anania Devsurashvili | Associate Professor at Alte University](https://ananiadevsurashvili.com/)
+- [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://ananiadevsurashvili.com/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-EN.pdf)
-- Open to full-time roles, contracts and consulting · Tbilisi, Georgia
+- Available for Agile & AI consulting, project implementation and international collaborations · Remote & open to travel / on-site engagements across Europe · Tbilisi, Georgia
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
 - [Contact](https://ananiadevsurashvili.com/#contact)
 - ananiadevsurashvili@gmail.com
@@ -70,6 +70,8 @@ I work with companies on defined projects, from a focused assessment to hands-on
 
 
 ## Projects
+
+Devso Labs is my independent AI product lab. I act as AI Product Manager end to end there, and have shipped SmartBookly, HRHubly, TechNewsList and SportsBriefly.
 
 - [Projects](https://ananiadevsurashvili.com/work/)
 - [TechNewsList](https://ananiadevsurashvili.com/work/technewslist/): An AI-assisted newsroom with editorial checks across five languages. Founder & AI product manager. I defined separate checks for research, drafting, translation and distribution. I set rules for when an AI agent should pause for review and when it can continue to the next step. TechNewsList publishes in five languages. I can check which edition or translation needs attention and review reader traffic separately from automated visits. Seven sections cover AI, crypto, fintech, hardware, software, robotics and gaming. Every article comes with a short summary and key points, so readers can decide whether to go deeper. Readers can search the site, follow trending stories or subscribe to the daily email. RSS, Atom and JSON feeds and a plain-text copy of each article let other apps and AI tools read the news. https://technewslist.com/en
@@ -298,11 +300,11 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 
 # ანანია დევსურაშვილი
 
-> ალტე უნივერსიტეტის ასოცირებული პროფესორი ვარ. IT სფეროში 8-წლიანი გამოცდილება მაქვს, აქედან 6 წელი გუნდების მართვასა და ქოუჩინგში. სტაჟიორების გუნდს ორი შიდა პლატფორმის შექმნაში დავეხმარე. ასევე ვქმნი ბიზნესპროგრამებს და ვმუშაობ საგამომცემლო პროცესების ავტომატიზაციაზე.
+> უფროსი Scrum Master და Agile ქოუჩი ვარ. IT სფეროში 8 წელზე მეტი ხნის გამოცდილება მაქვს, აქედან 6 წელზე მეტი გუნდების მართვასა და ქოუჩინგში. ასევე ალტე უნივერსიტეტის ასოცირებული პროფესორი ვარ. სტაჟიორების გუნდს ორი შიდა პლატფორმის შექმნაში დავეხმარე. ასევე ვქმნი ბიზნესპროგრამებს და ვმუშაობ საგამომცემლო პროცესების ავტომატიზაციაზე.
 
-- [ანანია დევსურაშვილი | ალტე უნივერსიტეტის ასოცირებული პროფესორი](https://ananiadevsurashvili.com/ka/)
+- [ანანია დევსურაშვილი | უფროსი Scrum Master და Agile ქოუჩი](https://ananiadevsurashvili.com/ka/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-KA.pdf)
-- სრული განაკვეთი, კონტრაქტები და კონსულტაცია · თბილისი, საქართველო
+- Agile და AI კონსულტაცია, პროექტების დანერგვა და საერთაშორისო თანამშრომლობა · დისტანციურად ან ადგილზე, მთელ ევროპაში · თბილისი, საქართველო
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
 - [კონტაქტი](https://ananiadevsurashvili.com/ka/#contact)
 - ananiadevsurashvili@gmail.com
@@ -368,6 +370,8 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 
 
 ## პროექტები
+
+Devso Labs ჩემი დამოუკიდებელი AI პროდუქტების ლაბორატორიაა. აქ AI Product Manager-ის როლში პროდუქტს იდეიდან გაშვებამდე ვუძღვები. ასე შევქმენი SmartBookly, HRHubly, TechNewsList და SportsBriefly.
 
 - [პროექტები](https://ananiadevsurashvili.com/ka/work/)
 - [TechNewsList](https://ananiadevsurashvili.com/ka/work/technewslist/): AI-ზე დაფუძნებული რედაქცია და მასალების გადამოწმება ხუთ ენაზე. დამფუძნებელი და AI პროდუქტის მენეჯერი. კვლევის, ტექსტის მომზადების, თარგმნისა და გავრცელების ეტაპებისთვის ცალ-ცალკე განვსაზღვრე შემოწმების წესები. გავწერე, როდის უნდა დაელოდოს AI აგენტი ადამიანის შეფასებას და როდის შეუძლია მუშაობის გაგრძელება. TechNewsList ხუთ ენაზე ქვეყნდება. ვხედავ, რომელ გამოშვებას ან თარგმანს სჭირდება გადამოწმება. მკითხველების ვიზიტებს ბოტების აქტივობისგან ცალკე ვაანალიზებ. შვიდი განყოფილება მოიცავს ხელოვნურ ინტელექტს, კრიპტოს, ფინტექს, აპარატურას, პროგრამულ უზრუნველყოფას, რობოტიკასა და გეიმინგს. ყველა სტატიას ახლავს მოკლე შეჯამება და მთავარი პუნქტები, რომ მკითხველმა მარტივად გადაწყვიტოს, გააგრძელოს თუ არა კითხვა. მკითხველს შეუძლია საიტზე ძებნა, პოპულარული ამბების ნახვა და ყოველდღიური წერილის გამოწერა. RSS, Atom და JSON არხები და თითოეული სტატიის ტექსტური ასლი სხვა აპებსა და AI ინსტრუმენტებს სიახლეების წაკითხვის საშუალებას აძლევს. https://technewslist.com/en
@@ -598,11 +602,11 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 
 # Ананія Девсурашвілі
 
-> Я доцент університету Alte. Маю 8 років досвіду в ІТ, з них 6 років керую командами розробки й допомагаю їм розвиватися. Допоміг команді стажерів створити дві внутрішні платформи. Також розробляю бізнес-застосунки й автоматизую публікації.
+> Я старший Scrum Master і Agile-коуч. Маю понад 8 років досвіду в ІТ, з них понад 6 років керую командами розробки й допомагаю їм розвиватися. Також я доцент університету Alte. Допоміг команді стажерів створити дві внутрішні платформи. Також розробляю бізнес-застосунки й автоматизую публікації.
 
-- [Ананія Девсурашвілі | Доцент університету Alte](https://ananiadevsurashvili.com/uk/)
+- [Ананія Девсурашвілі | Старший Scrum Master та Agile-коуч](https://ananiadevsurashvili.com/uk/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-UK.pdf)
-- Відкритий до роботи, контрактів і консалтингу · Тбілісі, Грузія
+- Agile- та AI-консалтинг, упровадження проєктів і міжнародна співпраця · Віддалено або на місці по всій Європі · Тбілісі, Грузія
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
 - [Контакти](https://ananiadevsurashvili.com/uk/#contact)
 - ananiadevsurashvili@gmail.com
@@ -668,6 +672,8 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 
 
 ## Проєкти
+
+Devso Labs — моя незалежна лабораторія AI-продуктів. Там я як AI Product Manager веду продукт від ідеї до запуску. Так з’явилися SmartBookly, HRHubly, TechNewsList і SportsBriefly.
 
 - [Проєкти](https://ananiadevsurashvili.com/uk/work/)
 - [TechNewsList](https://ananiadevsurashvili.com/uk/work/technewslist/): Редакція з інструментами AI й перевірками для п’яти мовних версій. Засновник і менеджер AI-продукту. Визначив окремі перевірки для пошуку джерел, написання, перекладу й поширення. Налаштував правила, за якими агент продовжує роботу або чекає на редактора. TechNewsList публікує матеріали п’ятьма мовами. Можу бачити, які версії потребують уваги, й аналізувати читачів окремо від автоматизованих відвідувань. Сім розділів охоплюють AI, криптовалюти, фінтех, обладнання, програмне забезпечення, робототехніку та ігри. Кожна стаття має короткий підсумок і ключові тези, тож читач може вирішити, чи читати далі. Можна шукати на сайті, стежити за популярними матеріалами або підписатися на щоденний лист. Стрічки RSS, Atom і JSON та текстова копія кожної статті дають змогу іншим застосункам і AI-інструментам читати новини. https://technewslist.com/en
