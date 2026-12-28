@@ -82,7 +82,7 @@ function cv({lang,t,name,role,coach,interest,academicTitle,city,email,linkedIn,c
 function styles(lang) {
   return `@page {size:A4;margin:0}
     html,body{background:#fff;color:#13161c;color-scheme:light}
-    article{width:210mm;padding:10mm 14mm 8mm;font-size:${lang==='ka'?11.8:lang==='uk'?12.8:13.5}px;line-height:1.35}
+    article{width:210mm;padding:10mm 14mm 8mm;font-size:${lang==='ka'?11.5:lang==='uk'?12.8:13.5}px;line-height:1.35}
     article p{color:#303539;margin-top:3px}
     article a{color:#873512;font-weight:600;text-decoration:underline;text-underline-offset:2px}
     article header{border-top:4px solid #e8521c;padding-top:12px;margin-bottom:12px}

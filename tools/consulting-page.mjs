@@ -32,6 +32,7 @@ const text = {
     where: 'Where do you work?',
     languages: 'Which languages do you speak?',
     roles: 'What kind of work are you open to?',
+    rolesAnswer: 'Mostly consulting, project implementation and international collaborations. I also consider full-time roles when the fit is right.',
     qualifications: 'What are your Agile certifications?',
     contact: 'Discuss your project'
   },
@@ -65,6 +66,7 @@ const text = {
     where: 'სად მუშაობთ?',
     languages: 'რომელ ენებზე საუბრობთ?',
     roles: 'როგორი თანამშრომლობა გაინტერესებთ?',
+    rolesAnswer: 'ძირითადად კონსულტაცია, პროექტების დანერგვა და საერთაშორისო თანამშრომლობა. შესაფერის შემთხვევაში სრულ განაკვეთსაც განვიხილავ.',
     qualifications: 'რა Agile სერტიფიკატები გაქვთ?',
     contact: 'განვიხილოთ თქვენი პროექტი'
   },
@@ -98,6 +100,7 @@ const text = {
     where: 'Де ви працюєте?',
     languages: 'Якими мовами ви володієте?',
     roles: 'Яка співпраця вас цікавить?',
+    rolesAnswer: 'Переважно консалтинг, упровадження проєктів і міжнародна співпраця. Розглядаю й повну зайнятість, якщо пропозиція мені підходить.',
     qualifications: 'Які у вас сертифікації з Agile?',
     contact: 'Обговорити проєкт'
   }

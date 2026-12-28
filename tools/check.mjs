@@ -7,6 +7,7 @@ import { base, profile } from './content.mjs'
 import { articleLanguages, blogRoute, loadBlogOrder, loadPosts, orderBlogPosts } from './blog-content.mjs'
 import { changedPages, folders, key, keyFile } from './indexnow.mjs'
 import { consultingPath, consultingText } from './consulting-page.mjs'
+import { labText, productRoles } from './positioning.mjs'
 import { languages, localePath } from './locales.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -90,6 +91,8 @@ try {
         assert.deepEqual(await page.locator('.article-copy h2').allTextContents(),[management.title,ai.title,consultingText(lang).process,consultingText(lang).questions])
         for(const item of [...management.deliverables,...ai.deliverables]) assert.equal(await page.locator('.article-copy li').getByText(item,{exact:true}).count(),1,item)
         assert.equal(await page.locator('#process li').count(),4)
+        // Full-time work is mentioned only in this answer, not on the home page.
+        assert.equal(await page.locator('#questions').getByText(consultingText(lang).rolesAnswer,{exact:true}).count(),1)
       }
       if(isWorks) {
         assert.deepEqual(await page.locator('.project h2').allTextContents(),profile(lang).projects.map(project=>project.name))
@@ -140,7 +143,11 @@ try {
         const person=JSON.parse(graph)['@graph'].find(node=>node['@type']==='Person')
         assert.equal(person.worksFor.name,'Caucasus Auto Import')
         assert(person.jobTitle.includes(copy.jobs.find(job=>job.id==='alte').role))
-        assert(meta['og:title'].includes(copy.academicTitle.split(' at ')[0]))
+        assert.deepEqual(person.jobTitle.slice(0,4),[copy.role,copy.coach,...productRoles])
+        assert.equal(person.url,base)
+        // Search results lead with the delivery roles, not the university title.
+        for(const role of ['Scrum Master',copy.coach,'Product Manager']) assert(meta['og:title'].includes(role),role)
+        assert.equal(await page.locator('.lab-note').innerText(),labText(lang))
         assert(data.nodes.includes('ItemList'))
         const intro=await page.locator('.intro').innerText()
         assert.equal(intro,profile(lang).intro)
