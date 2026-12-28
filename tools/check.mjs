@@ -48,7 +48,13 @@ try {
         errors.push('Missing or external resource '+url)
         return route.abort()
       }
-      return route.fulfill({path:fileURLToPath(toFile(url))})
+      const file=fileURLToPath(toFile(url))
+      if(!file.endsWith('.html')) return route.fulfill({path:file})
+      // Chrome fetches prefetched pages outside this route, so it would open the live site instead of this version.
+      const html=readFileSync(file,'utf8')
+      const rules=JSON.parse(html.match(/<script type="speculationrules">(.*?)<\/script>/)?.[1]||'null')
+      if(pages.includes(url)) assert(rules?.prefetch.length===1,url)
+      return route.fulfill({contentType:'text/html; charset=utf-8',body:html.replace(/<script type="speculationrules">.*?<\/script>/,'')})
     })
     const page=await context.newPage()
     page.on('pageerror',e=>errors.push(String(e)))
