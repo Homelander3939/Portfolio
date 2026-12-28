@@ -11,3 +11,5 @@ export const productRoles = ['AI Product Manager', 'IT Project Manager']
 export const youtube = 'https://www.youtube.com/@AnaniaDevsurashvili'
 export const knowsAbout = ['Scrum', 'Kanban', 'Agile coaching', 'Jira', 'AI automation', 'Product management',
   'AI product management', 'Agile delivery']
+const caseStudyLabel = {en:'View case study',ka:'პროექტის ნახვა',uk:'Про проєкт'}
+export const caseStudy = lang => caseStudyLabel[lang]

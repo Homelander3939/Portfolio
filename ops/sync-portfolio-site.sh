@@ -53,6 +53,9 @@ fi
 if git -C "$repo" cat-file -e "$commit:privacy/index.html"; then
     paths+=(privacy)
 fi
+if git -C "$repo" cat-file -e "$commit:consulting/index.html"; then
+    paths+=(consulting)
+fi
 git -C "$repo" archive "$commit" "${paths[@]}" | tar -x -C "$build"
 grep -Fq '<link rel="canonical" href="https://ananiadevsurashvili.com/">' "$build/index.html"
 grep -Fq '<link rel="canonical" href="https://ananiadevsurashvili.com/ka/">' "$build/ka/index.html"

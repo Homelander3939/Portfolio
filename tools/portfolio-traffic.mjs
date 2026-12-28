@@ -10,7 +10,7 @@ const click = z.object({
   visitor:z.string().uuid(),path:z.string().max(250),contact:z.enum(contacts)
 }).strict()
 const isoDay = value=>value.toISOString().slice(0,10)
-const viewPath = /^\/(?:(?:ka|uk)\/)?(?:privacy\/|(?:blog|work)\/(?:[a-z0-9-]+\/)?)?$/
+const viewPath = /^\/(?:(?:ka|uk)\/)?(?:(?:consulting|privacy)\/|(?:blog|work)\/(?:[a-z0-9-]+\/)?)?$/
 
 export function traffic(db,salt,site) {
   db.exec(`CREATE TABLE IF NOT EXISTS views (

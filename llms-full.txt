@@ -45,19 +45,67 @@ I help teams make decisions sooner and get software out the door. When a release
 
 I work with companies on defined projects, from a focused assessment to hands-on implementation with their teams.
 
-- [Agile coaching and AI consulting](https://ananiadevsurashvili.com/work/consulting/) — I help companies find where work gets stuck, then fix it with better delivery habits, a well-chosen AI tool or both.
-- [AI transformation and automation](https://ananiadevsurashvili.com/#consulting-ai) — Find a workflow worth improving, test an AI solution with the people who do the work, and measure what changes.
-  - Audit repetitive work and prioritize AI use cases by value, effort and risk.
-  - Prototype assistants and agents for tasks such as finding records, drafting content or assigning follow-ups.
-  - Connect tools across the workflow, from booking and CRM to multilingual publishing.
-  - Define review checkpoints for accuracy, translations and decisions that need human approval.
-  - Compare the pilot with the current process, document how it works and train the team that will run it.
-- [Management transformation and Agile delivery](https://ananiadevsurashvili.com/#consulting-management) — Clarify who makes decisions, how teams plan and coordinate work, and where delivery gets stuck.
-  - Review how Agile departments are organized and clarify team responsibilities and decision rights.
-  - Assess or restructure the IT project management office (PMO), including intake, prioritization and reporting.
-  - Coach Scrum and Kanban teams on planning, retrospectives and handling dependencies across teams.
-  - Configure Jira workflows and dashboards to make cycle time, work in progress and bottlenecks visible.
-  - Help leaders turn findings into a phased change plan and agree how to measure progress.
+- [Agile coaching and AI consulting](https://ananiadevsurashvili.com/consulting/) — I help companies find where work gets stuck, then fix it with better delivery habits, a well-chosen AI tool or both.
+
+#### [Management transformation and Agile delivery](https://ananiadevsurashvili.com/consulting/#management)
+
+Clarify who makes decisions, how teams plan and coordinate work, and where delivery gets stuck. When delivery is slow, work is usually waiting for a decision, an approval or another team. I trace how requests come in, who sets priorities and where they stop. Then I coach the teams and their managers through the change.
+
+When to get in touch:
+- Releases wait for decisions, and nobody is sure who makes them.
+- Teams depend on each other and find out about delays too late.
+- Jira is full of tasks but doesn’t show where work gets stuck.
+
+What I can do:
+- Review how Agile departments are organized and clarify team responsibilities and decision rights.
+- Assess or restructure the IT project management office (PMO), including intake, prioritization and reporting.
+- Coach Scrum and Kanban teams on planning, retrospectives and handling dependencies across teams.
+- Configure Jira workflows and dashboards to make cycle time, work in progress and bottlenecks visible.
+- Help leaders turn findings into a phased change plan and agree how to measure progress.
+
+What you get:
+- A written assessment of where work waits and why.
+- A list of who decides what, agreed with your managers.
+- Jira boards and dashboards your teams can maintain themselves.
+- A phased change plan with the measures we agreed on.
+
+#### [AI transformation and automation](https://ananiadevsurashvili.com/consulting/#ai)
+
+Find a workflow worth improving, test an AI solution with the people who do the work, and measure what changes. I look for one task that is repetitive, easy to check and worth the effort, and build a small working version of the solution. Your team tries it on real work before you decide whether to extend it.
+
+When to get in touch:
+- People copy the same information between tools by hand.
+- You have tried AI tools, but nobody can say what they changed.
+- You want an assistant or agent, and you need clear checks on its work.
+
+What I can do:
+- Audit repetitive work and prioritize AI use cases by value, effort and risk.
+- Prototype assistants and agents for tasks such as finding records, drafting content or assigning follow-ups.
+- Connect tools across the workflow, from booking and CRM to multilingual publishing.
+- Define review checkpoints for accuracy, translations and decisions that need human approval.
+- Compare the pilot with the current process, document how it works and train the team that will run it.
+
+What you get:
+- A list of AI use cases ranked by value, effort and risk.
+- A working prototype, tried by your own team.
+- Written rules for what AI may do alone and what a person must approve.
+- A before-and-after comparison, documentation and training.
+
+#### Ways to work together
+
+- Assessment: You know something is slow, but you don’t know why. I talk to the people involved, review your boards and tools, and write up what I found with recommended next steps.
+- Pilot: You have one process or idea you want to test. We change one workflow or build one AI prototype with one team, then compare it with the starting point.
+- Implementation and coaching: You know what to change and need help making it work. I work alongside your teams to introduce the change, coach the people who will lead it and hand it over.
+
+#### Common questions
+
+- How do I know if I need Agile coaching or AI? You don’t have to know in advance. Tell me what is slow or frustrating. The assessment shows whether a process change, a tool or both would help.
+- How much does it cost? It depends on the scope. We agree on the scope, timing and price in writing before any work starts.
+- Can you work with the tools we already use? Yes, I start with what you have. I configure Jira, and I also work with Confluence, Miro and Trello. For AI projects, I check first how your current systems can be connected.
+- What should I prepare for the first conversation? One example of work that took too long, and an idea of who does that work today. That is enough to start.
+- Where do you work? Based in Tbilisi and available to work remotely on European hours, with travel for on-site work across Europe.
+- Which languages do you speak? Georgian (native), English (professional), Russian (basic)
+- What kind of work are you open to? Mostly consulting, project implementation and international collaborations. I also consider full-time roles when the fit is right.
 
 ## Work experience
 
@@ -345,19 +393,67 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 
 კომპანიებთან ვმუშაობ კონკრეტულ პროექტებზე, პროცესების შეფასებიდან მათ გუნდებთან ერთად ცვლილებების დანერგვამდე.
 
-- [Agile ქოუჩინგი და AI კონსულტაცია](https://ananiadevsurashvili.com/ka/work/consulting/) — კომპანიებს ვეხმარები იპოვონ, სად ფერხდება სამუშაო, და გამოასწორონ ეს უკეთესი პროცესით, სწორად შერჩეული AI ინსტრუმენტით ან ორივეთი.
-- [AI ტრანსფორმაცია და ავტომატიზაცია](https://ananiadevsurashvili.com/ka/#consulting-ai) — ვარჩევთ გასაუმჯობესებელ პროცესს, გუნდთან ერთად ვცდით AI გადაწყვეტას და ვზომავთ შედეგს.
-  - განმეორებადი სამუშაოს შეფასება და AI-ის გამოყენების შემთხვევების შერჩევა სარგებლის, ძალისხმევისა და რისკის მიხედვით.
-  - ასისტენტებისა და აგენტების პროტოტიპები ჩანაწერების მოძიებისთვის, ტექსტის მოსამზადებლად და შემდგომი ამოცანების გასანაწილებლად.
-  - ჯავშნების, CRM-ისა და მრავალენოვანი გამოქვეყნების პროცესებში გამოყენებული ინსტრუმენტების დაკავშირება.
-  - სიზუსტის, თარგმანისა და ადამიანის თანხმობის საჭიროების შემოწმების ეტაპების განსაზღვრა.
-  - პილოტის შედარება არსებულ პროცესთან, მუშაობის წესის აღწერა და გუნდის ტრენინგი.
-- [მართვის ტრანსფორმაცია და Agile პროცესები](https://ananiadevsurashvili.com/ka/#consulting-management) — ვარკვევთ, ვინ იღებს გადაწყვეტილებებს, როგორ გეგმავენ და ათანხმებენ გუნდები სამუშაოს და სად ჩნდება შეფერხებები.
-  - Agile დეპარტამენტის სტრუქტურის შეფასება და გუნდების პასუხისმგებლობებისა და გადაწყვეტილების მიღების უფლებების დაზუსტება.
-  - IT პროექტების მართვის ოფისის (PMO) შეფასება ან რესტრუქტურიზაცია, მოთხოვნების მიღებიდან პრიორიტეტებამდე და ანგარიშგებამდე.
-  - Scrum და Kanban გუნდების ქოუჩინგი დაგეგმვაში, რეტროსპექტივებსა და გუნდებს შორის დამოკიდებულებების მართვაში.
-  - Jira-ს პროცესებისა და დაფების აწყობა, რათა გამოჩნდეს ციკლის ხანგრძლივობა, მიმდინარე სამუშაო და შეფერხებები.
-  - ხელმძღვანელებთან ერთად ეტაპობრივი ცვლილებების დაგეგმვა და პროგრესის შეფასების კრიტერიუმების განსაზღვრა.
+- [Agile ქოუჩინგი და AI კონსულტაცია](https://ananiadevsurashvili.com/ka/consulting/) — კომპანიებს ვეხმარები იპოვონ, სად ფერხდება სამუშაო, და გამოასწორონ ეს უკეთესი პროცესით, სწორად შერჩეული AI ინსტრუმენტით ან ორივეთი.
+
+#### [მართვის ტრანსფორმაცია და Agile პროცესები](https://ananiadevsurashvili.com/ka/consulting/#management)
+
+ვარკვევთ, ვინ იღებს გადაწყვეტილებებს, როგორ გეგმავენ და ათანხმებენ გუნდები სამუშაოს და სად ჩნდება შეფერხებები. როცა საქმე ნელა მიდის, ის ხშირად გადაწყვეტილებას, თანხმობას ან სხვა გუნდს ელოდება. ვარკვევ, როგორ შემოდის მოთხოვნები, ვინ განსაზღვრავს პრიორიტეტებს და სად ჩერდება სამუშაო. შემდეგ გუნდებსა და მათ ხელმძღვანელებს ცვლილების დანერგვაში ვეხმარები.
+
+როდის მომმართოთ:
+- რელიზები გადაწყვეტილებებს ელოდება და გაურკვეველია, ვინ იღებს მათ.
+- გუნდები ერთმანეთზეა დამოკიდებული და დაგვიანების შესახებ გვიან იგებენ.
+- Jira სავსეა ამოცანებით, მაგრამ არ ჩანს, სად ფერხდება სამუშაო.
+
+რისი გაკეთება შემიძლია:
+- Agile დეპარტამენტის სტრუქტურის შეფასება და გუნდების პასუხისმგებლობებისა და გადაწყვეტილების მიღების უფლებების დაზუსტება.
+- IT პროექტების მართვის ოფისის (PMO) შეფასება ან რესტრუქტურიზაცია, მოთხოვნების მიღებიდან პრიორიტეტებამდე და ანგარიშგებამდე.
+- Scrum და Kanban გუნდების ქოუჩინგი დაგეგმვაში, რეტროსპექტივებსა და გუნდებს შორის დამოკიდებულებების მართვაში.
+- Jira-ს პროცესებისა და დაფების აწყობა, რათა გამოჩნდეს ციკლის ხანგრძლივობა, მიმდინარე სამუშაო და შეფერხებები.
+- ხელმძღვანელებთან ერთად ეტაპობრივი ცვლილებების დაგეგმვა და პროგრესის შეფასების კრიტერიუმების განსაზღვრა.
+
+რას მიიღებთ:
+- წერილობით შეფასებას: სად ჩერდება სამუშაო და რატომ.
+- ხელმძღვანელებთან შეთანხმებულ სიას: ვინ რა გადაწყვეტილებას იღებს.
+- Jira-ს დაფებს, რომელთა მართვასაც გუნდები დამოუკიდებლად შეძლებენ.
+- ცვლილებების ეტაპობრივ გეგმას და შეთანხმებულ საზომებს.
+
+#### [AI ტრანსფორმაცია და ავტომატიზაცია](https://ananiadevsurashvili.com/ka/consulting/#ai)
+
+ვარჩევთ გასაუმჯობესებელ პროცესს, გუნდთან ერთად ვცდით AI გადაწყვეტას და ვზომავთ შედეგს. ვეძებ ერთ განმეორებად ამოცანას, რომლის შემოწმებაც მარტივია და გაუმჯობესებაც ღირს, და ვქმნი გადაწყვეტის მცირე სამუშაო ვერსიას. თქვენი გუნდი მას რეალურ სამუშაოზე ცდის და მხოლოდ ამის შემდეგ წყვეტთ, გააფართოოთ თუ არა.
+
+როდის მომმართოთ:
+- თანამშრომლებს ერთი და იგივე ინფორმაცია ხელით გადააქვთ ერთი სისტემიდან მეორეში.
+- AI ინსტრუმენტები უკვე სცადეთ, მაგრამ ვერავინ ამბობს, რა შეიცვალა.
+- გსურთ ასისტენტის ან აგენტის დანერგვა და გჭირდებათ მისი მუშაობის შემოწმების მკაფიო წესი.
+
+რისი გაკეთება შემიძლია:
+- განმეორებადი სამუშაოს შეფასება და AI-ის გამოყენების შემთხვევების შერჩევა სარგებლის, ძალისხმევისა და რისკის მიხედვით.
+- ასისტენტებისა და აგენტების პროტოტიპები ჩანაწერების მოძიებისთვის, ტექსტის მოსამზადებლად და შემდგომი ამოცანების გასანაწილებლად.
+- ჯავშნების, CRM-ისა და მრავალენოვანი გამოქვეყნების პროცესებში გამოყენებული ინსტრუმენტების დაკავშირება.
+- სიზუსტის, თარგმანისა და ადამიანის თანხმობის საჭიროების შემოწმების ეტაპების განსაზღვრა.
+- პილოტის შედარება არსებულ პროცესთან, მუშაობის წესის აღწერა და გუნდის ტრენინგი.
+
+რას მიიღებთ:
+- AI-ის გამოყენების შესაძლებლობების სიას, დალაგებულს სარგებლის, ძალისხმევისა და რისკის მიხედვით.
+- სამუშაო პროტოტიპს, რომელიც თქვენმა გუნდმა გამოსცადა.
+- წერილობით წესებს: რას აკეთებს AI დამოუკიდებლად და რას სჭირდება ადამიანის თანხმობა.
+- საწყისი მდგომარეობისა და შედეგის შედარებას, დოკუმენტაციასა და ტრენინგს.
+
+#### თანამშრომლობის ფორმატები
+
+- შეფასება: იცით, რომ რაღაც ფერხდება, მაგრამ მიზეზი არ იცით. ვესაუბრები პროცესის მონაწილეებს, ვამოწმებ დაფებსა და ინსტრუმენტებს და წერილობით გიზიარებთ დასკვნებსა და რეკომენდაციებს.
+- პილოტი: გაქვთ ერთი პროცესი ან იდეა, რომლის გამოცდაც გსურთ. ერთ გუნდთან ერთად ვცვლით ერთ პროცესს ან ვქმნით ერთ AI პროტოტიპს და შედეგს საწყის მდგომარეობას ვადარებთ.
+- დანერგვა და ქოუჩინგი: იცით, რა უნდა შეიცვალოს, და დანერგვაში დახმარება გჭირდებათ. თქვენს გუნდებთან ერთად ვნერგავ ცვლილებას, ვამზადებ ადამიანებს, რომლებიც მას უხელმძღვანელებენ, და პროცესს მათ ვაბარებ.
+
+#### ხშირი კითხვები
+
+- როგორ გავიგო, Agile ქოუჩინგი მჭირდება თუ AI? წინასწარ ამის ცოდნა საჭირო არ არის. მითხარით, რა ფერხდება. შეფასება აჩვენებს, რა დაგეხმარებათ: პროცესის შეცვლა, ახალი ინსტრუმენტი თუ ორივე.
+- რა ღირს მომსახურება? ფასი სამუშაოს მოცულობაზეა დამოკიდებული. სამუშაოს დაწყებამდე წერილობით ვთანხმდებით მოცულობაზე, ვადებსა და ფასზე.
+- შეგიძლიათ ჩვენს არსებულ ინსტრუმენტებთან მუშაობა? დიახ, არსებული ინსტრუმენტებით ვიწყებ. ვაწყობ Jira-ს და ვმუშაობ Confluence-ით, Miro-თი და Trello-თი. AI პროექტებში ჯერ ვამოწმებ, როგორ შეიძლება თქვენი სისტემების დაკავშირება.
+- რა მოვამზადო პირველი საუბრისთვის? ერთი მაგალითი საქმისა, რომელსაც ზედმეტად დიდი დრო დასჭირდა, და ინფორმაცია, ვინ ასრულებს მას დღეს. დასაწყებად ესეც საკმარისია.
+- სად მუშაობთ? თბილისში ვცხოვრობ. ვმუშაობ დისტანციურად, ევროპის დროით, საჭიროებისას კი ევროპის ქვეყნებში ადგილზეც ჩავდივარ.
+- რომელ ენებზე საუბრობთ? ქართული (მშობლიური), ინგლისური (სამუშაო დონე), რუსული (საბაზისო)
+- როგორი თანამშრომლობა გაინტერესებთ? ძირითადად კონსულტაცია, პროექტების დანერგვა და საერთაშორისო თანამშრომლობა. შესაფერის შემთხვევაში სრულ განაკვეთსაც განვიხილავ.
 
 ## სამუშაო გამოცდილება
 
@@ -647,19 +743,67 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 
 Працюю з компаніями над конкретними проєктами, від оцінки процесу до впровадження змін разом із командою.
 
-- [Agile-коучинг і AI-консалтинг](https://ananiadevsurashvili.com/uk/work/consulting/) — Допомагаю компаніям знайти, де застрягає робота, і виправити це завдяки кращим процесам, вдало обраному AI-інструменту або обом.
-- [Трансформація з AI й автоматизація](https://ananiadevsurashvili.com/uk/#consulting-ai) — Обираємо процес, який варто покращити, випробовуємо рішення на реальних завданнях і вимірюємо результат.
-  - Аудит повторюваної роботи й відбір сценаріїв застосування AI за користю, витратами та ризиком.
-  - Прототипи асистентів і агентів для пошуку записів, підготовки матеріалів і призначення наступних дій.
-  - Інтеграція інструментів для бронювань, CRM і багатомовних публікацій.
-  - Перевірки точності й перекладів, а також погодження рішень, які потребують участі людини.
-  - Порівняння пілота з поточним процесом, документація й навчання команди.
-- [Трансформація управління й Agile-процеси](https://ananiadevsurashvili.com/uk/#consulting-management) — Уточнюємо, хто ухвалює рішення, як команди планують і координують роботу та де виникають затримки.
-  - Аналіз структури Agile-підрозділу, відповідальності команд і повноважень ухвалювати рішення.
-  - Оцінювання або реорганізація офісу управління ІТ-проєктами (PMO), від приймання запитів до пріоритетів і звітності.
-  - Коучинг команд Scrum і Kanban із планування, ретроспектив та управління залежностями між командами.
-  - Налаштування процесів і дашбордів Jira для відстеження часу циклу, незавершеної роботи й затримок.
-  - Підготовка поетапного плану змін із керівниками й узгодження показників прогресу.
+- [Agile-коучинг і AI-консалтинг](https://ananiadevsurashvili.com/uk/consulting/) — Допомагаю компаніям знайти, де застрягає робота, і виправити це завдяки кращим процесам, вдало обраному AI-інструменту або обом.
+
+#### [Трансформація управління й Agile-процеси](https://ananiadevsurashvili.com/uk/consulting/#management)
+
+Уточнюємо, хто ухвалює рішення, як команди планують і координують роботу та де виникають затримки. Коли робота просувається повільно, вона зазвичай чекає на рішення, погодження або іншу команду. Я з’ясовую, як надходять запити, хто визначає пріоритети й де робота зупиняється. Потім допомагаю командам і керівникам упровадити зміни.
+
+Коли варто звернутися:
+- Релізи чекають на рішення, і незрозуміло, хто їх ухвалює.
+- Команди залежать одна від одної та надто пізно дізнаються про затримки.
+- У Jira повно завдань, але не видно, де застрягає робота.
+
+Що я можу зробити:
+- Аналіз структури Agile-підрозділу, відповідальності команд і повноважень ухвалювати рішення.
+- Оцінювання або реорганізація офісу управління ІТ-проєктами (PMO), від приймання запитів до пріоритетів і звітності.
+- Коучинг команд Scrum і Kanban із планування, ретроспектив та управління залежностями між командами.
+- Налаштування процесів і дашбордів Jira для відстеження часу циклу, незавершеної роботи й затримок.
+- Підготовка поетапного плану змін із керівниками й узгодження показників прогресу.
+
+Що ви отримаєте:
+- Письмову оцінку того, де й чому зупиняється робота.
+- Погоджений із керівниками перелік: хто які рішення ухвалює.
+- Дошки й дашборди Jira, які команди зможуть підтримувати самостійно.
+- Поетапний план змін з узгодженими показниками.
+
+#### [Трансформація з AI й автоматизація](https://ananiadevsurashvili.com/uk/consulting/#ai)
+
+Обираємо процес, який варто покращити, випробовуємо рішення на реальних завданнях і вимірюємо результат. Шукаю одне повторюване завдання, результат якого легко перевірити і яке варто покращити, та створюю невелику робочу версію рішення. Ваша команда випробовує її на реальній роботі, і лише потім ви вирішуєте, чи поширювати її далі.
+
+Коли варто звернутися:
+- Працівники вручну переносять ті самі дані між системами.
+- Ви вже пробували AI-інструменти, але ніхто не може сказати, що змінилося.
+- Вам потрібен асистент або агент і чіткі правила перевірки його роботи.
+
+Що я можу зробити:
+- Аудит повторюваної роботи й відбір сценаріїв застосування AI за користю, витратами та ризиком.
+- Прототипи асистентів і агентів для пошуку записів, підготовки матеріалів і призначення наступних дій.
+- Інтеграція інструментів для бронювань, CRM і багатомовних публікацій.
+- Перевірки точності й перекладів, а також погодження рішень, які потребують участі людини.
+- Порівняння пілота з поточним процесом, документація й навчання команди.
+
+Що ви отримаєте:
+- Перелік сценаріїв застосування AI, упорядкований за користю, витратами й ризиком.
+- Робочий прототип, який випробувала ваша команда.
+- Письмові правила: що AI робить самостійно, а що має погодити людина.
+- Порівняння результату з початковим станом, документацію та навчання.
+
+#### Формати співпраці
+
+- Оцінювання: Ви бачите, що робота сповільнюється, але не знаєте чому. Розмовляю з учасниками процесу, переглядаю дошки й інструменти та письмово описую висновки й рекомендовані кроки.
+- Пілот: Ви маєте один процес або ідею, які хочете перевірити. З однією командою змінюємо один процес або створюємо один AI-прототип і порівнюємо результат із початковим станом.
+- Упровадження й коучинг: Ви знаєте, що змінити, і потребуєте допомоги з упровадженням. Працюю разом із вашими командами над упровадженням змін, навчаю тих, хто ними керуватиме, і передаю їм процес.
+
+#### Поширені запитання
+
+- Як зрозуміти, що мені потрібно: Agile-коучинг чи AI? Знати це заздалегідь не обов’язково. Розкажіть, що працює повільно або заважає. Оцінювання покаже, що допоможе: зміна процесу, новий інструмент чи обидва варіанти.
+- Скільки це коштує? Вартість залежить від обсягу роботи. До початку ми письмово погоджуємо обсяг, терміни й ціну.
+- Чи можете ви працювати з нашими інструментами? Так, я починаю з того, що у вас уже є. Налаштовую Jira, а також працюю з Confluence, Miro і Trello. У проєктах з AI спершу перевіряю, як можна під’єднати ваші системи.
+- Що підготувати до першої розмови? Один приклад роботи, яка тривала надто довго, і розуміння, хто виконує її зараз. Цього достатньо для початку.
+- Де ви працюєте? Живу в Тбілісі, працюю віддалено за європейським часом і готовий приїздити до клієнтів у Європі.
+- Якими мовами ви володієте? Грузинська (рідна), англійська (професійний рівень), російська (базовий рівень)
+- Яка співпраця вас цікавить? Переважно консалтинг, упровадження проєктів і міжнародна співпраця. Розглядаю й повну зайнятість, якщо пропозиція мені підходить.
 
 ## Досвід роботи
 

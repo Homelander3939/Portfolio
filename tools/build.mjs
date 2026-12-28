@@ -1,13 +1,13 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { base, profile } from './content.mjs'
 import { localePath, locales } from './locales.mjs'
-import { portraitWidths, screenWidths, srcset } from './image-sizes.mjs'
+import { coverWidths, phoneWidths, portraitWidths, screenWidths, sized, srcset } from './image-sizes.mjs'
 import { folders, key, keyFile } from './indexnow.mjs'
-import { consultingPath, consultingText } from './consulting-page.mjs'
-import { knowsAbout, labText, productRoles, youtube } from './positioning.mjs'
+import { consultingPath, consultingText, oldConsultingPath } from './consulting-page.mjs'
+import { caseStudy, knowsAbout, labText, productRoles, youtube } from './positioning.mjs'
 import { blogRoute, escapeHtml, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown } from './blog-content.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -20,7 +20,10 @@ const localizedPosts = lang => posts.filter(post=>post[lang])
 const publicBlogPosts = orderBlogPosts(posts,loadBlogOrder(root))
 const localizedBlogOrder = lang => publicBlogPosts.filter(post=>post[lang])
 const version = file => createHash('sha256').update(readFileSync(root + 'assets/' + file,'utf8').replaceAll('\r\n','\n')).digest('hex').slice(0,10)
-const cssVersion = version('site.css')
+// Put the styles in each page, so the first visit needs no second request before anything shows.
+const css = readFileSync(root+'assets/site.css','utf8').replace(/\/\*.*?\*\//gs,'').replace(/\s+/g,' ')
+  .replace(/ ?([{};,]) ?/g,'$1').replaceAll(';}','}').trim()
+const inlineCss = prefix => css.replace(/url\((?!["']?(?:data|https?):)/g,'url('+prefix+'assets/')
 const jsVersion = version('site.js')
 function write(path, body) {
   mkdirSync(dirname(root + path), {recursive: true})
@@ -36,8 +39,9 @@ const worksPageInfo = p => ({path:'work/',section:'projects',title:p.labels.proj
 const privacyPageInfo = p => ({path:'privacy/',title:p.privacy.title,description:p.privacy.description})
 const consultingPageInfo = p => {
   const {title,searchTitle,description} = consultingText(p.lang)
-  return {path:consultingPath,title,searchTitle,description,services:true}
+  return {path:consultingPath,section:'consulting',title,searchTitle,description,services:true}
 }
+const serviceKeys = ['management','ai']
 const worksDescription = p => p.t(
   'Six products by Anania Devsurashvili: AI publishing, booking software, recruitment tools and a browser game. Each page covers the problem, the work and the result.',
   'ანანია დევსურაშვილის ექვსი პროდუქტი: AI გამომცემლობა, ჯავშნების სისტემა, დასაქმების პროგრამა და ბრაუზერის თამაში. თითოეულ გვერდზე აღწერილია პრობლემა, სამუშაო და შედეგი.',
@@ -58,6 +62,7 @@ const icons = {
   menu: '<path d="M2 8h20M2 16h20"/>',
   close: '<path d="m5 5 14 14M19 5 5 19"/>',
   linkedIn: '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.4 1.6h17.2a1.8 1.8 0 0 1 1.8 1.8v17.2a1.8 1.8 0 0 1-1.8 1.8H3.4a1.8 1.8 0 0 1-1.8-1.8V3.4a1.8 1.8 0 0 1 1.8-1.8ZM5 9h3v10H5zm1.5-4.9a1.8 1.8 0 1 0 .01 3.6 1.8 1.8 0 0 0-.01-3.6ZM10 9h2.9v1.4Q14 8.6 16 8.7c3.2 0 3.5 2.3 3.5 5.1V19h-3v-5c0-1.3-.1-2.6-1.7-2.6-1.7 0-1.8 1.4-1.8 2.7V19h-3Z"/>',
+  check: '<path d="m4 12.5 5.2 5.2L20 7"/>',
   copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/>'
 }
 const icon = name => `<svg class="icon i-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`
@@ -65,9 +70,29 @@ const brandMark = readFileSync(root+'assets/mark.svg','utf8')
   .replace('fill="#fafafa"', 'fill="currentColor" width="64" height="36" aria-hidden="true"')
   .replace(/<title>.*?<\/title>/, '')
   .trim()
-const social = p => `<a href="${escape(p.linkedIn)}" target="_blank" rel="noopener">${icon('linkedIn')}${escape(p.labels.social)}</a>`
+const social = p => `<a href="${escape(p.linkedIn)}" target="_blank" rel="noopener" aria-label="${escape(p.labels.messageLinkedIn)}">${icon('linkedIn')}${escape(p.labels.social)}</a>`
 const heading = label => `<h2><i class="slashes" aria-hidden="true"></i>${escape(label)}</h2>`
 const cvLink = (p, prefix) => `<a class="button" download href="${prefix}assets/${cvFile(p.lang)}">${icon('download')}${escape(p.labels.downloadCV)}</a>`
+
+// The same two services appear on the home page and the consulting page, so both use one set of ids.
+function serviceNodes(p) {
+  const url = base+localePath(p.lang)+consultingPath
+  const copy = consultingText(p.lang)
+  return serviceKeys.map(key=>({
+    '@type':'Service','@id':url+'#'+key,url:url+'#'+key,provider:{'@id':base+'#person'},areaServed:['Georgia','Europe'],
+    name:p.consulting[key].title,serviceType:copy.short[key],description:p.consulting[key].description+' '+copy.overview[key],
+    hasOfferCatalog:{'@type':'OfferCatalog',name:copy.deliverables,
+      itemListElement:p.consulting[key].deliverables.map(item=>({'@type':'Offer',itemOffered:{'@type':'Service',name:item}}))}
+  }))
+}
+const questions = p => {
+  const copy = consultingText(p.lang)
+  return [...copy.faq,
+    [copy.where,p.labels.availabilityNote],
+    [copy.languages,p.languages],
+    [copy.roles,copy.rolesAnswer],
+    [copy.qualifications,p.credentials.map(([short,label,issuer])=>`${label} (${short}), ${issuer}`)]]
+}
 
 function schema(p, project, title, description, image, blog, extra) {
   const url = extra ? base+localePath(p.lang)+extra.path : blog ? base+blogRoute(p.lang,blog.post?.slug) : absolute(p.lang, project)
@@ -95,10 +120,8 @@ function schema(p, project, title, description, image, blog, extra) {
         {'@type':'ListItem',position:1,name:p.name,item:absolute(p.lang)},
         {'@type':'ListItem',position:2,name:extra.title,item:url}
       ]},
-      ...(extra.services?['ai','management'].map(key=>({
-        '@type':'Service','@id':url+'#'+key,url:url+'#'+key,provider:author,areaServed:['Georgia','Europe'],
-        name:p.consulting[key].title,description:p.consulting[key].description
-      })):[])
+      ...(extra.services?[...serviceNodes(p),{'@type':'FAQPage','@id':url+'#questions',url:url+'#questions',inLanguage:p.lang,
+        mainEntity:questions(p).map(([name,answer])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text:[answer].flat().join('; ')}}))}]:[])
     ]}).replaceAll('<','\\u003c')
   }
   if (blog) {
@@ -145,10 +168,7 @@ function schema(p, project, title, description, image, blog, extra) {
     '@type':'ItemList',name:p.labels.projects,'@id':url+'#projects',
     itemListElement:p.projects.map((q,i)=>({'@type':'ListItem',position:i+1,name:q.name,url:absolute(p.lang,q)}))
   }
-  const services = project ? [] : ['ai','management'].map(key=>({
-    '@type':'Service','@id':url+'#consulting-'+key,url:url+'#consulting-'+key,provider:author,
-    name:p.consulting[key].title,description:p.consulting[key].description
-  }))
+  const services = project ? [] : serviceNodes(p)
   return JSON.stringify({'@context':'https://schema.org','@graph':[
     {'@type':'WebSite','@id':base+'#website',url:base,name:'Anania Devsurashvili',inLanguage:languages}, webpage, person, navigation, ...services
   ]},null,2).replaceAll('<','\\u003c')
@@ -170,13 +190,13 @@ function page(p, project, body, blog, extra) {
     : project ? project.name + ' — ' + project.field + ' | ' + name : p.title
   const description = extra ? extra.description : blog ? translation?.description ?? p.labels.blogDescription
     : project ? project.title + '. ' + project.blurb : p.description
-  const image = base + (post?.image ?? `assets/share-${project ? project.slug+'-' : ''}${lang}.jpg`)
-  const alt = translation?.alt ?? (project ? project.name+' — '+project.title : name + ' — ' + p.role + ' · ' + p.coach + ' · ' + p.interest)
+  const image = base + (post?.image ?? `assets/share-${project ? project.slug+'-' : extra?.services ? 'consulting-' : ''}${lang}.jpg`)
+  const alt = translation?.alt ?? (project ? project.name+' — '+project.title : extra?.services ? extra.title+' — '+name : name + ' — ' + p.role + ' · ' + p.coach + ' · ' + p.interest)
   const equivalents = (post ? languages.filter(l=>post[l]) : languages)
   const equivalent = l=>extra ? localePath(l)+extra.path : blog ? blogRoute(l,post && post[l]?post.slug:undefined) : route(l,project)
   const defaultLanguage = equivalents.includes('en')?'en':equivalents[0]
   const nav = [
-    ['home',p.labels.home], ['projects',p.labels.projects],
+    ['home',p.labels.home], ['consulting',consultingText(lang).menu], ['projects',p.labels.projects],
     ['about',p.labels.about], ['journey',p.labels.experience]
   ]
   return `<!doctype html>
@@ -221,7 +241,8 @@ function page(p, project, body, blog, extra) {
   <link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png">
   <link rel="preload" href="${prefix}assets/fonts/${t('space-grotesk','noto-sans-georgian','geist')}.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
-  <link rel="stylesheet" href="${prefix}assets/site.css?v=${cssVersion}">
+  <style>${inlineCss(prefix)}</style>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\\\.*"}},{"not":{"href_matches":"/admin/*"}}]},"eagerness":"moderate"}]}</script>
   <script type="application/ld+json">${schema(p,project,title,description,image,blog,extra)}</script>
   <script defer src="${prefix}assets/site.js?v=${jsVersion}" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
@@ -252,12 +273,11 @@ function page(p, project, body, blog, extra) {
           <p>${escapeHtml(p.contactBody)}</p>
         </div>
         <div class="reach">
-          <a class="contact-linkedin" href="${escape(p.linkedInMessage)}" target="_blank" rel="noopener">${icon('linkedIn')}<strong>${escape(p.labels.messageLinkedIn)}</strong>${icon('upRight')}</a>
+          <a class="contact-linkedin" href="${escape(p.linkedInMessage)}" target="_blank" rel="noopener">${icon('linkedIn')}<strong>${escape(p.labels.profileLink)}</strong>${icon('upRight')}</a>
           <div class="contact-email">
             <!--email_off--><a class="email" href="mailto:${escape(p.email)}">${escape(p.email)}</a><!--/email_off-->
             <button class="button" hidden data-copied="${escape(p.labels.copied)}" data-selected="${escape(p.labels.selected)}" data-copy="${p.email}">${icon('copy')}<span aria-live="polite">${escape(p.labels.copyEmail)}</span></button>
           </div>
-          <a class="contact-profile" href="${escape(p.linkedIn)}" target="_blank" rel="noopener">${escape(p.labels.profileLink)} ${icon('upRight')}</a>
         </div>
       </div>
       <div class="foot-bottom"><span>© <span data-year>2026</span> ${escape(name)}</span><a href="${prefix}${localePath(lang)}privacy/">${escape(p.privacy.title)}</a><a href="${prefix}${localePath(lang)}${consultingPath}">${escape(consultingText(lang).link)}</a><a href="#top">${escape(p.labels.backToTop)} ${icon('up')}</a></div>
@@ -275,7 +295,7 @@ function artwork(p, prefix) {
       <div class="marks"><i></i><i></i><i></i><i></i></div>
       <div class="coordinates">${escape(p.coordinates).replace('   ',' &nbsp; ')}</div>
     </div>
-    <img class="photo" fetchpriority="high" src="${prefix}assets/anania-devsurashvili.webp" srcset="${srcset(prefix+'assets/anania-devsurashvili.webp',portraitWidths,1122)}" sizes="(max-width: 850px) 92vw, 48vw" alt="${escape(p.name)}" width="1122" height="1402">
+    <img class="photo" fetchpriority="high" src="${prefix}assets/anania-devsurashvili.webp" srcset="${srcset(prefix+'assets/anania-devsurashvili.webp',portraitWidths,1122)}" sizes="(max-width: 740px) min(86vw, 441px), 50vw" alt="${escape(p.name)}" width="1122" height="1402">
     <div class="local">${icon('location')}${escape(p.city)}<span hidden data-clock></span></div>
     <button type="button" class="motion" hidden aria-label="${escape(p.labels.pauseRings)}" data-resume="${escape(p.labels.resumeRings)}">${icon('pause')}${icon('play')}</button>
   </div>`
@@ -289,7 +309,7 @@ function cover(q, prefix, eager=false) {
       <div class="browser-bar" aria-hidden="true"><i></i>${new URL(q.url).hostname.replace(/^www\./,'')}</div>
       <img class="screen" src="${src}.webp" srcset="${srcset(src+'.webp',screenWidths,q.slug==='smartbookly'?1360:1440)}" sizes="(max-width: 850px) 74vw, 38vw" width="1440" height="900" ${load} decoding="async" alt="${escape(q.alt)}">
     </div>
-    <img class="phone-shot" src="${src}-mobile.webp" width="420" height="860" ${load} decoding="async" alt="">
+    <img class="phone-shot" src="${src}-mobile.webp" srcset="${srcset(src+'-mobile.webp',phoneWidths,420)}" sizes="(max-width: 740px) 19vw, 10vw" width="420" height="860" ${load} decoding="async" alt="">
   </div>`
 }
 
@@ -298,12 +318,13 @@ function gallery(p,prefix,folder,level='h3') {
         ${p.projects.map(q=>`<article class="project" data-group="${q.category}">
           <a class="project-link" href="${folder}${q.slug}/">
             ${cover(q,prefix)}
-            <div class="project-heading"><${level}>${escape(q.name)}</${level}><span>${icon('arrow')}</span></div>
+            <p class="project-field">${escape(q.field)}</p>
+            <${level}>${escape(q.name)}</${level}>
             <p>${escape(q.caption)}</p>
           </a>
           <div class="project-info">
-            <span>${escape(q.field)}</span>
-            <a href="${escape(q.url)}" aria-label="${escape(p.labels.liveSite)} — ${escape(q.name)}">${escape(p.labels.liveSite)} ${icon('upRight')}</a>
+            <a class="button" href="${folder}${q.slug}/" aria-label="${escape(caseStudy(p.lang))} — ${escape(q.name)}">${escape(caseStudy(p.lang))}${icon('arrow')}</a>
+            <a class="button quiet" href="${escape(q.url)}" aria-label="${escape(p.labels.liveSite)} — ${escape(q.name)}">${escape(p.labels.liveSite)} ${icon('upRight')}</a>
           </div>
         </article>`).join('\n        ')}
       </div>`
@@ -332,58 +353,106 @@ function privacyPage(p) {
   </div>`
 }
 
+const checks = items => `<ul class="checks">${items.map(item=>`<li>${icon('check')}<span>${escape(item)}</span></li>`).join('')}</ul>`
+
 function consultingPage(p,prefix) {
   const copy = consultingText(p.lang)
-  const list = items => `<ul>${items.map(item=>`<li>${item}</li>`).join('')}</ul>`
   const project = slug => {
     const q = p.projects.find(item=>item.slug===slug)
-    return `<a href="../${slug}/">${escape(q.name)}</a>: ${escape(q.blurb)}`
+    return `<li><a class="text-link" href="${prefix+route(p.lang,q)}">${escape(q.name)} ${icon('arrow')}</a><p>${escape(q.blurb)}</p></li>`
   }
-  const job = j => `<strong>${escape(j.company)}</strong> (${escape(j.date)}): ${escape(j.text)}`
+  const job = j => `<li><strong>${escape(j.company)}</strong> <small>${escape(j.date)}</small><p>${escape(j.text)}</p></li>`
   const evidence = {
     ai:[project('technewslist'),project('smartbookly')],
     management:p.jobs.slice(0,2).map(job)
   }
-  const service = key => `<section id="${key}">
-          <h2>${escape(p.consulting[key].title)}</h2>
-          <p>${escape(p.consulting[key].description)}</p>
-          <h3>${escape(copy.signs)}</h3>
-          ${list(copy[key].map(escape))}
-          <h3>${escape(copy.deliverables)}</h3>
-          ${list(p.consulting[key].deliverables.map(escape))}
-          <h3>${escape(copy.evidence)}</h3>
-          ${list(evidence[key])}
-        </section>`
-  return `<div class="wrap blog-article">
-    <a class="back" href="${prefix+route(p.lang)}#consulting">${icon('back')} ${escape(p.consulting.heading)}</a>
-    <article>
-      <header class="article-header">
-        <h1>${escape(copy.title)}</h1>
-        <p class="article-deck">${escape(copy.lead)}</p>
-        <p class="post-meta">${escape(p.city)} <span aria-hidden="true">·</span> ${escape(p.available)}</p>
-      </header>
-      <div class="article-copy">
-        ${service('management')}
-        ${service('ai')}
-        <section id="process">
-          <h2>${escape(copy.process)}</h2>
-          <ol>${copy.steps.map(([name,detail])=>`<li><strong>${escape(name)}.</strong> ${escape(detail)}</li>`).join('')}</ol>
-        </section>
-        <section id="questions">
-          <h2>${escape(copy.questions)}</h2>
-          <h3>${escape(copy.where)}</h3>
-          <p>${escape(p.labels.availabilityNote)}</p>
-          <h3>${escape(copy.languages)}</h3>
-          <p>${escape(p.languages)}</p>
-          <h3>${escape(copy.roles)}</h3>
-          <p>${escape(copy.rolesAnswer)}</p>
-          <h3>${escape(copy.qualifications)}</h3>
-          ${list(p.credentials.map(([short,label,issuer])=>`${escape(label)} (${escape(short)}), ${escape(issuer)}`))}
-          <p><a href="#contact">${escape(copy.contact)}</a></p>
-        </section>
+  const service = key => `<section id="${key}" class="section wrap service" aria-labelledby="${key}-title">
+    <div class="service-intro">
+      <h2 id="${key}-title">${escape(p.consulting[key].title)}</h2>
+      <p class="service-lead">${escape(p.consulting[key].description)}</p>
+      <p>${escape(copy.overview[key])}</p>
+      <a class="button primary" href="#contact">${escape(copy.contact)}${icon('arrow')}</a>
+    </div>
+    <div class="service-detail">
+      <div class="signs">
+        <h3>${escape(copy.signs)}</h3>
+        <ul>${copy[key].map(item=>`<li>${escape(item)}</li>`).join('')}</ul>
       </div>
-    </article>
-  </div>`
+      <div>
+        <h3>${escape(copy.deliverables)}</h3>
+        ${checks(p.consulting[key].deliverables)}
+      </div>
+      <div class="results">
+        <h3>${escape(copy.receives)}</h3>
+        ${checks(copy.results[key])}
+      </div>
+      <div>
+        <h3>${escape(copy.evidence)}</h3>
+        <ul class="evidence">${evidence[key].join('')}</ul>
+      </div>
+    </div>
+  </section>`
+  const jump = [...serviceKeys.map(key=>[key,copy.short[key]]),['formats',copy.formats],['process',copy.process],['questions',copy.questions]]
+  return `<section class="offer" aria-labelledby="offer-title">
+    <div class="wrap">
+      <a class="back" href="${prefix+route(p.lang) || './'}">${icon('back')} ${escape(p.labels.home)}</a>
+      <div class="offer-layout">
+        <div>
+          <h1 id="offer-title">${escape(copy.title)}<span aria-hidden="true">.</span></h1>
+          <p class="offer-lead">${escape(copy.lead)}</p>
+          <div class="actions">
+            <a class="button primary" href="#contact">${escape(copy.contact)}${icon('arrow')}</a>
+            <a class="button" href="#formats">${escape(copy.formats)}${icon('down')}</a>
+          </div>
+        </div>
+        <dl class="facts">
+          ${copy.facts.map(([value,label])=>`<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('\n          ')}
+        </dl>
+      </div>
+      <ul class="jump" aria-label="${escape(copy.onPage)}">
+        ${jump.map(([id,label])=>`<li><a href="#${id}">${escape(label)}</a></li>`).join('\n        ')}
+      </ul>
+    </div>
+  </section>
+  ${serviceKeys.map(service).join('\n  ')}
+  <section id="formats" class="section wrap" aria-labelledby="formats-title">
+    <div class="offer-top"><h2 id="formats-title">${escape(copy.formats)}</h2><p>${escape(copy.formatsIntro)}</p></div>
+    <div class="formats">
+      ${copy.options.map(([name,when,what])=>`<article><h3>${escape(name)}</h3><p class="format-when">${escape(when)}</p><p>${escape(what)}</p></article>`).join('\n      ')}
+    </div>
+  </section>
+  <section id="process" class="section wrap" aria-labelledby="process-title">
+    <div class="offer-top"><h2 id="process-title">${escape(copy.process)}</h2></div>
+    <ol class="steps">${copy.steps.map(([name,detail])=>`<li><h3>${escape(name)}</h3><p>${escape(detail)}</p></li>`).join('')}</ol>
+  </section>
+  <section id="questions" class="section wrap questions" aria-labelledby="questions-title">
+    <div><h2 id="questions-title">${escape(copy.questions)}</h2>
+      <a class="button" href="#contact">${escape(copy.contact)}${icon('arrow')}</a></div>
+    <div>
+      ${questions(p).map(([question,answer],index)=>`<details${index?'':' open'}><summary>${escape(question)}</summary>${Array.isArray(answer)?`<ul>${answer.map(item=>`<li>${escape(item)}</li>`).join('')}</ul>`:`<p>${escape(answer)}</p>`}</details>`).join('\n      ')}
+    </div>
+  </section>`
+}
+
+function consultingSection(p) {
+  const copy = consultingText(p.lang)
+  return `<section id="consulting" class="section wrap" aria-labelledby="consulting-title">
+      <div class="section-top" id="consulting-title">${heading(p.consulting.heading)}</div>
+      <p class="section-note">${escape(p.consulting.intro)}</p>
+      <div class="offer-cards">
+        ${serviceKeys.map(key=>`<article id="consulting-${key}" class="offer-card">
+          <h3>${escape(p.consulting[key].title)}</h3>
+          <p>${escape(p.consulting[key].description)}</p>
+          <h4>${escape(copy.signs)}</h4>
+          <ul>${copy[key].map(item=>`<li>${escape(item)}</li>`).join('')}</ul>
+          <a class="button" href="${consultingPath}#${key}" aria-label="${escape(copy.seeOne)} — ${escape(p.consulting[key].title)}">${escape(copy.seeOne)}${icon('arrow')}</a>
+        </article>`).join('\n        ')}
+      </div>
+      <div class="actions">
+        <a class="button primary consulting-more" href="${consultingPath}">${escape(copy.see)}${icon('arrow')}</a>
+        <a class="button" href="#contact">${escape(p.consulting.contactAction)}${icon('arrow')}</a>
+      </div>
+    </section>`
 }
 
 function home(p,prefix) {
@@ -411,6 +480,7 @@ function home(p,prefix) {
         ${artwork(p,prefix)}
       </div>
     </section>
+    ${consultingSection(p)}
     <section id="projects" class="section wrap" aria-labelledby="work-title">
       <div class="section-top">
         <div id="work-title">${heading(p.labels.projects)}</div>
@@ -432,7 +502,7 @@ function home(p,prefix) {
 }
 
 function about(p) {
-  const {labels,education,credentials,skills,consulting} = p
+  const {labels,education,credentials,skills} = p
   const university = p.jobs.find(job=>job.id==='alte')
   return `<section id="about" class="section wrap about">
     <div class="section-top">${heading(labels.aboutMe)}</div>
@@ -487,23 +557,6 @@ function about(p) {
         <p class="training"><strong>${escape(labels.training)}</strong><span>${escape(p.trainingList)}</span></p>
       </section>
     </div>
-    <section id="consulting" class="consulting" aria-labelledby="consulting-title">
-      <div class="consulting-top">
-        <div><h3 id="consulting-title">${escape(consulting.heading)}</h3><p>${escape(consulting.intro)}</p></div>
-        <a href="#contact" class="button">${escape(consulting.contactAction)}${icon('arrow')}</a>
-      </div>
-      <div class="consulting-services">
-        ${['ai','management'].map(key=>{
-          const service = consulting[key]
-          return `<section id="consulting-${key}" aria-labelledby="consulting-${key}-title">
-          <h4 id="consulting-${key}-title">${escape(service.title)}</h4>
-          <p>${escape(service.description)}</p>
-          <ul>${service.deliverables.map(deliverable=>`<li>${escape(deliverable)}</li>`).join('')}</ul>
-        </section>`
-        }).join('')}
-      </div>
-      <a class="consulting-more" href="${consultingPath}">${escape(consultingText(p.lang).link)} ${icon('arrow')}</a>
-    </section>
   </section>`
 }
 
@@ -530,7 +583,8 @@ ${q.url?`          <a class="button primary" href="${escape(q.url)}">${escape(p.
       </div>
       ${projectWalkthrough(p,q,prefix)}
       <div class="story">
-        ${[[p.labels.problem,q.problem],[p.labels.contribution,q.action],[p.labels.result,q.outcome],[p.labels.tools,q.tech]].map(([label,txt])=>`<section>${heading(label)}<p>${escape(txt)}</p></section>`).join('\n        ')}
+        ${[[p.labels.problem,q.problem],[p.labels.contribution,q.action],[p.labels.result,q.outcome]].map(([label,txt])=>`<section>${heading(label)}<p>${escape(txt)}</p></section>`).join('\n        ')}
+        <section>${heading(p.labels.tools)}<ul class="tags">${q.tech.split(', ').map(tool=>`<li>${escape(tool)}</li>`).join('')}</ul></section>
         <section>${heading(p.labels.highlights)}<ul>${q.highlights.map(item=>`<li>${escape(item)}</li>`).join('')}</ul></section>
       </div>
       <a href="../${next.slug}/" class="next">${escape(p.labels.nextProject)} <strong>${escape(next.name)} ${icon('arrow')}</strong></a>
@@ -575,12 +629,17 @@ const seriesLabel = (p,key) => ({
 })[key]
 const dateStamp = (lang,date) => `<time datetime="${escape(date)}">${new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(date))}</time>`
 
+function coverSet(prefix,image,sizes) {
+  const widths = coverWidths.filter(width=>existsSync(root+sized(image,width)))
+  return widths.length ? ` srcset="${srcset(prefix+image,widths,1200)}" sizes="${sizes}"` : ''
+}
+
 function postGrid(p,prefix,entries) {
   return `<div class="post-grid">${entries.map(post=>{
     const entry = post[p.lang]
     return `<article class="post-card">
       <a href="${prefix+blogRoute(p.lang,post.slug)}">
-        <img src="${prefix+post.image}" decoding="async" loading="lazy" alt="">
+        <img src="${prefix+post.image}"${coverSet(prefix,post.image,'(max-width: 540px) 92vw, (max-width: 780px) 46vw, 30vw')} width="1200" height="630" decoding="async" loading="lazy" alt="">
         <span class="post-meta">${escape(seriesLabel(p,post.series))} <span aria-hidden="true">·</span> ${dateStamp(p.lang,post.published)}</span>
         <h3>${escapeHtml(entry.title)}</h3>
         <p>${escapeHtml(entry.description)}</p>
@@ -609,7 +668,7 @@ function blogPage(p,prefix,post) {
     ${postGrid(p,prefix,localizedBlogOrder(p.lang))}
   </section>`
   const entry = post[p.lang]
-  const related = localizedPosts(p.lang).filter(item=>item.slug!==post.slug).slice(0,2)
+  const related = localizedPosts(p.lang).filter(item=>item.slug!==post.slug).slice(0,3)
   return `<div class="wrap blog-article">
     <a class="back" href="${prefix+blogRoute(p.lang)}">${icon('back')} ${escape(p.labels.blog)}</a>
     <article>
@@ -618,10 +677,10 @@ function blogPage(p,prefix,post) {
         <h1>${escapeHtml(entry.title)}</h1>
         <p class="article-deck">${escapeHtml(entry.description)}</p>
         <div class="post-meta"><a href="${prefix+route(p.lang)}#about">${escapeHtml(p.name)}</a><span aria-hidden="true">·</span>${dateStamp(p.lang,post.published)}
-          ${post.updated!==post.published?`<span>· ${escape(p.labels.updated)} ${dateStamp(p.lang,post.updated)}</span>`:''}
+          ${post.updated.slice(0,10)!==post.published.slice(0,10)?`<span>· ${escape(p.labels.updated)} ${dateStamp(p.lang,post.updated)}</span>`:''}
         </div>
       </header>
-      <img class="article-cover" src="${prefix+post.image}" alt="${escapeHtml(entry.alt)}" fetchpriority="high">
+      <img class="article-cover" src="${prefix+post.image}"${coverSet(prefix,post.image,'(max-width: 960px) 92vw, 960px')} width="1200" height="630" alt="${escapeHtml(entry.alt)}" fetchpriority="high">
       <div class="article-copy">${renderMarkdown(entry.body.replaceAll('{{site}}',prefix+route(p.lang)),{assetBase:prefix})}
         ${post.tags.length?`<ul class="post-tags" aria-label="${escape(p.labels.topics)}">${post.tags.map(tag=>`<li>#${escapeHtml(tag)}</li>`).join('')}</ul>`:''}
       </div>
@@ -644,6 +703,13 @@ for (const p of profiles) {
 <meta http-equiv="refresh" content="0;url=../../#${anchor}">
 </head><body><a href="../../#${anchor}">${escape(p.name)}</a></body></html>`)
   }
+  const moved = base+localePath(p.lang)+consultingPath
+  write(localePath(p.lang)+oldConsultingPath+'index.html', `<!doctype html>
+<html lang="${p.lang}"><head>
+<meta charset="utf-8"><title>${escape(consultingText(p.lang).title)}</title>
+<link rel="canonical" href="${moved}">
+<meta http-equiv="refresh" content="0;url=../../${consultingPath}">
+</head><body><a href="../../${consultingPath}">${escape(consultingText(p.lang).title)}</a></body></html>`)
   for (const project of [null,...p.projects]) {
     urls.push(absolute(p.lang,project))
     write(route(p.lang,project)+'index.html',page(p,project,prefix=>project?study(p,project,prefix):home(p,prefix)))
@@ -737,10 +803,31 @@ ${p.skills.map(skill=>`- ${skill.title} · ${skill.detail}`).join('\n')}
 ${p.consulting.intro}
 
 - [${consultingText(p.lang).title}](${base+localePath(p.lang)+consultingPath}) — ${consultingText(p.lang).lead}
-${['ai','management'].map(key=>{
-  const service = p.consulting[key]
-  return `- [${service.title}](${absolute(p.lang)}#consulting-${key}) — ${service.description}\n${service.deliverables.map(item=>'  - '+item).join('\n')}`
+
+${serviceKeys.map(key=>{
+  const service = p.consulting[key], copy = consultingText(p.lang)
+  const list = items => items.map(item=>'- '+item).join('\n')
+  return `#### [${service.title}](${base+localePath(p.lang)+consultingPath}#${key})
+
+${service.description} ${copy.overview[key]}
+
+${copy.signs}:
+${list(copy[key])}
+
+${copy.deliverables}:
+${list(service.deliverables)}
+
+${copy.receives}:
+${list(copy.results[key])}
+`
 }).join('\n')}
+#### ${consultingText(p.lang).formats}
+
+${consultingText(p.lang).options.map(option=>`- ${option[0]}: ${option.slice(1).join(' ')}`).join('\n')}
+
+#### ${consultingText(p.lang).questions}
+
+${questions(p).slice(0,-1).map(([question,answer])=>`- ${question} ${answer}`).join('\n')}
 ${full?`
 ## ${p.labels.workExperience}
 

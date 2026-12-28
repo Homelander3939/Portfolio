@@ -45,19 +45,67 @@ I help teams make decisions sooner and get software out the door. When a release
 
 I work with companies on defined projects, from a focused assessment to hands-on implementation with their teams.
 
-- [Agile coaching and AI consulting](https://ananiadevsurashvili.com/work/consulting/) — I help companies find where work gets stuck, then fix it with better delivery habits, a well-chosen AI tool or both.
-- [AI transformation and automation](https://ananiadevsurashvili.com/#consulting-ai) — Find a workflow worth improving, test an AI solution with the people who do the work, and measure what changes.
-  - Audit repetitive work and prioritize AI use cases by value, effort and risk.
-  - Prototype assistants and agents for tasks such as finding records, drafting content or assigning follow-ups.
-  - Connect tools across the workflow, from booking and CRM to multilingual publishing.
-  - Define review checkpoints for accuracy, translations and decisions that need human approval.
-  - Compare the pilot with the current process, document how it works and train the team that will run it.
-- [Management transformation and Agile delivery](https://ananiadevsurashvili.com/#consulting-management) — Clarify who makes decisions, how teams plan and coordinate work, and where delivery gets stuck.
-  - Review how Agile departments are organized and clarify team responsibilities and decision rights.
-  - Assess or restructure the IT project management office (PMO), including intake, prioritization and reporting.
-  - Coach Scrum and Kanban teams on planning, retrospectives and handling dependencies across teams.
-  - Configure Jira workflows and dashboards to make cycle time, work in progress and bottlenecks visible.
-  - Help leaders turn findings into a phased change plan and agree how to measure progress.
+- [Agile coaching and AI consulting](https://ananiadevsurashvili.com/consulting/) — I help companies find where work gets stuck, then fix it with better delivery habits, a well-chosen AI tool or both.
+
+#### [Management transformation and Agile delivery](https://ananiadevsurashvili.com/consulting/#management)
+
+Clarify who makes decisions, how teams plan and coordinate work, and where delivery gets stuck. When delivery is slow, work is usually waiting for a decision, an approval or another team. I trace how requests come in, who sets priorities and where they stop. Then I coach the teams and their managers through the change.
+
+When to get in touch:
+- Releases wait for decisions, and nobody is sure who makes them.
+- Teams depend on each other and find out about delays too late.
+- Jira is full of tasks but doesn’t show where work gets stuck.
+
+What I can do:
+- Review how Agile departments are organized and clarify team responsibilities and decision rights.
+- Assess or restructure the IT project management office (PMO), including intake, prioritization and reporting.
+- Coach Scrum and Kanban teams on planning, retrospectives and handling dependencies across teams.
+- Configure Jira workflows and dashboards to make cycle time, work in progress and bottlenecks visible.
+- Help leaders turn findings into a phased change plan and agree how to measure progress.
+
+What you get:
+- A written assessment of where work waits and why.
+- A list of who decides what, agreed with your managers.
+- Jira boards and dashboards your teams can maintain themselves.
+- A phased change plan with the measures we agreed on.
+
+#### [AI transformation and automation](https://ananiadevsurashvili.com/consulting/#ai)
+
+Find a workflow worth improving, test an AI solution with the people who do the work, and measure what changes. I look for one task that is repetitive, easy to check and worth the effort, and build a small working version of the solution. Your team tries it on real work before you decide whether to extend it.
+
+When to get in touch:
+- People copy the same information between tools by hand.
+- You have tried AI tools, but nobody can say what they changed.
+- You want an assistant or agent, and you need clear checks on its work.
+
+What I can do:
+- Audit repetitive work and prioritize AI use cases by value, effort and risk.
+- Prototype assistants and agents for tasks such as finding records, drafting content or assigning follow-ups.
+- Connect tools across the workflow, from booking and CRM to multilingual publishing.
+- Define review checkpoints for accuracy, translations and decisions that need human approval.
+- Compare the pilot with the current process, document how it works and train the team that will run it.
+
+What you get:
+- A list of AI use cases ranked by value, effort and risk.
+- A working prototype, tried by your own team.
+- Written rules for what AI may do alone and what a person must approve.
+- A before-and-after comparison, documentation and training.
+
+#### Ways to work together
+
+- Assessment: You know something is slow, but you don’t know why. I talk to the people involved, review your boards and tools, and write up what I found with recommended next steps.
+- Pilot: You have one process or idea you want to test. We change one workflow or build one AI prototype with one team, then compare it with the starting point.
+- Implementation and coaching: You know what to change and need help making it work. I work alongside your teams to introduce the change, coach the people who will lead it and hand it over.
+
+#### Common questions
+
+- How do I know if I need Agile coaching or AI? You don’t have to know in advance. Tell me what is slow or frustrating. The assessment shows whether a process change, a tool or both would help.
+- How much does it cost? It depends on the scope. We agree on the scope, timing and price in writing before any work starts.
+- Can you work with the tools we already use? Yes, I start with what you have. I configure Jira, and I also work with Confluence, Miro and Trello. For AI projects, I check first how your current systems can be connected.
+- What should I prepare for the first conversation? One example of work that took too long, and an idea of who does that work today. That is enough to start.
+- Where do you work? Based in Tbilisi and available to work remotely on European hours, with travel for on-site work across Europe.
+- Which languages do you speak? Georgian (native), English (professional), Russian (basic)
+- What kind of work are you open to? Mostly consulting, project implementation and international collaborations. I also consider full-time roles when the fit is right.
 
 
 ## Projects

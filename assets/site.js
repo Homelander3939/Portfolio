@@ -73,7 +73,7 @@ if (location.protocol === 'file:') {
     if (link.protocol === 'file:' && link.pathname.endsWith('/')) link.pathname += 'index.html'
   }
 }
-const mobile = matchMedia('(max-width: 850px)')
+const mobile = matchMedia('(max-width: 1100px)')
 function showMenu(open) {
   menu.setAttribute('aria-expanded', String(open))
   nav.classList.toggle('open', open)
@@ -154,7 +154,7 @@ if (filters) {
     switcher.addEventListener('click', () => {
       const current = nav.querySelector('[aria-current]').hash
       const hash = location.hash
-      const onConsulting = current === '#about' && /^#consulting(?:-ai|-management)?$/.test(hash)
+      const onConsulting = current === '#consulting' && /^#consulting-(?:ai|management)$/.test(hash)
       switcher.hash = current === '#home' ? '' : onConsulting ? hash : current
     })
   }
@@ -337,7 +337,7 @@ if (!reduceMotion.matches && 'IntersectionObserver' in window) {
       entry.target.classList.add('revealed')
     }
   })
-  document.querySelectorAll('.section-top,.project,.position,.teaching,.profile-details,.consulting,.story section,.foot-main').forEach(item=>reveal.observe(item))
+  document.querySelectorAll('.section-top,.project,.position,.teaching,.profile-details,.offer-card,.service-detail>div,.formats article,.steps li,.story section,.foot-main').forEach(item=>reveal.observe(item))
 }
 
 function showDetails() {

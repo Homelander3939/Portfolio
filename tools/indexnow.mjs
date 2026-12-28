@@ -6,7 +6,7 @@ import { productionSite as site } from './content.mjs'
 // The key is public by design. A key file vouches for the addresses below its own folder, and the publishing
 // script on the server copies only known files at the root, so each published folder carries its own copy.
 export const key = '086033fe5bfd4dcd078808ad08603bdd'
-export const folders = ['ka/','uk/','blog/','work/']
+export const folders = ['ka/','uk/','blog/','work/','consulting/']
 export const keyFile = folder => folder+key+'.txt'
 
 const git = (...args) => execFileSync('git',args,{encoding:'utf8',maxBuffer:64_000_000,stdio:['ignore','pipe','ignore']})

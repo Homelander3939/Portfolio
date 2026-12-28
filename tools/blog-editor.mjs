@@ -8,6 +8,7 @@ import { promisify } from 'node:util'
 import sharp from 'sharp'
 import { base, profile } from './content.mjs'
 import { articleLanguages, articleMedia, articleTitle, blogOrderFile, blogOrderSchema, blogRoute, draftInput, draftPatch, languages, loadBlogOrder, loadPosts, mediaPath, orderBlogPosts, renderMarkdown, slugField, translation } from './blog-content.mjs'
+import { coverWidths, sized } from './image-sizes.mjs'
 import { localePath, locales } from './locales.mjs'
 import { copySchema } from './site-copy.mjs'
 
@@ -474,16 +475,21 @@ export async function publishDraft(slug, repo = root, revision) {
       await copyFile(privateMediaPath(path),destination)
       assets.push(path)
     }
+    const covers = []
     if (draft.coverData && current?.image!==draft.image) {
       const cover = join(worktree,post.image)
       await mkdir(dirname(cover),{recursive:true})
       await writeFile(cover,Buffer.from(draft.coverData,'base64'))
+      for (const width of coverWidths) {
+        await sharp(cover).resize({width,withoutEnlargement:true}).webp({quality:80,effort:6}).toFile(join(worktree,sized(post.image,width)))
+        covers.push(sized(post.image,width))
+      }
     }
     // Git omits this directory after the last article is deleted.
     const postFile = join(worktree,'blog-content',slug+'.json')
     await mkdir(dirname(postFile),{recursive:true})
     await writeFile(postFile,text(post))
-    const stage = ['blog-content/'+slug+'.json',...blogOutputs,...assets]
+    const stage = ['blog-content/'+slug+'.json',...blogOutputs,...assets,...covers]
     if (draft.coverData) stage.push(post.image)
     const commit = await push(stage,'Publish blog article: '+slug)
     await Promise.allSettled(assets.map(path=>discardDraftMedia(slug,path)))
@@ -510,7 +516,7 @@ export async function publishCopy({copy,expected}, repo=root) {
     if (text(value)===text(current)) return {status:'already-published'}
     if (text(previous)!==text(current)) throw Error('Someone updated the site text. Reload and review their changes.')
     await writeFile(join(worktree,'site-copy.json'),text(value))
-    const stage = ['site-copy.json','index.html','work','privacy','ka','uk','blog','llms.txt','llms-full.txt']
+    const stage = ['site-copy.json','index.html','consulting','work','privacy','ka','uk','blog','llms.txt','llms-full.txt']
     return {status:'pushed',commit:await push(stage,'Update portfolio site copy')}
   })
 }

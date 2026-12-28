@@ -6,7 +6,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { base, profile } from './content.mjs'
 import { articleLanguages, blogRoute, loadBlogOrder, loadPosts, orderBlogPosts } from './blog-content.mjs'
 import { changedPages, folders, key, keyFile } from './indexnow.mjs'
-import { consultingPath, consultingText } from './consulting-page.mjs'
+import { consultingPath, consultingText, oldConsultingPath } from './consulting-page.mjs'
 import { labText, productRoles } from './positioning.mjs'
 import { languages, localePath } from './locales.mjs'
 
@@ -24,6 +24,11 @@ assert.equal(new Set(pages).size,languages.length*(profile('en').projects.length
 assert.deepEqual([...readFileSync(new URL('robots.txt',root),'utf8').matchAll(/^Disallow: (.*)$/gm)].map(m=>m[1]),['/admin/','/portfolio-api/','/cdn-cgi/'])
 for(const folder of folders) assert.equal(readFileSync(new URL(keyFile(folder),root),'utf8'),key)
 assert.deepEqual(changedPages('HEAD','HEAD'),[])
+for(const lang of languages) {
+  const moved=readFileSync(new URL(localePath(lang)+oldConsultingPath+'index.html',root),'utf8')
+  assert(moved.includes('<link rel="canonical" href="'+base+localePath(lang)+consultingPath+'">')&&moved.includes('url=../../'+consultingPath))
+  assert(!pages.includes(base+localePath(lang)+oldConsultingPath))
+}
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--disable-gpu']})
 const errors=[]
 try {
@@ -43,7 +48,13 @@ try {
         errors.push('Missing or external resource '+url)
         return route.abort()
       }
-      return route.fulfill({path:fileURLToPath(toFile(url))})
+      const file=fileURLToPath(toFile(url))
+      if(!file.endsWith('.html')) return route.fulfill({path:file})
+      // Chrome fetches prefetched pages outside this route, so it would open the live site instead of this version.
+      const html=readFileSync(file,'utf8')
+      const rules=JSON.parse(html.match(/<script type="speculationrules">(.*?)<\/script>/)?.[1]||'null')
+      if(pages.includes(url)) assert(rules?.prefetch.length===1,url)
+      return route.fulfill({contentType:'text/html; charset=utf-8',body:html.replace(/<script type="speculationrules">.*?<\/script>/,'')})
     })
     const page=await context.newPage()
     page.on('pageerror',e=>errors.push(String(e)))
@@ -86,11 +97,18 @@ try {
       assert.equal(await page.locator('.foot-bottom a[href$="'+consultingPath+'"]').count(),1,url)
       if(isConsulting) {
         const copy=profile(lang), {management,ai}=copy.consulting
-        assert.equal(await page.locator('h1').innerText(),consultingText(lang).title)
+        const text=consultingText(lang)
+        assert.equal(await page.locator('h1').innerText(),text.title+'.')
         assert.equal(data.nodes.filter(type=>type==='Service').length,2)
-        assert.deepEqual(await page.locator('.article-copy h2').allTextContents(),[management.title,ai.title,consultingText(lang).process,consultingText(lang).questions])
-        for(const item of [...management.deliverables,...ai.deliverables]) assert.equal(await page.locator('.article-copy li').getByText(item,{exact:true}).count(),1,item)
+        assert(data.nodes.includes('FAQPage'))
+        assert.deepEqual(await page.locator('main h2').allTextContents(),[management.title,ai.title,text.formats,text.process,text.questions])
+        for(const item of [...management.deliverables,...ai.deliverables,...text.results.management,...text.results.ai]) assert.equal(await page.locator('.checks li').getByText(item,{exact:true}).count(),1,item)
         assert.equal(await page.locator('#process li').count(),4)
+        assert.equal(await page.locator('.formats article').count(),3)
+        assert.equal(await page.locator('#nav [aria-current]').innerText(),text.menu)
+        // The structured data must repeat questions and answers that visitors can read.
+        const faq=await page.evaluate(()=>JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].find(n=>n['@type']==='FAQPage').mainEntity.map(n=>n.name))
+        assert.deepEqual(await page.locator('#questions summary').allTextContents(),faq)
         // Full-time work is mentioned only in this answer, not on the home page.
         assert.equal(await page.locator('#questions').getByText(consultingText(lang).rolesAnswer,{exact:true}).count(),1)
       }
@@ -114,9 +132,9 @@ try {
         assert.equal(meta['og:image'],base+'assets/share-'+lang+'.jpg')
         const copy=profile(lang)
         const mainSections=await page.locator('main > section').evaluateAll(sections=>sections.map(section=>section.id))
-        assert.deepEqual(mainSections,['home','projects','about','journey',...(displayOrder.some(post=>post[lang])?['latest']:[])])
+        assert.deepEqual(mainSections,['home','consulting','projects','about','journey',...(displayOrder.some(post=>post[lang])?['latest']:[])])
         assert.deepEqual(await page.locator('#nav a[href^="#"]').evaluateAll(links=>links.map(link=>link.hash)),
-          ['#home','#projects','#about','#journey','#contact'])
+          ['#home','#consulting','#projects','#about','#journey','#contact'])
         assert.equal(await page.locator('#teaching-title').innerText(),copy.jobs.find(job=>job.id==='alte').role)
         assert.equal(await page.locator('#about .degree-list li').count(),copy.education.length)
         assert.equal(await page.locator('.udemy-teaching a').getAttribute('href'),copy.udemyTeaching.url)
@@ -127,10 +145,10 @@ try {
         assert.deepEqual(await page.locator('#about .additional-credentials a').evaluateAll(links=>links.map(a=>a.href)),copy.additionalCredentials.map(c=>c.url))
         assert.equal(await page.locator('.contact-linkedin').getAttribute('href'),copy.linkedIn)
         assert.deepEqual(await page.locator('#skills-title + dl dd').allTextContents(),[...copy.skills.map(skill=>skill.detail),copy.languages])
-        assert.deepEqual(await page.locator('#consulting h4').allTextContents(),[copy.consulting.ai.title,copy.consulting.management.title])
-        assert.deepEqual(await page.locator('.consulting-services section').evaluateAll(services=>services.map(service=>service.querySelectorAll('li').length)),[5,5])
+        assert.deepEqual(await page.locator('#consulting .offer-card h3').allTextContents(),[copy.consulting.management.title,copy.consulting.ai.title])
+        assert.deepEqual(await page.locator('.offer-card .button').evaluateAll(links=>links.map(link=>link.getAttribute('href'))),[consultingPath+'#management',consultingPath+'#ai'])
         assert.deepEqual(await page.locator('.lang > *').allTextContents(),['EN','KA','UK'])
-        assert.equal(await page.locator('#consulting .button').getAttribute('href'),'#contact')
+        assert.equal(await page.locator('#consulting .actions .button').last().getAttribute('href'),'#contact')
         assert.equal(await page.locator('.consulting-more').getAttribute('href'),consultingPath)
         assert.equal(await page.locator('.lead .primary').getAttribute('href'),'#consulting')
         assert.equal(data.cards,6)
@@ -171,11 +189,11 @@ try {
         if(hash) assert(readFileSync(file,'utf8').includes('id="'+hash.slice(1)+'"'),link)
       }
       await page.evaluate(()=>document.fonts.ready)
-      for(const width of js?[320,390,740,768,851,1024,1366,1680]:[360,1280]){
+      for(const width of js?[320,390,740,768,851,1024,1101,1366,1680]:[360,1280]){
         await page.setViewportSize({width,height:860})
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
         if(overflow>1)errors.push({url,width,js,overflow})
-        if(width>850){
+        if(width>1100){
           const bounds=await page.evaluate(()=>{
             const nav=document.querySelectorAll('#nav a')
             return [document.querySelector('.brand').getBoundingClientRect().right,nav[0].getBoundingClientRect().left,
