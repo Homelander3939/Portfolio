@@ -6,6 +6,8 @@ const lab = {
   uk: 'Devso Labs — моя незалежна лабораторія AI-продуктів. Там я як AI Product Manager веду продукт від ідеї до запуску. Так з’явилися SmartBookly, HRHubly, TechNewsList і SportsBriefly.'
 }
 export const labText = lang => lab[lang]
+// Job titles for structured data, next to the ones in site-copy.json.
+export const productRoles = ['AI Product Manager', 'IT Project Manager']
 export const youtube = 'https://www.youtube.com/@AnaniaDevsurashvili'
 export const knowsAbout = ['Scrum', 'Kanban', 'Agile coaching', 'Jira', 'AI automation', 'Product management',
   'AI product management', 'Agile delivery']

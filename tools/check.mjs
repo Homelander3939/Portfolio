@@ -7,7 +7,7 @@ import { base, profile } from './content.mjs'
 import { articleLanguages, blogRoute, loadBlogOrder, loadPosts, orderBlogPosts } from './blog-content.mjs'
 import { changedPages, folders, key, keyFile } from './indexnow.mjs'
 import { consultingPath, consultingText } from './consulting-page.mjs'
-import { labText } from './positioning.mjs'
+import { labText, productRoles } from './positioning.mjs'
 import { languages, localePath } from './locales.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -141,10 +141,10 @@ try {
         const person=JSON.parse(graph)['@graph'].find(node=>node['@type']==='Person')
         assert.equal(person.worksFor.name,'Caucasus Auto Import')
         assert(person.jobTitle.includes(copy.jobs.find(job=>job.id==='alte').role))
-        assert.deepEqual(person.jobTitle.slice(0,3),[copy.role,copy.coach,'AI Product Manager'])
+        assert.deepEqual(person.jobTitle.slice(0,4),[copy.role,copy.coach,...productRoles])
         assert.equal(person.url,base)
         // Search results lead with the delivery roles, not the university title.
-        assert(meta['og:title'].includes(copy.role)&&meta['og:title'].includes(copy.coach))
+        for(const role of ['Scrum Master',copy.coach,'Product Manager']) assert(meta['og:title'].includes(role),role)
         assert.equal(await page.locator('.lab-note').innerText(),labText(lang))
         assert(data.nodes.includes('ItemList'))
         const intro=await page.locator('.intro').innerText()

@@ -2,7 +2,7 @@
 
 > I’m a Senior Scrum Master and Agile Coach with 8+ years of IT experience, including 6+ years leading and coaching software teams. I’m also an Associate Professor at Alte University. I’ve helped a team of interns deliver two internal platforms. I also build business software and automate publishing workflows.
 
-- [Anania Devsurashvili | Senior Scrum Master & Agile Coach](https://ananiadevsurashvili.com/)
+- [Anania Devsurashvili | Scrum Master, Agile Coach & Product Manager](https://ananiadevsurashvili.com/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-EN.pdf)
 - Available for Agile & AI consulting, project implementation and international collaborations · Remote & open to travel / on-site engagements across Europe · Tbilisi, Georgia
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
@@ -302,7 +302,7 @@ In the age of AI, the mission of the Scrum Master and servant leader is not to c
 
 > უფროსი Scrum Master და Agile ქოუჩი ვარ. IT სფეროში 8 წელზე მეტი ხნის გამოცდილება მაქვს, აქედან 6 წელზე მეტი გუნდების მართვასა და ქოუჩინგში. ასევე ალტე უნივერსიტეტის ასოცირებული პროფესორი ვარ. სტაჟიორების გუნდს ორი შიდა პლატფორმის შექმნაში დავეხმარე. ასევე ვქმნი ბიზნესპროგრამებს და ვმუშაობ საგამომცემლო პროცესების ავტომატიზაციაზე.
 
-- [ანანია დევსურაშვილი | უფროსი Scrum Master და Agile ქოუჩი](https://ananiadevsurashvili.com/ka/)
+- [ანანია დევსურაშვილი | Scrum Master, Agile ქოუჩი, Product Manager](https://ananiadevsurashvili.com/ka/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-KA.pdf)
 - Agile და AI კონსულტაცია, პროექტების დანერგვა და საერთაშორისო თანამშრომლობა · დისტანციურად ან ადგილზე, მთელ ევროპაში · თბილისი, საქართველო
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)
@@ -604,7 +604,7 @@ Agile გუნდებთან მუშაობისას ერთ მ�
 
 > Я старший Scrum Master і Agile-коуч. Маю понад 8 років досвіду в ІТ, з них понад 6 років керую командами розробки й допомагаю їм розвиватися. Також я доцент університету Alte. Допоміг команді стажерів створити дві внутрішні платформи. Також розробляю бізнес-застосунки й автоматизую публікації.
 
-- [Ананія Девсурашвілі | Старший Scrum Master та Agile-коуч](https://ananiadevsurashvili.com/uk/)
+- [Ананія Девсурашвілі | Scrum Master, Agile-коуч, Product Manager](https://ananiadevsurashvili.com/uk/)
 - [CV (PDF)](https://ananiadevsurashvili.com/assets/Anania-Devsurashvili-CV-UK.pdf)
 - Agile- та AI-консалтинг, упровадження проєктів і міжнародна співпраця · Віддалено або на місці по всій Європі · Тбілісі, Грузія
 - [LinkedIn](https://www.linkedin.com/in/anania-devsurashvili)

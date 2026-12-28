@@ -7,7 +7,7 @@ import { localePath, locales } from './locales.mjs'
 import { portraitWidths, screenWidths, srcset } from './image-sizes.mjs'
 import { folders, key, keyFile } from './indexnow.mjs'
 import { consultingPath, consultingText } from './consulting-page.mjs'
-import { knowsAbout, labText, youtube } from './positioning.mjs'
+import { knowsAbout, labText, productRoles, youtube } from './positioning.mjs'
 import { blogRoute, escapeHtml, languages, loadBlogOrder, loadPosts, orderBlogPosts, renderMarkdown } from './blog-content.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -75,7 +75,7 @@ function schema(p, project, title, description, image, blog, extra) {
     '@type': 'Person', '@id': base + '#person', name: p.name,
     alternateName: p.labels.alternateName,
     url: base, image: base + 'assets/anania-devsurashvili.webp',
-    jobTitle: [p.role, p.coach, p.interest, p.jobs.find(j=>j.id==='alte').role], sameAs: [p.linkedIn,p.udemyTeaching.url,youtube], email: 'mailto:' + p.email,
+    jobTitle: [p.role, p.coach, ...productRoles, p.jobs.find(j=>j.id==='alte').role], sameAs: [p.linkedIn,p.udemyTeaching.url,youtube], email: 'mailto:' + p.email,
     description: p.summary, homeLocation: {'@type':'Place', name:p.city},
     knowsLanguage: ['ka', 'en', 'ru'],
     knowsAbout: [...knowsAbout,
