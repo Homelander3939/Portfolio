@@ -167,6 +167,7 @@ try {
         for(const role of ['Scrum Master',copy.coach,'Product Manager']) assert(meta['og:title'].includes(role),role)
         assert.equal(await page.locator('.lab-note').innerText(),labText(lang))
         assert(data.nodes.includes('ItemList'))
+        assert.equal(await page.locator('.hero .status').count(),0)
         const intro=await page.locator('.intro').innerText()
         assert.equal(intro,profile(lang).intro)
         assert.doesNotMatch(await page.locator('.hero').innerText(), /Betsson|Caucasus Auto|Devso Labs|AI Software Factory/i)

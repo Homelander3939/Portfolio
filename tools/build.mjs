@@ -456,7 +456,7 @@ function consultingSection(p) {
 }
 
 function home(p,prefix) {
-  const {first,last,role,coach,intro,available,projects,jobs,categories} = p
+  const {first,last,role,coach,intro,projects,jobs,categories} = p
   const job = j => `<div class="position"${j.id ? ' id="'+j.id+'"' : ''}>
     <p class="date">${escape(j.date)}</p>
     <div><h3>${escape(j.company)}</h3>
@@ -467,7 +467,6 @@ function home(p,prefix) {
     <section id="home" class="hero" aria-labelledby="name">
       <div class="wrap hero-layout">
         <div class="lead">
-          <p class="status">${escape(available)}</p>
           <h1 id="name">${escape(first)} <br>${escape(last)}<span>.</span></h1>
           <p class="identity"><span>${escape(role)} <i>/</i> ${escape(coach)}</span> <span>${escape(p.interest)}</span></p>
           <p class="intro">${escapeHtml(intro)}</p>
